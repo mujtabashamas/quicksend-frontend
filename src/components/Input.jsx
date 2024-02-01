@@ -1,0 +1,19 @@
+// Input.js
+import React from 'react';
+
+const Input = ({ label, placeholder, onChange, value, type='text' , className }) => {
+  return (
+    <div className="">
+      <input
+        type={type}
+        className={`text-base font-normal placeholder:text-gray-100 mb-4 appearance-none border border-gray-200 rounded-md w-full p-[0.8rem] focus-visible:ring-[#b3b5be] focus:border-[#b3b5be]  ${className}`}
+        placeholder={placeholder}
+        onChange={onChange}
+        value={value}
+      
+      />
+    </div>
+  );
+};
+
+export default Input;

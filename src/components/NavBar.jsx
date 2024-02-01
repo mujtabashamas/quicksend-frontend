@@ -1,0 +1,153 @@
+import React from 'react'
+import { Link } from "react-router-dom"
+import ArrowDown from '../Icons/ArrowDown';
+import Search from '../Icons/Search';
+import Input from 'components/Input';
+import Dropdown from './Dropdown';
+import Dashboard from '../Icons/Dashboard';
+import Add from '../Icons/Add';
+import Analyze from '../Icons/Analyze';
+import { useLocation } from 'react-router-dom';
+
+function NavBar() {
+    const location = useLocation();
+
+    const language = [
+        { id: 1, name: 'Slovenčina ' },
+        { id: 2, name: 'Čeština ' },
+        { id: 3, name: 'Angličtina ' },
+    ]
+    const links = [
+        {
+            id: 1,
+            label: 'Dashboard',
+            icon: Dashboard,
+            to: '/dashboard',
+        },
+        {
+            id: 2,
+            label: 'Vytvoriť stratégiu',
+            icon: Add,
+            to: '/dashboard/strategy',
+        },
+        {
+            id: 3,
+            label: 'Analýza stretégií',
+            icon: Analyze,
+            to: '/dashboard/analyze',
+        },
+
+    ]
+
+    const navBarList = [
+        {
+            id: 1,
+            label: 'Môj profil',
+            to: '/dashboard/profile',
+        },
+        {
+            id: 2,
+            label: 'Moje predplatné',
+            to: '/dashboard/predplatne',
+        },
+        {
+            id: 3,
+            label: 'Správa používateľov',
+            to: '/dashboard/saprava',
+        },
+        {
+            id: 99,
+            label: 'Vytvoriť stratégiu',
+            to: '/dashboard/create-email'
+        },
+        {
+            id: 37,
+            label: 'Podpora',
+            to: '/dashboard/support',
+          },
+        {
+            id: 4,
+            label: 'Moje emaily',
+            to: '/dashboard/moje',
+        },
+        {
+            id: 5,
+            label: 'Dashboard',
+            to: '/dashboard',
+        },
+        {
+            id: 6,
+            label: 'Vytvoriť stratégiu',
+            to: '/dashboard/strategy',
+        },
+        {
+            id: 7,
+            label: 'Analýza stretégií',
+            to: '/dashboard/analyze',
+        },
+
+    ]
+    // const activeRoute = links.find(route => route.to === location.pathname);
+    const activeRoutes = navBarList.find(route => route.to === location.pathname);
+
+
+    return (
+
+        <nav className=" pt-[0.35rem] pb-1 px-10 w-full hidden md:flex flex-grow justify-between items-center bg-white  z-[999] top-0 sticky" style={{
+            boxShadow: 'rgba(99, 99, 99, 0.2) 0px 2px 8px 0px',
+        }}>
+            {/* <h1 className='font-poppins  hidden md:block text-2xl font-semibold '>{activeRoute ?.label}</h1> */}
+            <h1 className='font-poppins  hidden md:block text-2xl font-semibold '>{activeRoutes?.label}</h1>
+
+            <div className='flex gap-4 items-center'>
+                <Dropdown className='!border-none !w-[130px]' array={language} />
+                <div className='relative w-[255px]  mr-[62px]'>
+                    <Input className=' !mb-0  py-3 px-4 rounded-lg text-xs w-full !bg-gray-40 !border-none !placeholder:text-gray-90' placeholder='Hľadať klienta . . .' />
+                    <div className='absolute right-2 top-[50%] translate-y-[-50%] bg-gray-40 px-1 '>
+                        <Search />
+                    </div>
+                </div>
+                <div className="group inline-block relative cursor-pointer">
+                    <div className='flex items-center gap-2'>
+                        <div className='flex items-center gap-4'>
+                            <div className='flex flex-col items-end'>
+                                <h1 className='text-sm font-semibold text-gray-500'> Jane Example </h1>
+                                <p className='text-gray-90 text-xs font-normal'>FREE účet</p>
+                            </div>
+                            <img src='/images/Avatar.png' />
+                        </div>
+                        <ArrowDown />
+                    </div>
+
+                    <div className='bg-transparent pt-2 absolute hidden group-hover:block'>
+                        <ul className=" rounded-lg py-3.5 px-2 top-8 right-0 space-y-1 shadow-lg bg-white z-[9999999] w-[200px]">
+                            <li >
+                                <Link to='/dashboard/profile'
+                                    className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '>Môj profil</Link>
+                            </li>
+                            <li >
+                                <Link to='/dashboard/predplatne'
+                                    className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '>Moje predplatné</Link>
+                            </li>
+                            <li >
+                                <Link to='/dashboard/saprava'
+                                    className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '>Správa používateľov</Link>
+                            </li>
+                            <li >
+                                <Link to='/dashboard/moje'
+                                    className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '>Moje emaily</Link>
+                            </li>
+                            <li >
+                                <Link to='/'
+                                    className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '>Odhlásiť</Link>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+    )
+}
+
+export default NavBar
