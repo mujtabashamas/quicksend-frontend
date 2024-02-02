@@ -1,17 +1,40 @@
-import Eye from '../../Icons/Eye'
-import Button from 'components/Button'
-import Input from 'components/Input'
-import React from 'react'
+import React, { useCallback } from 'react';
+import Eye from '../../Icons/Eye';
+import Button from 'components/Button';
+import Input from 'components/Input';
+
+import { useAppSelector, useAppDispatch } from '../../store';
+import { updateUserEmail, updatePassword, register } from '../../features';
 
 function Register() {
+  const email = useAppSelector((state) => state.userData.email);
+  const password = useAppSelector((state) => state.userData.password);
+
+  const dispatch = useAppDispatch();
+
+  const handleEmailChange = useCallback(
+    (value) => dispatch(updateUserEmail(value)),
+    [dispatch]
+  );
+
+  const handlePasswordChange = useCallback(
+    (value) => dispatch(updatePassword(value)),
+    [dispatch]
+  );
+
+  const handleRegistration = useCallback(
+    () => dispatch(register()),
+    [dispatch]
+  );
 
   return (
     <>
-
       <div className='max-w-[1440px] mx-auto w-full px-4 pt-[5rem]  pb-15 md:py-[102px]'>
         <div className='max-w-[1000px] mx-auto text-black'>
           <div className=' flex flex-col md:flex-row md:items-center md:justify-between mb-5 md:mb-[50px]'>
-            <h1 className='text-3xl md:text-4xl font-medium order-last md:order-first text-center md:text-start mt-8 md:mt-0'>Vyplň registračné údaje</h1>
+            <h1 className='text-3xl md:text-4xl font-medium order-last md:order-first text-center md:text-start mt-8 md:mt-0'>
+              Vyplň registračné údaje
+            </h1>
 
             {/* <div className='  flex justify-end items-center gap-2'>
               <div className='block md:hidden w-full h-[1px] border border-gray-200'></div>
@@ -32,6 +55,8 @@ function Register() {
                 placeholder='E-mail'
                 type='email'
                 className=''
+                value={email}
+                onChange={(e) => handleEmailChange(e.target.value)}
               />
               <div className='relative'>
                 <Input
@@ -39,15 +64,18 @@ function Register() {
                   type='email'
                   className=''
                 />
-                <p className='text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo to-cyan absolute -bottom-1'>Zaregistrujte sa a získajte zľavový kód (na email)</p>
-
+                <p className='text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo to-cyan absolute -bottom-1'>
+                  Zaregistrujte sa a získajte zľavový kód (na email)
+                </p>
               </div>
               <div className='relative mt-4'>
                 <Input
                   placeholder='Heslo'
                   type='password'
+                  value={password}
+                  onChange={(e) => handlePasswordChange(e.target.value)}
                 />
-                <div >
+                <div>
                   <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                 </div>
               </div>
@@ -63,43 +91,76 @@ function Register() {
               </div>
               <div className='hidden md:flex items-center justify-center mt-15'>
                 <Button
-                  to='/dashboard'
-                  type='submit' color='gradient' className=' !border-none !px-[59px]'>Pokračovať</Button>
+                  // to='/dashboard'
+                  type='submit'
+                  color='gradient'
+                  className=' !border-none !px-[59px]'
+                  onClick={handleRegistration}
+                >
+                  Pokračovať
+                </Button>
               </div>
             </form>
             <div className=''>
-
               <div className=' flex items-start gap-2  '>
-                <div class="flex items-center">
-                  <input type="checkbox" id="customCheckbox" class="hidden-checkbox" />
-                  <label for="customCheckbox" class="styled-checkbox"></label>
-
+                <div class='flex items-center'>
+                  <input
+                    type='checkbox'
+                    id='customCheckbox'
+                    class='hidden-checkbox'
+                  />
+                  <label for='customCheckbox' class='styled-checkbox'></label>
                 </div>
-                <p className='text-sm  font-light'> Súhlasím so <span className='underline'>Všeobecnými podmienkami</span> používania, s ich obsahom som sa oboznámil/a a zaväzujem sa ich dodržiavať. Zároveň potvrdzujem, že som bol/a riadne informovaný/á, že udelením súhlasu so začatím poskytovania služby QUICKSend pred uplynutím lehoty (14 dní) na odstúpenie od zmluvy strácam právo na odstúpenie od zmluvy <span className='font-semibold'>a vyslovene súhlasím aby mi bola služba QuickSend poskytnutá pred uplynutím lehoty (14 dní) na odstúpenie od zmluvy.</span> Bol/a som takisto oboznámený/á s tým, že súčasťou objednávky za službu QUICKSend je povinnosť zaplatiť cenu za službu. <span className='font-semibold'>Som si vedomý/-á, že úhradou prvej platby dochádza k nastaveniu tzv. opakovanej platby.</span></p>
+                <p className='text-sm  font-light'>
+                  {' '}
+                  Súhlasím so{' '}
+                  <span className='underline'>
+                    Všeobecnými podmienkami
+                  </span>{' '}
+                  používania, s ich obsahom som sa oboznámil/a a zaväzujem sa
+                  ich dodržiavať. Zároveň potvrdzujem, že som bol/a riadne
+                  informovaný/á, že udelením súhlasu so začatím poskytovania
+                  služby QUICKSend pred uplynutím lehoty (14 dní) na odstúpenie
+                  od zmluvy strácam právo na odstúpenie od zmluvy{' '}
+                  <span className='font-semibold'>
+                    a vyslovene súhlasím aby mi bola služba QuickSend poskytnutá
+                    pred uplynutím lehoty (14 dní) na odstúpenie od zmluvy.
+                  </span>{' '}
+                  Bol/a som takisto oboznámený/á s tým, že súčasťou objednávky
+                  za službu QUICKSend je povinnosť zaplatiť cenu za službu.{' '}
+                  <span className='font-semibold'>
+                    Som si vedomý/-á, že úhradou prvej platby dochádza k
+                    nastaveniu tzv. opakovanej platby.
+                  </span>
+                </p>
               </div>
 
               <div className='md:mt-5 ml-[30px] font-light text-sm '>
                 <span>Beriem na vedomie </span>
-                <a href='https://example.vercel.app/gdpr' className='underline'>Informácie o spracovaní osobných
-                  údajov</a>
+                <a
+                  href='https://example.vercel.app/gdpr'
+                  className='underline'
+                >
+                  Informácie o spracovaní osobných údajov
+                </a>
               </div>
-
             </div>
             <div className='flex md:hidden items-center justify-center mt-15 sticky bottom-6  '>
-              <Button color='gradient' to='/dashboard' className=' !border-none !px-[59px] '>Pokračovať</Button>
-
+              <Button
+                color='gradient'
+                to='/dashboard'
+                className=' !border-none !px-[59px] '
+              >
+                Pokračovať
+              </Button>
             </div>
-            <div className='md:hidden sticky bottom-0 shadow-xl md:shadow-none'>
-            </div>
-            <div className='md:hidden sticky bottom-0 shadow-xl md:shadow-none h-3 bg-white w-full'>
-
-            </div>
+            <div className='md:hidden sticky bottom-0 shadow-xl md:shadow-none'></div>
+            <div className='md:hidden sticky bottom-0 shadow-xl md:shadow-none h-3 bg-white w-full'></div>
           </div>
         </div>
       </div>
-
     </>
-  )
+  );
 }
 
-export default Register
+export default Register;
