@@ -95,7 +95,10 @@ function Register() {
                   type='submit'
                   color='gradient'
                   className=' !border-none !px-[59px]'
-                  onClick={handleRegistration}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleRegistration();
+                  }}
                 >
                   Pokračovať
                 </Button>

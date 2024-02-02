@@ -21,7 +21,7 @@ export const register = createAsyncThunk(
       password: state.userData.password,
     });
 
-    return res.data;
+    return res.data.result;
   }
 );
 
@@ -35,28 +35,7 @@ export const login = createAsyncThunk(
       password: state.userData.password,
     });
 
-    return res.data;
-  }
-);
-
-export const logout = createAsyncThunk(
-  `${modulePrefix}/logout`,
-  async (_, { getState }) => {
-    const state = getState();
-
-    const res = await axiosPrivate.post(
-      `logout`,
-      {
-        token: state.userData?.user?.refreshToken,
-      },
-      {
-        headers: {
-          authorization: `Bearer ${state.userData?.user?.accessToken}`,
-        },
-      }
-    );
-
-    return res.data;
+    return res.data.result;
   }
 );
 
@@ -89,6 +68,14 @@ export const userSlice = createSlice({
     updatePassword(state, action) {
       state.password = action.payload;
     },
+    logoutUser(state, action) {
+      localStorage.removeItem("user");
+      state.user = null;
+      state.username = "";
+      state.password = "";
+      state.success = false;
+      state.error = false;
+    }
   },
   extraReducers: (builder) => {
     builder
@@ -105,14 +92,6 @@ export const userSlice = createSlice({
           state.user = action.payload;
         }
       )
-      .addCase(logout.fulfilled, (state) => {
-        localStorage.removeItem("user");
-        state.user = null;
-        state.username = "";
-        state.password = "";
-        state.success = false;
-        state.error = false;
-      })
       .addCase(refreshToken.fulfilled, (state, action) => {
         localStorage.setItem("user", JSON.stringify(action.payload));
         state.user = action.payload;
