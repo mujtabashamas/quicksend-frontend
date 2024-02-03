@@ -16,13 +16,15 @@ axiosPrivate.interceptors.request.use(
 
     let currentDate = new Date();
     if (user?.accessToken) {
-      const decodedToken = jwtDecode(user?.accessToken);
-      if (decodedToken.exp * 1000 < currentDate.getTime()) {
-        await store.dispatch(refreshToken());
-        if (config?.headers) {
-          config.headers["authorization"] = `Bearer ${store?.getState()?.userData?.user?.accessToken}`;
-        }
-      }
+      config.headers["authorization"] = `Bearer ${store?.getState()?.userData?.user?.accessToken}`;
+
+      // const decodedToken = jwtDecode(user?.accessToken);
+      // if (decodedToken.exp * 1000 < currentDate.getTime()) {
+      //   await store.dispatch(refreshToken());
+      //   if (config?.headers) {
+      //     config.headers["authorization"] = `Bearer ${store?.getState()?.userData?.user?.accessToken}`;
+      //   }
+      // }
     }
     return config;
   },

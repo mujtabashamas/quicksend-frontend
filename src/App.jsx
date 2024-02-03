@@ -9,6 +9,7 @@ import LazyLoader from 'components/LazyLoader';
 import { Suspense, lazy, useEffect } from 'react';
 import MainLayout from 'layouts/MainLayout';
 import DashboardLayout from 'layouts/DashboardLayout';
+import { useNavigate } from 'react-router-dom';
 // import "swiper/css/navigation";
 
 import 'swiper/css';
@@ -68,6 +69,12 @@ function App() {
 
   const user = useAppSelector((state) => state?.userData?.user);
 
+  // useEffect(() => {
+  //   if (user) {
+  //     console.log(user);
+  //   }
+  // }, [user, navigate]);
+
   return (
     <>
       <Contextprovider>
@@ -86,40 +93,28 @@ function App() {
                 <Route path='forget' element={<Forget />} />
                 <Route path='public-contract' element={<PublicContract />} />
               </Route>
-              {user && (
-                <Route path='/dashboard/*' element={<DashboardLayout />}>
-                  <Route index element={renderLazyComponent(Dashboard)} />
-                  <Route
-                    path='saprava'
-                    element={renderLazyComponent(Saprava)}
-                  />
-                  <Route
-                    path='predplatne'
-                    element={renderLazyComponent(Predplatne)}
-                  />
-                  <Route
-                    path='support'
-                    element={renderLazyComponent(Support)}
-                  />
-                  <Route path='moje' element={renderLazyComponent(Moje)} />
-                  <Route
-                    path='profile'
-                    element={renderLazyComponent(Profile)}
-                  />
-                  <Route
-                    path='analyze'
-                    element={renderLazyComponent(Analyze)}
-                  />
-                  <Route
-                    path='strategy'
-                    element={renderLazyComponent(Strategy)}
-                  />
-                  <Route
-                    path='create-email'
-                    element={renderLazyComponent(CreateEmail)}
-                  />
-                </Route>
-              )}
+              {/* {user && ( */}
+              <Route path='/dashboard/*' element={<DashboardLayout />}>
+                <Route index element={renderLazyComponent(Dashboard)} />
+                <Route path='saprava' element={renderLazyComponent(Saprava)} />
+                <Route
+                  path='predplatne'
+                  element={renderLazyComponent(Predplatne)}
+                />
+                <Route path='support' element={renderLazyComponent(Support)} />
+                <Route path='moje' element={renderLazyComponent(Moje)} />
+                <Route path='profile' element={renderLazyComponent(Profile)} />
+                <Route path='analyze' element={renderLazyComponent(Analyze)} />
+                <Route
+                  path='strategy'
+                  element={renderLazyComponent(Strategy)}
+                />
+                <Route
+                  path='create-email'
+                  element={renderLazyComponent(CreateEmail)}
+                />
+              </Route>
+              {/* )} */}
             </Routes>
           </ErrorBoundary>
         </Router>

@@ -1,5 +1,6 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { axiosPublic, axiosPrivate } from "../utils";
+import { toast } from 'react-toastify';
 
 const modulePrefix = "auth";
 
@@ -7,6 +8,8 @@ const initialState = {
   user: JSON.parse(localStorage?.getItem("user")) || null,
   email: "",
   password: "",
+  isAuthenticated: false,
+  loading: false,
   success: false,
   error: false,
 };
@@ -14,47 +17,92 @@ const initialState = {
 export const register = createAsyncThunk(
   `${modulePrefix}/register`,
   async (_, { getState }) => {
-    const state = getState();
+    try {
+      const state = getState();
 
-    const res = await axiosPublic.post(`${modulePrefix}/register`, {
-      email: state.userData.email,
-      password: state.userData.password,
-    });
+      const res = await axiosPublic.post(`${modulePrefix}/register`, {
+        email: state.userData.email,
+        password: state.userData.password,
+      });
 
-    return res.data.result;
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
+
+      return res.data.result;
+    } catch (error) {
+      console.log(error);
+      return rejectWithValue(error.response.data.error);
+    }
   }
 );
 
 export const login = createAsyncThunk(
   `${modulePrefix}/login`,
   async (_, { getState }) => {
-    const state = getState();
+    try {
+      const state = getState();
 
-    const res = await axiosPublic.post(`${modulePrefix}/login`, {
-      email: state.userData.email,
-      password: state.userData.password,
-    });
+      const res = await axiosPublic.post(`${modulePrefix}/login`, {
+        email: state.userData.email,
+        password: state.userData.password,
+      });
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
 
-    return res.data.result;
+      return res.data.result;
+    } catch (error) {
+      console.log(error);
+      return rejectWithValue(error.response.data.error);
+    }
+  }
+);
+
+export const checkToken = createAsyncThunk(
+  `${modulePrefix}/check`,
+  async (_, { getState }) => {
+    try {
+      const state = getState();
+      const res = await axiosPrivate.get(`${modulePrefix}/check`);
+
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
+
+      return res.data.result;
+    } catch (error) {
+      console.log(error);
+      return rejectWithValue(error.response.data.error);
+    }
   }
 );
 
 export const refreshToken = createAsyncThunk(
   `${modulePrefix}/refresh-token`,
   async (_, { getState }) => {
-    const state = getState();
+    try {
+      const state = getState();
+      const res = await axiosPublic.post(`${modulePrefix}/refresh-token`, {
+        token: state.userData.user?.refreshToken,
+      });
 
-    const res = await axiosPublic.post(`${modulePrefix}/refresh-token`, {
-      token: state.userData.user?.refreshToken,
-    });
+      const newUser = {
+        ...state.userData.user,
+        accessToken: res.data.accessToken,
+        refreshToken: res.data.refreshToken,
+      };
 
-    const newUser = {
-      ...state.userData.user,
-      accessToken: res.data.accessToken,
-      refreshToken: res.data.refreshToken,
-    };
+      return newUser;
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
 
-    return newUser;
+      return res.data.result;
+    } catch (error) {
+      console.log(error);
+      return rejectWithValue(error.response.data.error);
+    }
   }
 );
 
@@ -73,30 +121,54 @@ export const userSlice = createSlice({
       state.user = null;
       state.username = "";
       state.password = "";
+      state.isAuthenticated = false;
       state.success = false;
       state.error = false;
     }
   },
   extraReducers: (builder) => {
     builder
-      .addCase(
-        register.fulfilled,
-        (state, action) => {
-          localStorage.setItem("user", JSON.stringify(action.payload));
-          state.user = action.payload;
-        }
-      ).addCase(
-        login.fulfilled,
-        (state, action) => {
-          localStorage.setItem("user", JSON.stringify(action.payload));
-          state.user = action.payload;
-        }
-      )
+      .addCase(register.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(register.fulfilled, (state, action) => {
+        localStorage.setItem("user", JSON.stringify(action.payload));
+        state.user = action.payload;
+        state.loading = false;
+        state.isAuthenticated = true;
+      })
+      .addCase(register.rejected, (state, action) => {
+        state.error = action.payload;
+        state.loading = false;
+      })
+      .addCase(login.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(login.fulfilled, (state, action) => {
+        localStorage.setItem("user", JSON.stringify(action.payload));
+        state.user = action.payload;
+        state.loading = false;
+        state.isAuthenticated = true;
+      })
       .addCase(refreshToken.fulfilled, (state, action) => {
         localStorage.setItem("user", JSON.stringify(action.payload));
         state.user = action.payload;
-      });
+        state.loading = false;
+      })
+      .addCase(checkToken.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(checkToken.fulfilled, (state, action) => {
+        state.loading = false;
+        state.isAuthenticated = true;
+        state.user = { ...state.user, ...action.payload };
+      })
+      .addCase(checkToken.rejected, (state, action) => {
+        state.loading = false;
+        state.isAuthenticated = false;
+        state.user = null;
+      })
   },
 });
 
-export const { updateUserEmail, updatePassword } = userSlice.actions;
+export const { updateUserEmail, updatePassword, logoutUser } = userSlice.actions;

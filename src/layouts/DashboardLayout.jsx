@@ -5,7 +5,7 @@ import Search from '../Icons/Search';
 import Input from 'components/Input';
 import AppleStore from '../Icons/AppleStore';
 import GradientArrow from '../Icons/GradientArrow';
-import { Link } from "react-router-dom"
+import { Link } from 'react-router-dom';
 import Aside from 'components/Aside';
 import NavBar from 'components/NavBar';
 import MobileMenu from 'components/MobileMenu';
@@ -13,13 +13,31 @@ import MobileDrawer from 'components/MobileDrawer';
 import { useMyContext } from 'context/index';
 import { useLocation } from 'react-router-dom';
 
+import { useAppSelector, useAppDispatch } from '../store';
+import { useNavigate } from 'react-router-dom';
+import { checkToken } from '../features';
 
 const DashboardLayout = ({ children }) => {
-
-  const [isOpen, setIsOpen] = React.useState(false)
+  const [isOpen, setIsOpen] = React.useState(false);
   const toggleDrawer = () => {
-    setIsOpen((prevState) => !prevState)
-  }
+    setIsOpen((prevState) => !prevState);
+  };
+
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
+  const userData = useAppSelector((state) => state.userData);
+
+  React.useEffect(() => {
+    if (userData.user) {
+      dispatch(checkToken());
+    } else {
+      navigate('/login');
+    }
+  }, [navigate]);
+
+  React.useEffect(() => {
+    console.log(userData);
+  }, [userData]);
 
   const { pathname } = useLocation();
 
@@ -28,17 +46,15 @@ const DashboardLayout = ({ children }) => {
   React.useEffect(() => {
     // if (state.dashboardLoading) {
 
-    if (pathname === "/dashboard") {
+    if (pathname === '/dashboard') {
       setTimeout(() => {
-        setState({ dashboardLoading: false })
+        setState({ dashboardLoading: false });
       }, 2000);
-    }
-    else {
-      setState({ dashboardLoading: false })
-
+    } else {
+      setState({ dashboardLoading: false });
     }
     // }
-  }, [pathname])
+  }, [pathname]);
 
   const navBarList = [
     {
@@ -59,7 +75,7 @@ const DashboardLayout = ({ children }) => {
     {
       id: 99,
       label: 'Vytvoriť stratégiu',
-      to: '/dashboard/create-email'
+      to: '/dashboard/create-email',
     },
     {
       id: 4,
@@ -86,46 +102,67 @@ const DashboardLayout = ({ children }) => {
       label: 'Analýza stretégií',
       to: '/dashboard/analyze',
     },
-
-  ]
+  ];
   // const activeRoute = links.find(route => route.to === location.pathname);
-  const activeRoutes = navBarList.find(route => route.to === pathname);
+  const activeRoutes = navBarList.find((route) => route.to === pathname);
 
   return (
-    <div className="grid grid-cols-1  min-h-screen">
+    <div className='grid grid-cols-1  min-h-screen'>
       <Aside />
       <div className=' lg:ml-[250px]  '>
-        <main className={`flex-grow relative min-h-screen ${pathname === "/dashboard/analyze" ? "overflow-hidden" : ""}`}>
+        <main
+          className={`flex-grow relative min-h-screen ${
+            pathname === '/dashboard/analyze' ? 'overflow-hidden' : ''
+          }`}
+        >
           <NavBar />
           <div className='md:hidden sticky z-[999] top-0 bg-black  flex justify-between items-center p-5 '>
-
             <Link to='/dashboard'>
-              <img src='/images/Logo.svg' alt='logo' className='w-[130px] md:h-[30px]' />
+              <img
+                src='/images/Logo.svg'
+                alt='logo'
+                className='w-[130px] md:h-[30px]'
+              />
             </Link>
             <div onClick={toggleDrawer} className='flex items-center gap-2'>
               <p className='text-gray-90 text-xs font-normal'>FREE účet</p>
               <img src='/images/Avatar.png' />
               <GradientArrow />
             </div>
-
           </div>
-          {!isOpen && <div className='md:hidden h-1 bg-gradient-to-r from-indigo to-cyan w-full'></div>}
+          {!isOpen && (
+            <div className='md:hidden h-1 bg-gradient-to-r from-indigo to-cyan w-full'></div>
+          )}
           <div className='px-[1.5rem] md:px-[3.5rem] pb-[100px] md:pb-[1.5rem]  pt-7 md:pt-[2.5rem] mt-4 h-full'>
             <div className='md:hidden block relative'>
-              <Input className='!mb-0 py-3 px-4 rounded-lg text-base w-full !bg-gray-40 !border-none !placeholder:text-gray-90' placeholder='Hľadať klienta . . .' />
-              <div className='absolute right-2 top-[50%] translate-y-[-50%] bg-gray-40 px-1' style={{ minWidth: '24px', minHeight: '24px' /* Adjust size as needed */ }}>
+              <Input
+                className='!mb-0 py-3 px-4 rounded-lg text-base w-full !bg-gray-40 !border-none !placeholder:text-gray-90'
+                placeholder='Hľadať klienta . . .'
+              />
+              <div
+                className='absolute right-2 top-[50%] translate-y-[-50%] bg-gray-40 px-1'
+                style={{
+                  minWidth: '24px',
+                  minHeight: '24px' /* Adjust size as needed */,
+                }}
+              >
                 <Search className='z-10 w-6 h-6' />
               </div>
-
             </div>
 
-            <h1 className='font-poppins  md:hidden block text-2xl font-semibold mt-6 '>{activeRoutes?.label}</h1>
+            <h1 className='font-poppins  md:hidden block text-2xl font-semibold mt-6 '>
+              {activeRoutes?.label}
+            </h1>
 
             <Outlet />
           </div>
-          <div className={`   w-full p-4 px-[3.5rem] bg-white  mt-auto  ${pathname !== '/dashboard' ? 'absolute bottom-0 right-0' : ''} `} >
+          <div
+            className={`   w-full p-4 px-[3.5rem] bg-white  mt-auto  ${
+              pathname !== '/dashboard' ? 'absolute bottom-0 right-0' : ''
+            } `}
+          >
             <div className='hidden md:flex items-end justify-end gap-7.5'>
-              <img src="/images/android.svg" alt="" />
+              <img src='/images/android.svg' alt='' />
               <AppleStore />
             </div>
           </div>
