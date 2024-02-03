@@ -2,9 +2,13 @@ export {
   userSlice,
   updateUserEmail,
   updatePassword,
+  updateConfirmPassword,
+  updateResetCode,
   logoutUser,
   login,
   register,
   refreshToken,
-  checkToken
+  checkToken,
+  forgetPassword,
+  resetPassword,
 } from "./userSlice";

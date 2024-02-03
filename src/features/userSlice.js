@@ -106,6 +106,55 @@ export const refreshToken = createAsyncThunk(
   }
 );
 
+export const forgetPassword = createAsyncThunk(
+  `${modulePrefix}/forget-password`,
+  async (_, { getState }) => {
+    try {
+      const state = getState();
+      const res = await axiosPublic.post(`${modulePrefix}/forget-password`, {
+        email: state.userData.email,
+      });
+
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
+
+      toast.success('Password reset link is sended to your email.');
+      
+      return res.data.result;
+    } catch (error) {
+      console.log(error);
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data.error);
+    }
+  }
+);
+
+export const resetPassword = createAsyncThunk(
+  `${modulePrefix}/reset-password`,
+  async (_, { getState }) => {
+    try {
+      const state = getState();
+      const res = await axiosPublic.post(`${modulePrefix}/reset-password`, {
+        newPassword: state.userData.password,
+        confirmNewPassword: state.userData.confirmPassword,
+        resetCode: state.userData.resetCode,
+      });
+
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
+
+      toast.success('Password reset successfully.');
+      return res.data.result;
+    } catch (error) {
+      console.error(error);
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data.error);
+    }
+  }
+);
+
 export const userSlice = createSlice({
   name: "user",
   initialState,
@@ -115,6 +164,12 @@ export const userSlice = createSlice({
     },
     updatePassword(state, action) {
       state.password = action.payload;
+    },
+    updateConfirmPassword(state, action) {
+      state.confirmPassword = action.payload;
+    },
+    updateResetCode(state, action) {
+      state.resetCode = action.payload;
     },
     logoutUser(state, action) {
       localStorage.removeItem("user");
@@ -171,4 +226,4 @@ export const userSlice = createSlice({
   },
 });
 
-export const { updateUserEmail, updatePassword, logoutUser } = userSlice.actions;
+export const { updateUserEmail, updatePassword, updateConfirmPassword, updateResetCode, logoutUser } = userSlice.actions;
