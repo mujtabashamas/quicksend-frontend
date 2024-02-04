@@ -18,13 +18,11 @@ const initialState = {
 
 export const register = createAsyncThunk(
   `${modulePrefix}/register`,
-  async (_, { getState }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const state = getState();
-
       const res = await axiosPublic.post(`${modulePrefix}/register`, {
-        email: state.userData.email,
-        password: state.userData.password,
+        email: data.email,
+        password: data.password,
       });
 
       if (!res.data.result) {

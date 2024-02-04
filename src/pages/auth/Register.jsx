@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import Eye from '../../Icons/Eye';
 import Button from 'components/Button';
 import Input from 'components/Input';
@@ -7,56 +7,48 @@ import Loader from 'components/Loader';
 import { toast } from 'react-toastify';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
-import { updateUserEmail, updatePassword, register } from '../../features';
+import { register } from '../../features';
 
 function Register() {
   const userData = useAppSelector((state) => state.userData);
   const [passwordVisible, setPasswordVisible] = React.useState(false);
   const [passwordConfirmationVisible, setPasswordConfirmationVisible] =
     React.useState(false);
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [emailConfirmation, setEmailConfirmation] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const handleEmailChange = useCallback(
-    (value) => dispatch(updateUserEmail(value)),
-    [dispatch]
-  );
-
-  const handlePasswordChange = useCallback(
-    (value) => dispatch(updatePassword(value)),
-    [dispatch]
-  );
-
-  const handleRegistration = useCallback((e) => {
+  const handleRegistration = (e) => {
     e.preventDefault();
-
-    if (userData.email !== emailConfirmation) {
+    if (email !== emailConfirmation) {
       toast.error('Emails do not match');
       return;
     }
 
-    if (userData.password !== passwordConfirmation) {
+    if (password !== passwordConfirmation) {
       toast.error('Passwords do not match');
       return;
     }
-    console.log(userData.password)
-    if (userData.password.length < 6) {
+
+    if (password.length < 6) {
       toast.error('Password must be at least 6 characters long');
       return;
     }
 
-    dispatch(register());
-  }, [dispatch]);
+    dispatch(register({ email, password }));
+  };
 
   React.useEffect(() => {
     if (userData.isAuthenticated) {
       navigate('/dashboard');
     }
   }, [userData.isAuthenticated, navigate]);
-  console.log(userData)
+
   return (
     <>
       {userData.loading ? (
@@ -89,8 +81,8 @@ function Register() {
                   placeholder='E-mail'
                   type='email'
                   className=''
-                  value={userData.email}
-                  onChange={(e) => handleEmailChange(e.target.value)}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                 />
                 <div className='relative'>
                   <Input
@@ -110,8 +102,8 @@ function Register() {
                     required={true}
                     placeholder='Heslo'
                     type={passwordVisible ? 'text' : 'password'}
-                    value={userData.password}
-                    onChange={(e) => handlePasswordChange(e.target.value)}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
                   />
                   <div onClick={() => setPasswordVisible(!passwordVisible)}>
                     <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
@@ -141,8 +133,19 @@ function Register() {
                     type='submit'
                     color='gradient'
                     className=' !border-none !px-[59px]'
-
                   >
+                    {userData.loading && (
+                      <svg
+                        width='20'
+                        height='20'
+                        fill='currentColor'
+                        class='mr-2 animate-spin'
+                        viewBox='0 0 1792 1792'
+                        xmlns='http://www.w3.org/2000/svg'
+                      >
+                        <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                      </svg>
+                    )}
                     Pokračovať
                   </Button>
                 </div>
