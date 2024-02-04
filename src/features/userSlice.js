@@ -8,6 +8,7 @@ const initialState = {
   user: JSON.parse(localStorage?.getItem("user")) || null,
   email: "",
   password: "",
+  confirmPassword: "",
   isAuthenticated: false,
   loading: false,
   success: false,
@@ -119,8 +120,8 @@ export const forgetPassword = createAsyncThunk(
         return rejectWithValue(res.data.message);
       }
 
-      toast.success('Password reset link is sended to your email.');
-      
+      toast.success('Password reset link send to email.');
+
       return res.data.result;
     } catch (error) {
       console.log(error);
@@ -145,7 +146,28 @@ export const resetPassword = createAsyncThunk(
         return rejectWithValue(res.data.message);
       }
 
-      toast.success('Password reset successfully.');
+      toast.success('Password changed successfull.');
+      return res.data.result;
+    } catch (error) {
+      console.error(error);
+      toast.error(error.response.data.message);
+      return rejectWithValue(error.response.data.error);
+    }
+  }
+);
+
+export const resendEmailVerification = createAsyncThunk(
+  `${modulePrefix}/resend-verification`,
+  async (_, { getState }) => {
+    try {
+      const state = getState();
+      const res = await axiosPrivate.post(`${modulePrefix}/resend-verification`);
+
+      if (!res.data.result) {
+        return rejectWithValue(res.data.message);
+      }
+
+      toast.success('Email verification link send to email.');
       return res.data.result;
     } catch (error) {
       console.error(error);
@@ -223,6 +245,40 @@ export const userSlice = createSlice({
         state.isAuthenticated = false;
         state.user = null;
       })
+      .addCase(forgetPassword.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(forgetPassword.fulfilled, (state, action) => {
+        state.loading = false;
+      })
+      .addCase(forgetPassword.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(resetPassword.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(resetPassword.fulfilled, (state, action) => {
+        state.loading = false;
+        state.password = "";
+        state.confirmPassword = "";
+      })
+      .addCase(resetPassword.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+        state.password = "";
+        state.confirmPassword = "";
+      })
+      .addCase(resendEmailVerification.pending, (state, action) => {
+        state.loading = true;
+      })
+      .addCase(resendEmailVerification.fulfilled, (state, action) => {
+        state.loading = false;
+      })
+      .addCase(resendEmailVerification.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      });
   },
 });
 

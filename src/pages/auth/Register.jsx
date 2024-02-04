@@ -1,15 +1,21 @@
-import React, { useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import Eye from '../../Icons/Eye';
 import Button from 'components/Button';
 import Input from 'components/Input';
 import Loader from 'components/Loader';
 
+import { toast } from 'react-toastify';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
 import { updateUserEmail, updatePassword, register } from '../../features';
 
 function Register() {
   const userData = useAppSelector((state) => state.userData);
+  const [passwordVisible, setPasswordVisible] = React.useState(false);
+  const [passwordConfirmationVisible, setPasswordConfirmationVisible] =
+    React.useState(false);
+  const [emailConfirmation, setEmailConfirmation] = useState('');
+  const [passwordConfirmation, setPasswordConfirmation] = useState('');
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
@@ -24,10 +30,34 @@ function Register() {
     [dispatch]
   );
 
-  const handleRegistration = useCallback(
-    () => dispatch(register()),
-    [dispatch]
-  );
+  const handleRegistration = useCallback(() => {
+    if (!userData.email.includes('@')) {
+      toast.error('Invalid email');
+      return;
+    }
+
+    if (!emailConfirmation.includes('@')) {
+      toast.error('Invalid email confirmation');
+      return;
+    }
+
+    if (userData.email !== emailConfirmation) {
+      toast.error('Emails do not match');
+      return;
+    }
+
+    if (userData.password !== passwordConfirmation) {
+      toast.error('Passwords do not match');
+      return;
+    }
+
+    if (userData.password.length < 6) {
+      toast.error('Password must be at least 6 characters long');
+      return;
+    }
+
+    dispatch(register());
+  }, [dispatch]);
 
   React.useEffect(() => {
     if (userData.isAuthenticated) {
@@ -74,6 +104,8 @@ function Register() {
                     placeholder='Potvrdenie e-mailu'
                     type='email'
                     className=''
+                    value={emailConfirmation}
+                    onChange={(e) => setEmailConfirmation(e.target.value)}
                   />
                   <p className='text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo to-cyan absolute -bottom-1'>
                     Zaregistrujte sa a získajte zľavový kód (na email)
@@ -82,21 +114,29 @@ function Register() {
                 <div className='relative mt-4'>
                   <Input
                     placeholder='Heslo'
-                    type='password'
+                    type={passwordVisible ? 'text' : 'password'}
                     value={userData.password}
                     onChange={(e) => handlePasswordChange(e.target.value)}
                   />
-                  <div>
+                  <div onClick={() => setPasswordVisible(!passwordVisible)}>
                     <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                   </div>
                 </div>
                 <div className='relative'>
                   <Input
                     placeholder='Potvrdenie hesla'
-                    type='password'
+                    type={passwordConfirmationVisible ? 'text' : 'password'}
                     className='mb-4'
+                    value={passwordConfirmation}
+                    onChange={(e) => setPasswordConfirmation(e.target.value)}
                   />
-                  <div>
+                  <div
+                    onClick={() =>
+                      setPasswordConfirmationVisible(
+                        !passwordConfirmationVisible
+                      )
+                    }
+                  >
                     <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                   </div>
                 </div>

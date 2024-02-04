@@ -11,4 +11,5 @@ export {
   checkToken,
   forgetPassword,
   resetPassword,
+  resendEmailVerification
 } from "./userSlice";
