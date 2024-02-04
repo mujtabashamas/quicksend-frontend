@@ -4,10 +4,10 @@ import { refreshToken } from "../features";
 import { jwtDecode } from "jwt-decode";
 
 export const axiosPublic = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://example.herokuapp.com/api",
 });
 export const axiosPrivate = axios.create({
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://example.herokuapp.com/api",
 });
 
 axiosPrivate.interceptors.request.use(

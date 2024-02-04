@@ -30,16 +30,8 @@ function Register() {
     [dispatch]
   );
 
-  const handleRegistration = useCallback(() => {
-    if (!userData.email.includes('@')) {
-      toast.error('Invalid email');
-      return;
-    }
-
-    if (!emailConfirmation.includes('@')) {
-      toast.error('Invalid email confirmation');
-      return;
-    }
+  const handleRegistration = useCallback((e) => {
+    e.preventDefault();
 
     if (userData.email !== emailConfirmation) {
       toast.error('Emails do not match');
@@ -50,7 +42,7 @@ function Register() {
       toast.error('Passwords do not match');
       return;
     }
-
+    console.log(userData.password)
     if (userData.password.length < 6) {
       toast.error('Password must be at least 6 characters long');
       return;
@@ -64,7 +56,7 @@ function Register() {
       navigate('/dashboard');
     }
   }, [userData.isAuthenticated, navigate]);
-
+  console.log(userData)
   return (
     <>
       {userData.loading ? (
@@ -91,8 +83,9 @@ function Register() {
             </div> */}
             </div>
             <div className='grid md:grid-cols-2 gap-6'>
-              <form>
+              <form onSubmit={handleRegistration}>
                 <Input
+                  required={true}
                   placeholder='E-mail'
                   type='email'
                   className=''
@@ -101,6 +94,7 @@ function Register() {
                 />
                 <div className='relative'>
                   <Input
+                    required={true}
                     placeholder='Potvrdenie e-mailu'
                     type='email'
                     className=''
@@ -113,6 +107,7 @@ function Register() {
                 </div>
                 <div className='relative mt-4'>
                   <Input
+                    required={true}
                     placeholder='Heslo'
                     type={passwordVisible ? 'text' : 'password'}
                     value={userData.password}
@@ -124,6 +119,7 @@ function Register() {
                 </div>
                 <div className='relative'>
                   <Input
+                    required={true}
                     placeholder='Potvrdenie hesla'
                     type={passwordConfirmationVisible ? 'text' : 'password'}
                     className='mb-4'
@@ -142,14 +138,10 @@ function Register() {
                 </div>
                 <div className='hidden md:flex items-center justify-center mt-15'>
                   <Button
-                    // to='/dashboard'
                     type='submit'
                     color='gradient'
                     className=' !border-none !px-[59px]'
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleRegistration();
-                    }}
+
                   >
                     Pokračovať
                   </Button>

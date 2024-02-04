@@ -1,10 +1,13 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import Dashboard from '../Icons/Dashboard';
 import Add from '../Icons/Add';
 import Analyze from '../Icons/Analyze';
 import Settings from '../Icons/Settings';
 import Exit from '../Icons/Exit';
 import { Link, useLocation } from "react-router-dom"
+import { useAppSelector, useAppDispatch } from '../store';
+import { logoutUser } from '../features/userSlice';
+
 
 function Aside() {
   const location = useLocation();
@@ -40,7 +43,9 @@ function Aside() {
     //   to: '/',
     // },
   ]
+  const dispatch = useAppDispatch();
 
+  const handleLogout = useCallback(() => dispatch(logoutUser()), [dispatch]);
 
   return (
 
@@ -66,10 +71,10 @@ function Aside() {
           <Settings active={location.pathname === '/dashboard/support'} />
           Podpora
         </Link>
-        <Link to='/' className={`flex group gap-5 items-center px-3 py-2 hover:bg-white hover:text-black rounded-[10px] ${location.pathname === '/' ? 'text-black bg-white' : ''}`}>
+        <div onClick={()=>handleLogout()}  className={`flex cursor-pointer group gap-5 items-center px-3 py-2 hover:bg-white hover:text-black rounded-[10px] ${location.pathname === '/' ? 'text-black bg-white' : ''}`}>
           <Exit active={location.pathname === '/'} />
           Odhlásiť sa
-        </Link>
+        </div>
       </div>
     </aside>
 

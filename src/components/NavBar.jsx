@@ -178,12 +178,12 @@ function NavBar() {
                 </Link>
               </li>
               <li>
-                <Link
+                <div
                   onClick={handleLogout}
                   className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '
                 >
                   Odhlásiť
-                </Link>
+                </div>
               </li>
             </ul>
           </div>
