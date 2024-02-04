@@ -9,6 +9,7 @@ const initialState = {
   email: "",
   password: "",
   confirmPassword: "",
+  resetCode: "",
   isAuthenticated: false,
   loading: false,
   success: false,
