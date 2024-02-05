@@ -3,7 +3,7 @@ import React from 'react'
 function AppleStore(props) {
     return (
         <svg xmlns="http://www.w3.org/2000/svg" width="120" height="40" viewBox="0 0 120 40" fill="none" className={props.className}>
-        <g clip-path="url(#clip0_923_384)">
+        <g clipPath="url(#clip0_923_384)">
           <mask id="mask0_923_384"  maskUnits="userSpaceOnUse" x="0" y="0" width="120" height="40">
             <path d="M119.664 0H0V40H119.664V0Z" fill="white"/>
           </mask>

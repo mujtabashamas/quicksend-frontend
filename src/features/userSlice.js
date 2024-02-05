@@ -20,7 +20,7 @@ export const register = createAsyncThunk(
   `${modulePrefix}/register`,
   async (data, { rejectWithValue }) => {
     try {
-      const res = await axiosPublic.post(`${modulePrefix}/register`, {
+      const res = await axiosPrivate.post(`${modulePrefix}/register`, {
         email: data.email,
         password: data.password,
       });
@@ -39,13 +39,11 @@ export const register = createAsyncThunk(
 
 export const login = createAsyncThunk(
   `${modulePrefix}/login`,
-  async (_, { getState }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const state = getState();
-
-      const res = await axiosPublic.post(`${modulePrefix}/login`, {
-        email: state.userData.email,
-        password: state.userData.password,
+      const res = await axiosPrivate.post(`${modulePrefix}/login`, {
+        email: data.email,
+        password: data.password,
       });
       if (!res.data.result) {
         return rejectWithValue(res.data.message);
@@ -108,11 +106,10 @@ export const refreshToken = createAsyncThunk(
 
 export const forgetPassword = createAsyncThunk(
   `${modulePrefix}/forget-password`,
-  async (_, { getState }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const state = getState();
-      const res = await axiosPublic.post(`${modulePrefix}/forget-password`, {
-        email: state.userData.email,
+      const res = await axiosPrivate.post(`${modulePrefix}/forget-password`, {
+        email: data.email,
       });
 
       if (!res.data.result) {
@@ -132,13 +129,12 @@ export const forgetPassword = createAsyncThunk(
 
 export const resetPassword = createAsyncThunk(
   `${modulePrefix}/reset-password`,
-  async (_, { getState }) => {
+  async (data, { rejectWithValue }) => {
     try {
-      const state = getState();
-      const res = await axiosPublic.post(`${modulePrefix}/reset-password`, {
-        newPassword: state.userData.password,
-        confirmNewPassword: state.userData.confirmPassword,
-        resetCode: state.userData.resetCode,
+      const res = await axiosPrivate.post(`${modulePrefix}/reset-password`, {
+        newPassword: data.password,
+        confirmNewPassword: data.confirmPassword,
+        resetCode: data.resetCode,
       });
 
       if (!res.data.result) {

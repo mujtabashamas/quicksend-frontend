@@ -17,6 +17,7 @@ import 'swiper/css';
 import Dashboard from 'pages/dashboard/Dashboard';
 import Login from 'pages/auth/Login';
 import Register from 'pages/auth/Register';
+import VerifyEmail from 'pages/auth/VerifyEmail';
 import GDPR from 'pages/auth/GDPR';
 import AboutServices from 'pages/auth/AboutServices';
 import ForgetPassword from 'pages/auth/ForgetPassword';
@@ -94,26 +95,36 @@ function App() {
                 <Route path='public-contract' element={<PublicContract />} />
               </Route>
               {/* {user && ( */}
-              <Route path='/dashboard/*' element={<DashboardLayout />}>
-                <Route index element={renderLazyComponent(Dashboard)} />
-                <Route path='saprava' element={renderLazyComponent(Saprava)} />
-                <Route
-                  path='predplatne'
-                  element={renderLazyComponent(Predplatne)}
-                />
-                <Route path='support' element={renderLazyComponent(Support)} />
-                <Route path='moje' element={renderLazyComponent(Moje)} />
-                <Route path='profile' element={renderLazyComponent(Profile)} />
-                <Route path='analyze' element={renderLazyComponent(Analyze)} />
-                <Route
-                  path='strategy'
-                  element={renderLazyComponent(Strategy)}
-                />
-                <Route
-                  path='create-email'
-                  element={renderLazyComponent(CreateEmail)}
-                />
-              </Route>
+
+              <Route path='verify-email' element={<VerifyEmail />} />
+              {!user?.isVerified ? (
+                <>
+                  <Route path='/dashboard/*' element={<Navigate replace to='/verify-email' />} />
+                </>
+              ) : (
+                <>
+                  <Route path='/dashboard/*' element={<DashboardLayout />}>
+                    <Route index element={renderLazyComponent(Dashboard)} />
+                    <Route path='saprava' element={renderLazyComponent(Saprava)} />
+                    <Route
+                      path='predplatne'
+                      element={renderLazyComponent(Predplatne)}
+                    />
+                    <Route path='support' element={renderLazyComponent(Support)} />
+                    <Route path='moje' element={renderLazyComponent(Moje)} />
+                    <Route path='profile' element={renderLazyComponent(Profile)} />
+                    <Route path='analyze' element={renderLazyComponent(Analyze)} />
+                    <Route
+                      path='strategy'
+                      element={renderLazyComponent(Strategy)}
+                    />
+                    <Route
+                      path='create-email'
+                      element={renderLazyComponent(CreateEmail)}
+                    />
+                  </Route>
+                </>
+              )}
               {/* )} */}
             </Routes>
           </ErrorBoundary>

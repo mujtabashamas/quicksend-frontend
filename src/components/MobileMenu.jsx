@@ -25,9 +25,9 @@ function MobileMenu() {
                             <path d="M31.1925 20.6971H24.8951V14.3995C24.8951 13.6267 24.2684 13 23.4957 13H22.0963C21.3235 13 20.6968 13.6267 20.6968 14.3995V20.6971H14.3994C13.6267 20.6971 13 21.3238 13 22.0965V23.496C13 24.2688 13.6267 24.8955 14.3994 24.8955H20.6968V31.1931C20.6968 31.9658 21.3235 32.5925 22.0963 32.5925H23.4957C24.2684 32.5925 24.8951 31.9658 24.8951 31.1931V24.8955H31.1925C31.9653 24.8955 32.592 24.2688 32.592 23.496V22.0965C32.592 21.3238 31.9653 20.6971 31.1925 20.6971Z" fill="white" />
                             <defs>
                                 <linearGradient id="paint0_linear_989_127" x1="0" y1="23.07" x2="46.1387" y2="23.07" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#30E3EA" />
-                                    <stop offset="0.0001" stop-color="#6722FF" />
-                                    <stop offset="1" stop-color="#30E3EA" />
+                                    <stop stopColor="#30E3EA" />
+                                    <stop offset="0.0001" stopColor="#6722FF" />
+                                    <stop offset="1" stopColor="#30E3EA" />
                                 </linearGradient>
                             </defs>
                         </svg>

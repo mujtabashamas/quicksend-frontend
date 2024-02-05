@@ -12,26 +12,33 @@ import Loader from 'components/Loader';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
 import { updateUserEmail, updatePassword, login } from '../../features';
+import { toast } from 'react-toastify';
 
 const Login = () => {
   const [passwordVisible, setPasswordVisible] = React.useState(false);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
 
   const userData = useAppSelector((state) => state.userData);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const handleEmailChange = useCallback(
-    (value) => dispatch(updateUserEmail(value)),
-    [dispatch]
-  );
+  const handleLogin = (e) => {
+    e.preventDefault();
 
-  const handlePasswordChange = useCallback(
-    (value) => dispatch(updatePassword(value)),
-    [dispatch]
-  );
+    if (email === '') {
+      toast.error('Email cannot be empty');
+      return;
+    }
 
-  const handleLogin = useCallback(() => dispatch(login()), [dispatch]);
+    if (password === '') {
+      toast.error('Password cannot be empty');
+      return;
+    }
+
+    dispatch(login({ email, password }));
+  };
 
   React.useEffect(() => {
     if (userData.isAuthenticated) {
@@ -41,133 +48,139 @@ const Login = () => {
 
   return (
     <>
-      {userData.loading ? (
-        <Loader />
-      ) : (
-        <div className='max-w-[1440px] mx-auto w-full pb-8 pt-[5rem] md:py-[102px]'>
-          <div className='max-w-[1000px] mx-auto text-black'>
-            <div className='grid md:grid-cols-2'>
-              <div className='bg-gray-50 md:bg-white order-last md:order-first  px-4  pb-[53px] md:pb-0 pt-8 md:pt-0 mt-11 md:mt-0'>
-                <h1 className='mb-6 text-4xl font-medium text-center md:text-start'>
-                  Registrácia
-                </h1>
-                <div className='md:border md:border-r-gray-200 md:border-y-0 md:border-l-0 md:pr-[62px]'>
-                  <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
-                    <System className='w-14 h-14' />
-                    Získate prístup do systému, ktorý vám pomôže tvoriť
-                    strategický email marketing
-                  </div>
-                  <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
-                    <Phone />K dispozícii aj mobilná aplikácia Google Play a App
-                    Store
-                  </div>
-                  <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
-                    <Intel />
-                    Systém podporujúci (AI) umelú inteligenciu
-                  </div>
-                  <div className='text-base font-light mb-12 md:mb-9 flex items-center gap-6'>
-                    <Authentication />
-                    Uživateľsky veľmi jednuduché rozhranie
-                  </div>
-                  <div className='bg-green-100 rounded-[10px] md:ml-[57px] mb-5 '>
-                    <h2 className='text-green-200 px-7 py-4 text-base text-center font-medium'>
-                      Registrácia je veľmi jednoduchá a nezaberie vám viac ako
-                      jednu minútu.
-                    </h2>
-                  </div>
-                  <div className='md:ml-[57px]'>
-                    <Button
-                      color='gradient'
-                      to='/register'
-                      className='w-full border-none px-4 py-2.5 text-[10px] md:text-base font-medium rounded-md'
-                    >
-                      Registrovať
-                    </Button>
-                  </div>
+      <div className='max-w-[1440px] mx-auto w-full pb-8 pt-[5rem] md:py-[102px]'>
+        <div className='max-w-[1000px] mx-auto text-black'>
+          <div className='grid md:grid-cols-2'>
+            <div className='bg-gray-50 md:bg-white order-last md:order-first  px-4  pb-[53px] md:pb-0 pt-8 md:pt-0 mt-11 md:mt-0'>
+              <h1 className='mb-6 text-4xl font-medium text-center md:text-start'>
+                Registrácia
+              </h1>
+              <div className='md:border md:border-r-gray-200 md:border-y-0 md:border-l-0 md:pr-[62px]'>
+                <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
+                  <System className='w-14 h-14' />
+                  Získate prístup do systému, ktorý vám pomôže tvoriť
+                  strategický email marketing
+                </div>
+                <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
+                  <Phone />K dispozícii aj mobilná aplikácia Google Play a App
+                  Store
+                </div>
+                <div className='text-base font-light mb-5 md:mb-9 flex items-center gap-6'>
+                  <Intel />
+                  Systém podporujúci (AI) umelú inteligenciu
+                </div>
+                <div className='text-base font-light mb-12 md:mb-9 flex items-center gap-6'>
+                  <Authentication />
+                  Uživateľsky veľmi jednuduché rozhranie
+                </div>
+                <div className='bg-green-100 rounded-[10px] md:ml-[57px] mb-5 '>
+                  <h2 className='text-green-200 px-7 py-4 text-base text-center font-medium'>
+                    Registrácia je veľmi jednoduchá a nezaberie vám viac ako
+                    jednu minútu.
+                  </h2>
+                </div>
+                <div className='md:ml-[57px]'>
+                  <Button
+                    color='gradient'
+                    to='/register'
+                    className='w-full border-none px-4 py-2.5 text-[10px] md:text-base font-medium rounded-md'
+                  >
+                    Registrovať
+                  </Button>
                 </div>
               </div>
-              <div className='md:pl-12 px-4 '>
-                <h1 className='mb-4 text-4xl font-medium text-center md:text-start'>
-                  Prihlásenie
-                </h1>
+            </div>
+            <div className='md:pl-12 px-4 '>
+              <h1 className='mb-4 text-4xl font-medium text-center md:text-start'>
+                Prihlásenie
+              </h1>
 
-                <form>
-                  <fieldset className='rounded-xl p-6 border border-gray-200'>
-                    <legend className='text-sm font-normal px-2'>
-                      Máte účet priamo na QuickSend
-                    </legend>
+              <form onSubmit={handleLogin}>
+                <fieldset className='rounded-xl p-6 border border-gray-200'>
+                  <legend className='text-sm font-normal px-2'>
+                    Máte účet priamo na QuickSend
+                  </legend>
+                  <Input
+                    placeholder='E-mail'
+                    type='email'
+                    className=' pr-10'
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <div className='relative'>
                     <Input
-                      placeholder='E-mail'
-                      type='email'
-                      className=' pr-10'
-                      value={userData.email}
-                      onChange={(e) => handleEmailChange(e.target.value)}
+                      placeholder='Heslo'
+                      type={passwordVisible ? 'text' : 'password'}
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
                     />
-                    <div className='relative'>
-                      <Input
-                        placeholder='Heslo'
-                        type={passwordVisible ? 'text' : 'password'}
-                        value={userData.password}
-                        onChange={(e) => handlePasswordChange(e.target.value)}
-                      />
-                      <div
-                        onClick={() => {
-                          setPasswordVisible(!passwordVisible);
-                        }}
-                      >
-                        <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
-                      </div>
-                    </div>
-
-                    <div className='mb-5 '>
-                      <div class='flex items-center'>
-                        <input
-                          type='checkbox'
-                          id='customCheckbox'
-                          class='hidden-checkbox'
-                        />
-                        <label
-                          for='customCheckbox'
-                          class='styled-checkbox'
-                        ></label>
-                        <label
-                          for='customCheckbox'
-                          class='ml-2 text-sm font-light flex items-center gap-2 cursor-pointer'
-                        >
-                          {' '}
-                          Zapamätaj si ma
-                        </label>
-                      </div>
-                    </div>
-                    <Button
-                      color='gradient'
-                      // to='/dashboard'
-                      type='submit'
-                      className='w-full !border-none'
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleLogin();
+                    <div
+                      onClick={() => {
+                        setPasswordVisible(!passwordVisible);
                       }}
                     >
+                      <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
+                    </div>
+                  </div>
+
+                  <div className='mb-5 '>
+                    <div className='flex items-center'>
+                      <input
+                        type='checkbox'
+                        id='customCheckbox'
+                        className='hidden-checkbox'
+                      />
+                      <label
+                        htmlFor='customCheckbox'
+                        className='styled-checkbox'
+                      ></label>
+                      <label
+                        htmlFor='customCheckbox'
+                        className='ml-2 text-sm font-light flex items-center gap-2 cursor-pointer'
+                      >
+                        {' '}
+                        Zapamätaj si ma
+                      </label>
+                    </div>
+                  </div>
+                  <Button
+                    color='gradient'
+                    // to='/dashboard'
+                    type='submit'
+                    className='w-full !border-none'
+                  >
+                    <span className="flex flex-row justify-center gap-2">
+                      {userData.loading && (
+                        <svg
+                          width='20'
+                          height='20'
+                          fill='currentColor'
+                          className='animate-spin'
+                          viewBox='0 0 1792 1792'
+                          xmlns='http://www.w3.org/2000/svg'
+                        >
+                          <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                        </svg>
+                      )}
                       Prihlásiť
-                    </Button>
-                    <a
-                      href='/forget-password'
-                      className='mt-4 flex justify-center md:justify-end items-center text-xs font-normal gap-2 text-gray-400'
-                    >
-                      <Lock />
-                      Zabudnuté heslo?
-                    </a>
-                    {/* <div className='block md:hidden text-base font-normal underline mt-3 text-center'>
+                    </span>
+                  </Button>
+                  <a
+                    href='/forget-password'
+                    className='mt-4 flex justify-center md:justify-end items-center text-xs font-normal gap-2 text-gray-400'
+                  >
+                    <Lock />
+                    Zabudnuté heslo?
+                  </a>
+                  {/* <div className='block md:hidden text-base font-normal underline mt-3 text-center'>
                   Nová registrácia
                 </div> */}
-                  </fieldset>
-                </form>
-              </div>
+                </fieldset>
+              </form>
             </div>
           </div>
         </div>
-      )}
+      </div>
     </>
   );
 };

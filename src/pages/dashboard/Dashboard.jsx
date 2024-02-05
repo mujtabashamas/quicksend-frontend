@@ -56,11 +56,6 @@ function Dashboard() {
   const [isOpen, setIsOpen] = React.useState(false);
   const dispatch = useAppDispatch();
 
-  const handleResendEmailVerification = useCallback(
-    () => dispatch(resendEmailVerification()),
-    [dispatch]
-  );
-
   function closeModal() {
     setIsOpen(false);
   }
@@ -99,37 +94,21 @@ function Dashboard() {
   return (
     <div className='relative h-full w-full'>
       {(state.dashboardLoader || userData.loading) && (
-        <div class='spinner-container'>
-          <div class='dot-spinner'>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
-            <div class='dot-spinner__dot'></div>
+        <div className='spinner-container'>
+          <div className='dot-spinner'>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
+            <div className='dot-spinner__dot'></div>
           </div>
         </div>
       )}
       <div className='flex flex-col w-full mx-auto mt-3 md:mt-0'>
         <div className='hidden md:flex items-center z-10 bg-white  flex-wrap  pb-[0rem]  gap-2 md:gap-5 overflow-blur-right'>
-          {userData.user && (
-            <>
-              {!userData.user.isVerified && (
-                <div className='flex items-center justify-center text-base md:text-xl font-semibold text-black bg-gray-40 w-full px-3 md:px-8 rounded-[5px] py-2 cursor-pointer'>
-                  Email is not verified
-                  <Button
-                    color='gradient'
-                    className='!border-none ml-4'
-                    onClick={() => handleResendEmailVerification()}
-                  >
-                    Resend Email
-                  </Button>
-                </div>
-              )}
-            </>
-          )}
           <div className=''>
             <AddPopOver />
           </div>
