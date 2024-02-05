@@ -8,6 +8,7 @@ const initialState = {
   user: JSON.parse(localStorage?.getItem("user")) || null,
   isAuthenticated: false,
   loading: false,
+  reqLoading: false,
   success: false,
   error: false,
 };
@@ -22,12 +23,18 @@ export const register = createAsyncThunk(
       });
 
       if (!res.data.result) {
+        if (res.data.message) {
+          toast.error(res.data.message);
+        }
         return rejectWithValue(res.data.message);
       }
 
       return res.data.result;
     } catch (error) {
       console.log(error);
+      if (error?.response?.data?.message) {
+        toast.error(error.response.data.message);
+      }
       return rejectWithValue(error.response.data.error);
     }
   }
@@ -41,13 +48,20 @@ export const login = createAsyncThunk(
         email: data.email,
         password: data.password,
       });
+
       if (!res.data.result) {
+        if (res.data.message) {
+          toast.error(res.data.message);
+        }
         return rejectWithValue(res.data.message);
       }
 
       return res.data.result;
     } catch (error) {
       console.log(error);
+      if (error?.response?.data?.message) {
+        toast.error(error.response.data.message);
+      }
       return rejectWithValue(error.response.data.error);
     }
   }
@@ -109,6 +123,9 @@ export const forgetPassword = createAsyncThunk(
       });
 
       if (!res.data.result) {
+        if (res.data.message) {
+          toast.error(res.data.message);
+        }
         return rejectWithValue(res.data.message);
       }
 
@@ -117,7 +134,9 @@ export const forgetPassword = createAsyncThunk(
       return res.data.result;
     } catch (error) {
       console.log(error);
-      toast.error(error.response.data.message);
+      if (error?.response?.data?.message) {
+        toast.error(error.response.data.message);
+      }
       return rejectWithValue(error.response.data.error);
     }
   }
@@ -134,6 +153,9 @@ export const resetPassword = createAsyncThunk(
       });
 
       if (!res.data.result) {
+        if (res.data.message) {
+          toast.error(res.data.message);
+        }
         return rejectWithValue(res.data.message);
       }
 
@@ -141,7 +163,9 @@ export const resetPassword = createAsyncThunk(
       return res.data.result;
     } catch (error) {
       console.error(error);
-      toast.error(error.response.data.message);
+      if (error?.response?.data?.message) {
+        toast.error(error.response.data.message);
+      }
       return rejectWithValue(error.response.data.error);
     }
   }
@@ -155,6 +179,9 @@ export const resendEmailVerification = createAsyncThunk(
       const res = await axiosPrivate.post(`${modulePrefix}/resend-verification`);
 
       if (!res.data.result) {
+        if (res.data.message) {
+          toast.error(res.data.message);
+        }
         return rejectWithValue(res.data.message);
       }
 
@@ -162,7 +189,9 @@ export const resendEmailVerification = createAsyncThunk(
       return res.data.result;
     } catch (error) {
       console.error(error);
-      toast.error(error.response.data.message);
+      if (error?.response?.data?.message) {
+        toast.error(error.response.data.message);
+      }
       return rejectWithValue(error.response.data.error);
     }
   }
@@ -206,6 +235,10 @@ export const userSlice = createSlice({
         state.loading = false;
         state.isAuthenticated = true;
       })
+      .addCase(login.rejected, (state, action) => {
+        state.error = action.payload;
+        state.loading = false;
+      })
       .addCase(refreshToken.fulfilled, (state, action) => {
         localStorage.setItem("user", JSON.stringify(action.payload));
         state.user = action.payload;
@@ -245,13 +278,13 @@ export const userSlice = createSlice({
         state.error = action.payload;
       })
       .addCase(resendEmailVerification.pending, (state, action) => {
-        state.loading = true;
+        state.reqLoading = true;
       })
       .addCase(resendEmailVerification.fulfilled, (state, action) => {
-        state.loading = false;
+        state.reqLoading = false;
       })
       .addCase(resendEmailVerification.rejected, (state, action) => {
-        state.loading = false;
+        state.reqLoading = false;
         state.error = action.payload;
       });
   },

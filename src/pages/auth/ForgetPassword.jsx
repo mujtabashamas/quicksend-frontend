@@ -15,6 +15,7 @@ function ForgetPassword() {
 
   const handleForgetPassword = (e) => {
     e.preventDefault();
+    if (userData.loading) return;
 
     if (email === '') {
       toast.error('Email cannot be empty');

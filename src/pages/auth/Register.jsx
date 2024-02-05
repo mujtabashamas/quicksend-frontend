@@ -26,6 +26,7 @@ function Register() {
 
   const handleRegistration = (e) => {
     e.preventDefault();
+    if (userData.loading) return;
     if (
       email === '' ||
       password === '' ||
