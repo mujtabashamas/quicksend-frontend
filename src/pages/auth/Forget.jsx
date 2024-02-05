@@ -6,12 +6,7 @@ import Loader from 'components/Loader';
 
 import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
-import {
-  updatePassword,
-  updateConfirmPassword,
-  updateResetCode,
-  resetPassword,
-} from '../../features';
+import { resetPassword } from '../../features';
 
 import { toast } from 'react-toastify';
 
@@ -94,7 +89,7 @@ function Forget() {
                 type='submit'
                 className=' w-full md:w-[200px] bg-gradient-to-r  from-indigo to-cyan text-white'
               >
-                <span className="flex flex-row justify-center gap-2">
+                <span className='flex flex-row justify-center gap-2'>
                   {userData.loading && (
                     <svg
                       width='20'

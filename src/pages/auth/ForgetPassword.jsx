@@ -6,7 +6,7 @@ import Loader from 'components/Loader';
 import { toast } from 'react-toastify';
 
 import { useAppSelector, useAppDispatch } from '../../store';
-import { updateUserEmail, forgetPassword } from '../../features';
+import { forgetPassword } from '../../features';
 
 function ForgetPassword() {
   const userData = useAppSelector((state) => state.userData);
@@ -31,8 +31,8 @@ function ForgetPassword() {
             Zabudnuté heslo?
           </h1>
           <p className='text-base md:text-lg font-normal mb-3.5'>
-            Zadajte email, ktorý ste uviedli pri registrácii. Na tento email
-            Vám bude odoslaný verifikačný kód.
+            Zadajte email, ktorý ste uviedli pri registrácii. Na tento email Vám
+            bude odoslaný verifikačný kód.
           </p>
           <Input
             placeholder='E-mail'
@@ -46,7 +46,7 @@ function ForgetPassword() {
               handleForgetPassword(e);
             }}
           >
-            <span className="flex flex-row justify-center gap-2">
+            <span className='flex flex-row justify-center gap-2'>
               {userData.loading && (
                 <svg
                   width='20'

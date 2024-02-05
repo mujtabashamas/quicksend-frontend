@@ -19,12 +19,23 @@ function Register() {
   const [password, setPassword] = useState('');
   const [emailConfirmation, setEmailConfirmation] = useState('');
   const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  const [agreement, setAgreement] = useState(false);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
   const handleRegistration = (e) => {
     e.preventDefault();
+    if (
+      email === '' ||
+      password === '' ||
+      emailConfirmation === '' ||
+      passwordConfirmation === ''
+    ) {
+      toast.error('Please fill in all fields');
+      return;
+    }
+
     if (email !== emailConfirmation) {
       toast.error('Emails do not match');
       return;
@@ -37,6 +48,11 @@ function Register() {
 
     if (password.length < 6) {
       toast.error('Password must be at least 6 characters long');
+      return;
+    }
+
+    if (!agreement) {
+      toast.error('Please agree to the terms and conditions');
       return;
     }
 
@@ -117,9 +133,7 @@ function Register() {
                 />
                 <div
                   onClick={() =>
-                    setPasswordConfirmationVisible(
-                      !passwordConfirmationVisible
-                    )
+                    setPasswordConfirmationVisible(!passwordConfirmationVisible)
                   }
                 >
                   <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
@@ -131,7 +145,7 @@ function Register() {
                   color='gradient'
                   className=' !border-none !px-[59px]'
                 >
-                  <span className="flex flex-row gap-2">
+                  <span className='flex flex-row gap-2'>
                     {userData.loading && (
                       <svg
                         width='20'
@@ -153,11 +167,17 @@ function Register() {
               <div className=' flex items-start gap-2  '>
                 <div className='flex items-center'>
                   <input
+                    required={true}
                     type='checkbox'
                     id='customCheckbox'
                     className='hidden-checkbox'
+                    checked={agreement}
+                    onChange={(e) => setAgreement(e.target.checked)}
                   />
-                  <label htmlFor='customCheckbox' className='styled-checkbox'></label>
+                  <label
+                    htmlFor='customCheckbox'
+                    className='styled-checkbox'
+                  ></label>
                 </div>
                 <p className='text-sm  font-light'>
                   {' '}
@@ -168,12 +188,11 @@ function Register() {
                   používania, s ich obsahom som sa oboznámil/a a zaväzujem sa
                   ich dodržiavať. Zároveň potvrdzujem, že som bol/a riadne
                   informovaný/á, že udelením súhlasu so začatím poskytovania
-                  služby QUICKSend pred uplynutím lehoty (14 dní) na
-                  odstúpenie od zmluvy strácam právo na odstúpenie od zmluvy{' '}
+                  služby QUICKSend pred uplynutím lehoty (14 dní) na odstúpenie
+                  od zmluvy strácam právo na odstúpenie od zmluvy{' '}
                   <span className='font-semibold'>
-                    a vyslovene súhlasím aby mi bola služba QuickSend
-                    poskytnutá pred uplynutím lehoty (14 dní) na odstúpenie od
-                    zmluvy.
+                    a vyslovene súhlasím aby mi bola služba QuickSend poskytnutá
+                    pred uplynutím lehoty (14 dní) na odstúpenie od zmluvy.
                   </span>{' '}
                   Bol/a som takisto oboznámený/á s tým, že súčasťou objednávky
                   za službu QUICKSend je povinnosť zaplatiť cenu za službu.{' '}

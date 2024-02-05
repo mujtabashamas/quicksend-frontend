@@ -6,10 +6,6 @@ const modulePrefix = "auth";
 
 const initialState = {
   user: JSON.parse(localStorage?.getItem("user")) || null,
-  email: "",
-  password: "",
-  confirmPassword: "",
-  resetCode: "",
   isAuthenticated: false,
   loading: false,
   success: false,
@@ -176,18 +172,6 @@ export const userSlice = createSlice({
   name: "user",
   initialState,
   reducers: {
-    updateUserEmail(state, action) {
-      state.email = action.payload;
-    },
-    updatePassword(state, action) {
-      state.password = action.payload;
-    },
-    updateConfirmPassword(state, action) {
-      state.confirmPassword = action.payload;
-    },
-    updateResetCode(state, action) {
-      state.resetCode = action.payload;
-    },
     logoutUser(state, action) {
       localStorage.removeItem("user");
       state.user = null;
@@ -255,14 +239,10 @@ export const userSlice = createSlice({
       })
       .addCase(resetPassword.fulfilled, (state, action) => {
         state.loading = false;
-        state.password = "";
-        state.confirmPassword = "";
       })
       .addCase(resetPassword.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
-        state.password = "";
-        state.confirmPassword = "";
       })
       .addCase(resendEmailVerification.pending, (state, action) => {
         state.loading = true;
@@ -277,4 +257,4 @@ export const userSlice = createSlice({
   },
 });
 
-export const { updateUserEmail, updatePassword, updateConfirmPassword, updateResetCode, logoutUser } = userSlice.actions;
+export const { logoutUser } = userSlice.actions;

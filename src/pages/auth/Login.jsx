@@ -11,7 +11,7 @@ import Loader from 'components/Loader';
 
 import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
-import { updateUserEmail, updatePassword, login } from '../../features';
+import { login } from '../../features';
 import { toast } from 'react-toastify';
 
 const Login = () => {
@@ -149,7 +149,7 @@ const Login = () => {
                     type='submit'
                     className='w-full !border-none'
                   >
-                    <span className="flex flex-row justify-center gap-2">
+                    <span className='flex flex-row justify-center gap-2'>
                       {userData.loading && (
                         <svg
                           width='20'
