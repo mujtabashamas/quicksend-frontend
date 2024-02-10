@@ -5,17 +5,16 @@ import { Fragment, useState } from 'react'
 import Input from 'components/Input'
 import Button from 'components/Button'
 import { toast } from 'react-toastify';
-import { removeUserFromWorkspace } from '../../api/index';
 
-function EditModal({ isOpenEdit, closeModalEdit, user }) {
+function EditModal({ isOpenEdit, closeModalEdit, data, handleDelete }) {
   const [loading, setLoading] = useState(false)
 
-  const handleDelete = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault()
     setLoading(true)
 
-    removeUserFromWorkspace(user).then((data) => {
-      if (data) {
+    handleDelete(data).then((result) => {
+      if (result) {
         setTimeout(() => {
           setLoading(false)
           closeModalEdit()
@@ -67,7 +66,7 @@ function EditModal({ isOpenEdit, closeModalEdit, user }) {
                 {/* <Input placeholder='Email' type='email' /> */}
                 <div className='flex flex-end gap-4'>
                   <Button color='gradient' className='w-full' onClick={(e) => closeModalEdit()}>Zrušiť</Button>
-                  <Button className='w-full bg-[#DC0F19] text-white' onClick={(e) => handleDelete(e)}>
+                  <Button className='w-full bg-[#DC0F19] text-white' onClick={(e) => handleSubmit(e)}>
                     <span className='flex flex-row justify-center gap-2'>
                       {loading && (
                         <svg

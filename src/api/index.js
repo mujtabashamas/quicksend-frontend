@@ -136,7 +136,70 @@ export const getSenderEmails = async () => {
             }
             return res.data.message;
         }
+        
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.error;
+    }
+}
 
+export const removeSenderEmail = async (senderEmail) => {
+    try {
+        const { _id } = senderEmail;
+        const res = await axiosPrivate.delete('workspace/sender-email/' + _id);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.error;
+    }
+}
+
+export const addorEditCategory = async (data) => {
+    try {
+        const res = await axiosPrivate.post('workspace/category', data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.error;
+    }
+}
+
+export const getCategories = async () => {
+    try {
+        const res = await axiosPrivate.get('workspace/category');
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        
         return res.data.result;
     } catch (error) {
         console.log(error);

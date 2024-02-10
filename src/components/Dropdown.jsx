@@ -1,13 +1,26 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Listbox, Transition } from '@headlessui/react';
 import ArrowDown from '../Icons/ArrowDown';
 
-export default function Dropdown({ array, className, active, dark, strategy, drawer }) {
+export default function Dropdown({ array, className, active, dark, strategy, drawer, setValue, getValue}) {
   const [selected, setSelected] = useState(array[0]);
+  const [query, setQuery] = useState('');
+  const handleChange = (value) => {
+    setSelected(value);
+    if (setValue) {
+      setValue(value);
+    }
+  };
+
+  useEffect(() => {
+    if (getValue) {
+      setSelected(getValue);
+    }
+  }, [getValue]);
 
   return (
     <div className="">
-      <Listbox value={selected} onChange={setSelected}>
+      <Listbox value={selected} onChange={handleChange}>
         <div className="relative ">
           <Listbox.Button className={`relative min-w-full cursor-pointer text-left text-gray-15 border 
           border-gray-200 rounded-md focus-visible:ring-[#b3b5be] focus:border-[#b3b5be] 

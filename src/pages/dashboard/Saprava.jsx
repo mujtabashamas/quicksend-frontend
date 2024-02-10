@@ -5,7 +5,7 @@ import Button from 'components/Button'
 import SapravaModal from 'components/Modals/SaparvaModal'
 import EditModal from 'components/Modals/EditModal'
 import { toast } from 'react-toastify';
-import { getWorkspaceUsers } from '../../api/index';
+import { getWorkspaceUsers, removeUserFromWorkspace } from '../../api/index';
 
 function Saprava() {
     const [isOpen, setIsOpen] = React.useState(false)
@@ -39,6 +39,19 @@ function Saprava() {
         })
     }, [isOpen, isOpenEdit])
 
+    const handleDelete = (data) => {
+        return new Promise((resolve, reject) => {
+            removeUserFromWorkspace(data).then((result) => {
+                if (result) {
+                    setTimeout(() => {
+                        closeModalEdit()
+                    }, 1000);
+                    resolve(true)
+                }
+            })
+        });
+    }
+
     return (
         <div className=' text-gray-400 max-w-[920px] w-full mx-auto pt-7 md:pt-[76px]'>
             <h1 className='text-[32px] md:text-4xl leading-10 font-medium mb-5 md:mb-6'>Správa používateľov Vášho účtu</h1>
@@ -70,7 +83,7 @@ function Saprava() {
                                     <div className='cursor-pointer' onClick={(e) => openModalEdit()}>
                                         <TrashBin className=' mx-auto mr-0' />
                                     </div>
-                                    <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} user={user} />
+                                    <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} data={user} handleDelete={handleDelete} />
                                 </td>
                             </tr>
                         ))}

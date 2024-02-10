@@ -9,22 +9,26 @@ import Edit from '../Icons/Edit'
 import { Link } from "react-router-dom"
 import Close from '../Icons/Close'
 import { toast } from 'react-toastify';
-import { getSenderEmails } from '../api/index';
+import { getSenderEmails, addorEditCategory } from '../api/index';
 
-const Den = [
-    { id: 1, name: ' Email odosielateľa ' },
-    { id: 2, name: 'Arlene ' },
-    { id: 3, name: 'Devon ' },
-    { id: 4, name: 'Tom ' },
-    { id: 5, name: 'Tanya ' },
-    { id: 6, name: 'Hellen ' },
-]
+// const Den = [
+//     { id: 1, name: ' Email odosielateľa ' },
+//     { id: 2, name: 'Arlene ' },
+//     { id: 3, name: 'Devon ' },
+//     { id: 4, name: 'Tom ' },
+//     { id: 5, name: 'Tanya ' },
+//     { id: 6, name: 'Hellen ' },
+// ]
 export default function AddPopOver({ openPopUp }) {
 
     const [open, setOpen] = React.useState(false)
     const btnRef = useRef()
 
-    const [senderEmails, setSenderEmails] = React.useState([])
+    const [senderEmails, setSenderEmails] = React.useState([]);
+    const [senderEmailsDropdown, setSenderEmailsDropdown] = React.useState([{ id: 0, name: 'Email odosielateľa' }]);
+    const [categoryName, setCategoryName] = React.useState('');
+    const [senderEmail, setSenderEmail] = React.useState(senderEmailsDropdown[0]);
+    const [loading, setLoading] = React.useState(false);
 
     React.useEffect(() => {
         if (openPopUp) {
@@ -32,13 +36,43 @@ export default function AddPopOver({ openPopUp }) {
             btnRef.current.click()
         }
 
-        getSenderEmails().then((data) => {
-            if (data) {
-                setSenderEmails(data)
-                console.log('Sender Emails', data)
+    }, [openPopUp])
+
+    React.useEffect(() => {
+        getSenderEmails().then((response) => {
+            if (response) {
+                setSenderEmails(response)
+                const updatedSenderEmailsDropdown = [
+                    { id: 0, name: 'Email odosielateľa' },
+                    ...response.map(res => ({ id: res._id, name: res.address })) // Response array
+                ];
+                setSenderEmailsDropdown(updatedSenderEmailsDropdown);
             }
         })
-    }, [openPopUp])
+    }, [])
+
+    const handleCategorySave = (e) => {
+        e.preventDefault();
+        if (categoryName.trim() === '') {
+            toast.error('Category Name is required');
+            return;
+        }
+
+        if (senderEmail.id === 0) {
+            toast.error('Sender Email is required');
+            return;
+        }
+        setLoading(true);
+
+        // API call to save category
+        addorEditCategory({ name: categoryName, senderEmail: senderEmail.name }).then((response) => {
+            if (response) {
+                setTimeout(() => {
+                    setLoading(false);
+                }, 1000);
+            }
+        })
+    }
 
 
     return (
@@ -71,9 +105,9 @@ export default function AddPopOver({ openPopUp }) {
                                                 </div>
 
                                             </div>
-                                            <Input placeholder='Názov kategórie' />
+                                            <Input placeholder='Názov kategórie' value={categoryName} onChange={(e) => setCategoryName(e.target.value)} />
                                             <div className='flex gap-2 items-center justify-between'>
-                                                <Dropdown array={Den} className=' w-[220px] md:w-[260px] ' />
+                                                <Dropdown className='w-[220px] md:w-[260px]' array={senderEmailsDropdown} setValue={setSenderEmail} getValue={senderEmail} />
                                                 <Link to='/dashboard/moje' className='relative bg-gray-90 rounded-[10px] block  w-[48px] h-[48px]'>
                                                     <div className='absolute inset-0 flex justify-center items-center' >
                                                         <Plus className='md:w-5 md:h-5 w-4 h-4' />
@@ -81,7 +115,25 @@ export default function AddPopOver({ openPopUp }) {
                                                 </Link>
                                             </div>
                                             <div className='flex items-center gap-12 mt-5 justify-between'>
-                                                <Button color='gradient' className='!border-none w-full'>Uložiť</Button>
+                                                <Button color='gradient' className='!border-none w-full'
+                                                    onClick={(e) => handleCategorySave(e)}
+                                                >
+                                                    <span className='flex flex-row justify-center gap-2'>
+                                                        {loading && (
+                                                            <svg
+                                                                width='20'
+                                                                height='20'
+                                                                fill='currentColor'
+                                                                className='animate-spin'
+                                                                viewBox='0 0 1792 1792'
+                                                                xmlns='http://www.w3.org/2000/svg'
+                                                            >
+                                                                <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                                                            </svg>
+                                                        )}
+                                                        Uložiť
+                                                    </span>
+                                                </Button>
                                                 <Button className='bg-red !border-none w-full text-white' onClick={() => { setOpen(false); close() }}> Zrušiť</Button>
 
                                             </div>

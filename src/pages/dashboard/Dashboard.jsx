@@ -1,5 +1,5 @@
 import Plus from '../../Icons/Plus';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import Button from 'components/Button';
 import DashboardModal from 'components/Modals/DashboardModal';
 import PopOver from 'components/PopOver';
@@ -16,6 +16,7 @@ import CategoryModal from 'components/Modals/CategoryModal';
 import { toast } from 'react-toastify';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { resendEmailVerification } from '../../features';
+import { getCategories } from '../../api/index';
 
 const Data = [
   {
@@ -91,6 +92,18 @@ function Dashboard() {
 
   const userData = useAppSelector((state) => state.userData);
 
+
+  const [categories, setCategories] = React.useState([]);
+
+  useEffect(() => {
+    getCategories().then((response) => {
+      if (response) {
+        console.log('Categories', response);
+        setCategories(response);
+      }
+    });
+  }, [isOpen]);
+
   return (
     <div className='relative h-full w-full'>
       {(userData.loading) && (
@@ -123,35 +136,24 @@ function Dashboard() {
             </div>
           </div>
 
-          <div className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
-            <div
-              onClick={() => handleSelects('ExampleCo')}
-              className={`${selects === 'ExampleCo' && 'gradient-box before:!-m-1 z-10 h-full'
-                }  min-w-[140px] `}
-            >
-              <p
-                className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
-              >
-                ExampleCo
-              </p>
-            </div>
-            <PopOver />
-          </div>
+          {
+            categories.map((category, index) => (
+              <div key={index} className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
+                <div
+                  onClick={() => handleSelects(category.name)}
+                  className={`${selects === category.name && 'gradient-box before:!-m-1 z-10 h-full'} min-w-[140px]`}
+                >
+                  <p
+                    className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
+                  >
+                    {category.name}
+                  </p>
+                </div>
+                <PopOver data={category} />
+              </div>
+            ))
+          }
 
-          <div className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
-            <div
-              onClick={() => handleSelects('GCHAT')}
-              className={`${selects === 'GCHAT' && 'gradient-box before:!-m-1 z-10 h-full'
-                }  min-w-[140px] `}
-            >
-              <p
-                className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
-              >
-                GCHAT
-              </p>
-            </div>
-            <PopOver />
-          </div>
         </div>
 
         <div className='md:hidden flex items-center z-10 bg-white  flex-wrap  pb-[0rem] gap-4 overflow-blur-right'>
