@@ -93,7 +93,7 @@ function Dashboard() {
 
   return (
     <div className='relative h-full w-full'>
-      {(state.dashboardLoader || userData.loading) && (
+      {(userData.loading) && (
         <div className='spinner-container'>
           <div className='dot-spinner'>
             <div className='dot-spinner__dot'></div>
@@ -115,9 +115,8 @@ function Dashboard() {
 
           <div
             onClick={() => handleSelects('Všetko')}
-            className={`${
-              selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
-            }  min-w-[140px] `}
+            className={`${selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
+              }  min-w-[140px] `}
           >
             <div className='text-base md:text-xl font-semibold text-black bg-gray-40 w-full px-3 md:px-8 rounded-[5px] block  py-2 cursor-pointer text-center '>
               Všetko
@@ -127,9 +126,8 @@ function Dashboard() {
           <div className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
             <div
               onClick={() => handleSelects('ExampleCo')}
-              className={`${
-                selects === 'ExampleCo' && 'gradient-box before:!-m-1 z-10 h-full'
-              }  min-w-[140px] `}
+              className={`${selects === 'ExampleCo' && 'gradient-box before:!-m-1 z-10 h-full'
+                }  min-w-[140px] `}
             >
               <p
                 className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
@@ -143,9 +141,8 @@ function Dashboard() {
           <div className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
             <div
               onClick={() => handleSelects('GCHAT')}
-              className={`${
-                selects === 'GCHAT' && 'gradient-box before:!-m-1 z-10 h-full'
-              }  min-w-[140px] `}
+              className={`${selects === 'GCHAT' && 'gradient-box before:!-m-1 z-10 h-full'
+                }  min-w-[140px] `}
             >
               <p
                 className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}

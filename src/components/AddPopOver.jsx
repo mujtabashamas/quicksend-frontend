@@ -8,6 +8,8 @@ import Button from './Button'
 import Edit from '../Icons/Edit'
 import { Link } from "react-router-dom"
 import Close from '../Icons/Close'
+import { toast } from 'react-toastify';
+import { getSenderEmails } from '../api/index';
 
 const Den = [
     { id: 1, name: ' Email odosielateľa ' },
@@ -22,11 +24,20 @@ export default function AddPopOver({ openPopUp }) {
     const [open, setOpen] = React.useState(false)
     const btnRef = useRef()
 
+    const [senderEmails, setSenderEmails] = React.useState([])
+
     React.useEffect(() => {
         if (openPopUp) {
 
             btnRef.current.click()
         }
+
+        getSenderEmails().then((data) => {
+            if (data) {
+                setSenderEmails(data)
+                console.log('Sender Emails', data)
+            }
+        })
     }, [openPopUp])
 
 

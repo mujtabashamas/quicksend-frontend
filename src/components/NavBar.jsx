@@ -133,8 +133,10 @@ function NavBar() {
             <div className='flex items-center gap-4'>
               <div className='flex flex-col items-end'>
                 <h1 className='text-sm font-semibold text-gray-500'>
-                  {' '}
-                  Jane Example{' '}
+                  {/* Jane Example */}
+                  {
+                    (userData?.user?.firstName || userData?.user?.lastName) ? `${userData?.user?.firstName} ${userData?.user?.lastName}` : 'User'
+                  }
                 </h1>
                 <p className='text-gray-90 text-xs font-normal'>FREE účet</p>
               </div>

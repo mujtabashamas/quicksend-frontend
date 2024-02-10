@@ -4,6 +4,8 @@ import React from 'react'
 import Button from 'components/Button'
 import SapravaModal from 'components/Modals/SaparvaModal'
 import EditModal from 'components/Modals/EditModal'
+import { toast } from 'react-toastify';
+import { getWorkspaceUsers } from '../../api/index';
 
 function Saprava() {
     const [isOpen, setIsOpen] = React.useState(false)
@@ -27,6 +29,16 @@ function Saprava() {
         setIsOpenEdit(true)
     }
 
+    const [users, setUsers] = React.useState([])
+
+    React.useEffect(() => {
+        getWorkspaceUsers().then((data) => {
+            if (data) {
+                setUsers(data)
+            }
+        })
+    }, [isOpen, isOpenEdit])
+
     return (
         <div className=' text-gray-400 max-w-[920px] w-full mx-auto pt-7 md:pt-[76px]'>
             <h1 className='text-[32px] md:text-4xl leading-10 font-medium mb-5 md:mb-6'>Správa používateľov Vášho účtu</h1>
@@ -46,29 +58,22 @@ function Saprava() {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr className='bg-gray-50 align-bottom'>
-                            <td className="border-[3px] rounded-l-lg border-cyan border-y-0 border-r-0 text-base font-normal  px-4 py-2 flex flex-col items-start">
-                                <span className='text-[10px] uppercase font-semibold text-cyan'>RIADITEĽ</span>
-                                <span> Jane Example</span>
-                            </td>
-                            <td className="text-base font-normal py-2 ">info@example.com</td>
-                            <td className="text-base font-normal py-2 ">19.11.2023</td>
-                            <td className="text-base font-normal px-4 py-2 rounded-r-lg align-middle "></td>
-                        </tr>
-                        <tr className='bg-gray-50 align-bottom'>
-                            <td className="border-[3px] rounded-l-lg border-cyan border-y-0 border-r-0 text-base font-normal  px-4 py-2 flex flex-col items-start">
-                                <span className='text-[10px] uppercase font-semibold text-cyan'>OBCHODNÍK</span>
-                                <span> Jane Example</span>
-                            </td>
-                            <td className="text-base font-normal py-2 ">info@example.com</td>
-                            <td className="text-base font-normal py-2 ">19.11.2023</td>
-                            <td className="text-base font-normal px-4 py-2 rounded-r-lg align-middle ">
-                                <div className='cursor-pointer' onClick={openModalEdit}>
-                                    <TrashBin className=' mx-auto mr-0' />
-                                </div>
-                                <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} />
-                            </td>
-                        </tr>
+                        {users.map((user, index) => (
+                            <tr key={index} className='bg-gray-50 align-bottom'>
+                                <td className="border-[3px] rounded-l-lg border-cyan border-y-0 border-r-0 text-base font-normal  px-4 py-2 flex flex-col items-start">
+                                    <span className='text-[10px] uppercase font-semibold text-cyan'>{user.role}</span>
+                                    <span>{`${user.firstName} ${user.lastName}`}</span>
+                                </td>
+                                <td className="text-base font-normal py-2 ">{user.email}</td>
+                                <td className="text-base font-normal py-2 ">{new Date(user.createdAt).toLocaleDateString()}</td>
+                                <td className="text-base font-normal px-4 py-2 rounded-r-lg align-middle ">
+                                    <div className='cursor-pointer' onClick={(e) => openModalEdit()}>
+                                        <TrashBin className=' mx-auto mr-0' />
+                                    </div>
+                                    <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} user={user} />
+                                </td>
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
             </div>

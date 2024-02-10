@@ -1,9 +1,13 @@
-import Button from 'components/Button'
-import Eye from '../../Icons/Eye'
-import Input from 'components/Input'
-import React from 'react'
-import Lock from '../../Icons/Lock'
-import Dropdown from 'components/Dropdown'
+import Button from 'components/Button';
+import Eye from '../../Icons/Eye';
+import Input from 'components/Input';
+import React, { useEffect, useState } from 'react';
+import Lock from '../../Icons/Lock';
+import Dropdown from 'components/Dropdown';
+import { toast } from 'react-toastify';
+import { updateUserProfile, updateUserPassword } from '../../api/index';
+import { useAppSelector, useAppDispatch } from '../../store';
+
 const Den = [
     { id: 1, name: '1 ' },
     { id: 2, name: '2 ' },
@@ -300,15 +304,96 @@ const Mesiac = [
         "id": 1954
     }
 ]
-
-
 const Rok = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-function Profile() {
 
-    const [selectedOption, setSelectedOption] = React.useState('muž');
-    const handleOptionChange = (event) => {
-        setSelectedOption(event.target.value);
+function Profile() {
+    const userData = useAppSelector((state) => state.userData);
+
+    // State for form inputs
+    const [email, setEmail] = useState('');
+    const [firstName, setFirstName] = useState('');
+    const [lastName, setLastName] = useState('');
+    const [gender, setGender] = useState('');
+    const [day, setDay] = useState('');
+    const [month, setMonth] = useState('');
+    const [year, setYear] = useState('');
+    const [oldPassword, setOldPassword] = useState('');
+    const [newPassword, setNewPassword] = useState('');
+    const [confirmNewPassword, setConfirmNewPassword] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [passwordLoading, setPasswordLoading] = useState(false);
+
+    useEffect(() => {
+        console.log(userData);
+        setEmail(userData?.user?.email);
+        setFirstName(userData?.user?.firstName);
+        setLastName(userData?.user?.lastName);
+        setGender(userData?.user?.gender);
+
+        if (userData?.user?.dateOfBirth) {
+            const dateOfBirth = new Date(userData.user.dateOfBirth);
+            setDay(dateOfBirth.getDate().toString());
+            setMonth((dateOfBirth.getMonth() + 1).toString());
+            setYear(dateOfBirth.getFullYear().toString());
+        }
+
+    }, [userData]);
+
+    // Function to handle form submission
+    const handleUpdateUserProfile = (e) => {
+        e.preventDefault();
+
+        if (!/\S+@\S+\.\S+/.test(email)) {
+            toast.error('Please enter a valid email');
+            return;
+        }
+
+        setLoading(true);
+        updateUserProfile({ email, firstName, lastName, gender });
+        setTimeout(() => {
+            setLoading(false);
+        }, 1000);
     };
+
+    const handleUpdateUserPassword = (e) => {
+        e.preventDefault();
+
+        if (oldPassword === '') {
+            toast.error('Old Password cannot be empty.');
+            return;
+        }
+
+        if (newPassword === '') {
+            toast.error('New Password cannot be empty.');
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            toast.error('Password must be at least 6 characters long.');
+            return;
+        }
+
+        if (confirmNewPassword === '') {
+            toast.error('Confirm password cannot be empty.');
+            return;
+        }
+
+        if (confirmNewPassword.length < 6) {
+            toast.error('Confirm password must be at least 6 characters long.');
+            return;
+        }
+
+        if (newPassword !== confirmNewPassword) {
+            toast.error('Confirm Password do not match.');
+            return;
+        }
+
+        setPasswordLoading(true);
+        updateUserPassword({ oldPassword, newPassword, confirmNewPassword });
+        setTimeout(() => {
+            setPasswordLoading(false);
+        }, 1000);
+    }
 
     return (
         <div className='text-gray-400 max-w-[690px] w-full mx-auto pt-4 md:pt-[76px] '>
@@ -317,31 +402,43 @@ function Profile() {
                 <div className='grid md:grid-cols-2 md:gap-8'>
                     <div className='mb-5'>
                         <h1 className='text-lg font-medium mb-5'>Osobné údaje</h1>
-                        <Input placeholder='E-mail' />
-                        <Input placeholder='Meno' />
-                        <Input placeholder='Priezvisko' />
+                        <Input placeholder='E-mail' value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <Input placeholder='Meno' value={firstName} onChange={(e) => setFirstName(e.target.value)} />
+                        <Input placeholder='Priezvisko' value={lastName} onChange={(e) => setLastName(e.target.value)} />
                         <div className="flex gap-6 mt-1 mb-5 justify-between items-center">
-
-
-                            <input type="radio" id="radio1" name="radiogroup" />
+                            <input type="radio" id="radio1" name="radiogroup" value="man" checked={gender === "man"} onChange={(e) => setGender(e.target.value)} />
                             <label className="text-base font-normal" for="radio1">muž</label>
 
-                            <input type="radio" id="radio2" name="radiogroup" />
+                            <input type="radio" id="radio2" name="radiogroup" value="woman" checked={gender === "woman"} onChange={(e) => setGender(e.target.value)} />
                             <label className="text-base font-normal" for="radio2">žena</label>
 
-                            <input type="radio" id="radio3" name="radiogroup" />
+                            <input type="radio" id="radio3" name="radiogroup" value="other" checked={gender === "other"} onChange={(e) => setGender(e.target.value)} />
                             <label className="text-base font-normal" for="radio3">neuvádzať</label>
-
                         </div>
                         <div className='flex items-center gap-4 mb-4'>
                             <Dropdown className='!w-[100px]' array={Den} active={true} />
-
                             <Dropdown className='!w-[100px]' array={Mesiac.reverse()} active={true} />
                             <Dropdown className='!w-[100px]' array={Rok.map(name => {
                                 return { id: name, name: name };
                             })} active={true} />
                         </div>
-                        <Button color='gradient' type='submit' className='w-full  !border-none'>Uložiť</Button>
+                        <Button color='gradient' type='button' className='w-full  !border-none' onClick={handleUpdateUserProfile} >
+                            <span className='flex flex-row justify-center gap-2'>
+                                {loading && (
+                                    <svg
+                                        width='20'
+                                        height='20'
+                                        fill='currentColor'
+                                        className='animate-spin'
+                                        viewBox='0 0 1792 1792'
+                                        xmlns='http://www.w3.org/2000/svg'
+                                    >
+                                        <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                                    </svg>
+                                )}
+                                Uložiť
+                            </span>
+                        </Button>
 
                     </div>
 
@@ -351,7 +448,7 @@ function Profile() {
 
                             <Input
                                 placeholder='Staré heslo'
-                                type='password'
+                                type='password' value={oldPassword} onChange={(e) => setOldPassword(e.target.value)}
                             />
                             <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                         </div>
@@ -359,7 +456,7 @@ function Profile() {
 
                             <Input
                                 placeholder='Nové heslo'
-                                type='password'
+                                type='password' value={newPassword} onChange={(e) => setNewPassword(e.target.value)}
                             />
                             <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                         </div>
@@ -367,11 +464,27 @@ function Profile() {
 
                             <Input
                                 placeholder='Zopakujte nové heslo'
-                                type='password'
+                                type='password' value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)}
                             />
                             <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
                         </div>
-                        <Button type='submit' color='gradient' className='w-full  !border-none mb-5'>Uložit heslo</Button>
+                        <Button type='button' color='gradient' className='w-full  !border-none mb-5' onClick={handleUpdateUserPassword} >
+                            <span className='flex flex-row justify-center gap-2'>
+                                {passwordLoading && (
+                                    <svg
+                                        width='20'
+                                        height='20'
+                                        fill='currentColor'
+                                        className='animate-spin'
+                                        viewBox='0 0 1792 1792'
+                                        xmlns='http://www.w3.org/2000/svg'
+                                    >
+                                        <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                                    </svg>
+                                )}
+                                Uložit heslo
+                            </span>
+                        </Button>
                         {/* <div className='flex justify-center items-center text-sm font-normal gap-2'>
                             <Lock />
                             Zabudnuté heslo?

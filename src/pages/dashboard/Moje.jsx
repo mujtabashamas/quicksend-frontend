@@ -5,6 +5,8 @@ import React from 'react'
 import Email from 'components/Modals/Email'
 import EditModal from 'components/Modals/EditModal'
 import TrashBin from '../../Icons/TrashBin'
+import { toast } from 'react-toastify';
+import { getSenderEmails } from '../../api/index';
 
 function Moje() {
     const [isOpen, setIsOpen] = React.useState(false)
@@ -25,6 +27,18 @@ function Moje() {
     function openModalEdit() {
         setIsOpenEdit(true)
     }
+
+    const [senderEmails, setSenderEmails] = React.useState([])
+
+    React.useEffect(() => {
+        getSenderEmails().then((data) => {
+            if (data) {
+                setSenderEmails(data)
+                console.log('Sender Emails', data)
+            }
+        })
+    }, [isOpen, isOpenEdit])
+
     return (
         <div className='text-gray-400 max-w-[920px] mx-auto w-full pt-4 md:pt-[76px]'>
             <h1 className='text-[32px] md:text-4xl font-medium mb-5 md:mb-6'>Správa mojich emailov</h1>
@@ -42,39 +56,19 @@ function Moje() {
                         </tr>
                     </thead>
                     <tbody className='border-spacing-2 align-bottom'>
-                        <tr className='bg-gray-50 '>
-                            <td className="text-base font-normal border-[3px] border-cyan border-y-0 border-r-0 rounded-l-lg px-4 py-2 flex flex-col items-start">
-                                <span className='text-[10px] font-semibold text-cyan'> AKTÍVNY EMAIL</span>
-                                <span> info@example.com</span>
-                            </td>
-                            <td className="text-base font-normal py-2">ExampleCo</td>
-                            <td className="text-base font-normal rounded-r-lg px-4 py-2 align-middle">
-                                <div onClick={openModalEdit}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
-                                <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} />
-                            </td>
-                        </tr>
-                        <tr className='bg-gray-50 '>
-                            <td className="text-base font-normal border-[3px] border-cyan border-y-0 border-r-0 rounded-l-lg px-4 py-2 flex flex-col items-start">
-                                <span className='text-[10px] font-semibold text-cyan'> AKTÍVNY EMAIL</span>
-                                <span> info@example.com</span>
-                            </td>
-                            <td className="text-base font-normal py-2">ExampleCo</td>
-                            <td className="text-base font-normal rounded-r-lg px-4 py-2 align-middle">
-                                <div onClick={openModalEdit}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
-                                <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} />
-                            </td>
-                        </tr>
-                        <tr className='bg-gray-50 '>
-                            <td className="text-base font-normal border-[3px] border-cyan border-y-0 border-r-0 rounded-l-lg px-4 py-2 flex flex-col items-start">
-                                <span className='text-[10px] font-semibold text-cyan'> AKTÍVNY EMAIL</span>
-                                <span> info@example.com</span>
-                            </td>
-                            <td className="text-base font-normal py-2">ExampleCo</td>
-                            <td className="text-base font-normal rounded-r-lg px-4 py-2 align-middle">
-                                <div onClick={openModalEdit}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
-                                <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} />
-                            </td>
-                        </tr>
+                        {senderEmails.map((senderEmail, index) => (
+                            <tr key={index} className='bg-gray-50 '>
+                                <td className="text-base font-normal border-[3px] border-cyan border-y-0 border-r-0 rounded-l-lg px-4 py-2 flex flex-col items-start">
+                                    <span className='text-[10px] font-semibold text-cyan'> AKTÍVNY EMAIL</span>
+                                    <span> info@example.com</span>
+                                </td>
+                                <td className="text-base font-normal py-2">ExampleCo</td>
+                                <td className="text-base font-normal rounded-r-lg px-4 py-2 align-middle">
+                                    <div onClick={openModalEdit}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
+                                    <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} />
+                                </td>
+                            </tr>
+                        ))}
                     </tbody>
                 </table>
 
