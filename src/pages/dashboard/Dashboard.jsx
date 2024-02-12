@@ -158,9 +158,9 @@ function Dashboard() {
 
         <div className='md:hidden flex items-center z-10 bg-white  flex-wrap  pb-[0rem] gap-4 overflow-blur-right'>
           <div className=''>
-            <AddPopOver openPopUp={mobileAddonPopup} />
-          </div>
+            <AddPopOver />
 
+          </div>
           <div
             onClick={openModalCategory}
             className={`gradient-box before:!-m-1 z-10 h-full min-w-[140px] `}
@@ -169,15 +169,16 @@ function Dashboard() {
               Zvoliť kategóriu
             </div>
           </div>
-
           <CategoryModal
             isOpenCategory={isOpenCategory}
             closeModalCategory={closeModalCategory}
           />
+                      <PopOver  openPopUp={mobileAddonPopup} />
+
         </div>
 
         <h2 className='text-xl font-semibold mt-4 md:mt-8 mb-3 md:mb-6'>
-          Vaše mail stratégie
+        Moje mail stratégie
         </h2>
         <div className='grid grid-cols-1 md:grid-cols-3 gap-[1.5rem] md:gap-10'>
           <Link

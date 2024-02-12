@@ -3,6 +3,7 @@ import Close from '../../Icons/Close'
 import React, { Fragment, useEffect, useState } from 'react'
 import AddPopOver from 'components/AddPopOver'
 import Plus from 'Icons/Plus'
+import Edit from 'Icons/Edit'
 
 export default function CategoryModal({ closeModalCategory, isOpenCategory }) {
 
@@ -55,45 +56,63 @@ export default function CategoryModal({ closeModalCategory, isOpenCategory }) {
                   </Dialog.Title>
 
                   <div className='flex items-center overflow-auto gap-3 flex-wrap'>
-                    <div className=' relative bg-gradient-to-r from-indigo to-cyan  rounded-[10px]  w-[48px] h-[48px] outline-none border-none' onClick={() => {
+                    {/* <div className=' relative bg-gradient-to-r from-indigo to-cyan  rounded-[10px]  w-[48px] h-[48px] outline-none border-none' onClick={() => {
                       handleAddPopup()
                     }} >
                       <div className='absolute inset-0 flex justify-center items-center' >
                         <Plus className=' w-6 h-6' />
                       </div>
-                    </div>
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    </div> */}
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('Všetko')} className={`${selects === 'Všetko' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>Všetko</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>Všetko </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
 
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('GCHAT')} className={`${selects === 'GCHAT' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>GCHAT</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>GCHAT </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
 
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('InClub')} className={`${selects === 'InClub' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>InClub</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>InClub </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
 
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('Shop')} className={`${selects === 'Shop' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>Shop</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>Shop </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('ExampleCo')} className={`${selects === 'ExampleCo' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>ExampleCo</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>ExampleCo </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
-                    <div className='cursor-pointer font-poppins text-base font-semibold '>
+                    <div className='cursor-pointer font-poppins text-base font-semibold flex items-center gap-2'>
                       <div onClick={() => handleSelects('BanerHub')} className={`${selects === 'BanerHub' && 'gradient-box before:!-m-1  h-full'} `} >
-                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>BanerHub</p>
+                        <p className={`rounded-[5px] px-5 py-2 text-black bg-gray-40 text-center`}>BanerHub </p>
                       </div>
+                      <div onClick={() => {
+                        handleAddPopup()
+                      }} ><Edit className='w-5 h-5' /></div>
                     </div>
                   </div>
 

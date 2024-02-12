@@ -26,11 +26,11 @@ export default function Dropdown({ array, className, active, dark, strategy, dra
           border-gray-200 rounded-md focus-visible:ring-[#b3b5be] focus:border-[#b3b5be] 
           sm:text-sm ${className}`}>
             <div className='flex flex-row items-center relative rounded-md'>
-              <span className={`w-full border-none p-[0.8rem] font-normal rounded-md text-base text-gray-15 ${dark ? 'bg-black text-white rounded-md' : drawer ? 'bg-transparent text-white' : 'bg-white'} ${strategy && '!text-xs'}`}>
+              <span className={`w-full border-none p-[0.8rem] font-normal rounded-md text-base text-gray-15 ${dark ? ' rounded-[10px]' : drawer ? 'bg-transparent text-white' : 'bg-white'} ${strategy && '!text-xs'}`}>
                 {selected.name}
               </span>
               {active && <div className='absolute bottom-2 left-3 border border-t-0 border-gray-400 w-8'></div>}
-              <ArrowDown className={`absolute w-6 h-6 right-0 flex items-center pr-2 ${dark || drawer ? 'fill-white' : 'fill-current'}`} />
+              <ArrowDown className={`absolute w-6 h-6 right-0 flex items-center pr-2 ${drawer ? 'fill-white' : 'fill-current'}`} />
             </div>
           </Listbox.Button>
 

@@ -148,7 +148,7 @@ function Strategy() {
                     pagination={{ clickable: true }}
                     spaceBetween={20}
                     slidesPerView="1.8"
-                    loop={true}
+                    loop={false}
                     direction='horizontal'
                     className=""
                 >

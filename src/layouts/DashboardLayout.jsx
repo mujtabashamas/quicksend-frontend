@@ -127,7 +127,9 @@ const DashboardLayout = ({ children }) => {
             <div onClick={toggleDrawer} className='flex items-center gap-2'>
               <p className='text-gray-90 text-xs font-normal'>FREE účet</p>
               <img src='/images/Avatar.png' />
+             <div className={`${isOpen && 'rotate-180'}`}> 
               <GradientArrow />
+              </div>
             </div>
           </div>
           {!isOpen && (

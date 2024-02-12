@@ -7,6 +7,7 @@ import BackArrow from '../../Icons/BackArrow'
 import Button from 'components/Button'
 import Input from 'components/Input'
 import Dropdown from 'components/Dropdown'
+import Copy from '../../Icons/Copy'
 
 function CreateEmail() {
 
@@ -49,6 +50,8 @@ function CreateEmail() {
                 </div>
 
                 <h1 className='text-2xl font-semibold'><span className='md:hidden'>2. </span>Napíšte email</h1>
+                <p className='hidden bg-gradient-to-r from-indigo to-cyan rounded-lg text-white p-3 ml-9 md:flex gap-2 items-center'><Copy className='fill-white' /> Kopírovať vytvorené stratégie</p>
+
             </div>
 
 
@@ -61,13 +64,13 @@ function CreateEmail() {
 
 
             <div className=' w-full md:pl-[105px]'>
-                <Input className='  p-4 md:px-8 md:py-4 placeholder:text-sm placeholder:text-black   rounded-[10px] bg-gray-40 border-none outline-none text-gray-500 mb-8 max-w-[575px]' placeholder='Nadpis emailu . . . ' />
-                <textarea rows={3} cols={55} placeholder='Text emailu . . .' className=' resize p-4 md:px-8 md:py-6 placeholder:text-sm  rounded-[10px] bg-gray-40 border-none outline-none text-gray-500 focus:ring-1 focus:ring-gray-200 focus:border-gray-200 border-gray-200 focus-within:outline-none  focus-within:ring-0 mb-8' />
+                <Input className='  p-4 md:px-8 md:py-4 placeholder:text-sm rounded-[10px] bg-gray-40 border-none placeholder:!text-black text-black outline-none mb-4 max-w-[575px]' placeholder='Nadpis emailu . . . ' />
+                <textarea rows={3} cols={55} placeholder='Text emailu . . .' className=' resize p-4 md:px-8 md:py-6 placeholder:text-sm rounded-[10px] bg-gray-40 border-none outline-none placeholder:text-black/50 text-black/50 focus:ring-1 focus:ring-gray-200 focus:border-gray-200 border-gray-200 focus-within:outline-none  focus-within:ring-0 mb-8' />
                 <h2 className='text-xs rounded-[4px] font-semibold bg-black/10 p-1 w-[50px] mb-2'>Funkcie</h2>
-                <div className='md:w-[500px] flex flex-col md:flex-row gap-4 md:gap-6 md:items-center px-8 py-5 md:py-6 rounded-xl border-2 border-dashed border-black/25 mb-11'>
-                    <div className='flex gap-2 px-2.5 py-2 bg-black/5 w-fit	 rounded-xl text-base font-semibold'>
+                <div className='md:w-[500px] flex flex-col md:flex-row gap-4 md:gap-6 md:items-center justify-center px-8 py-5 md:py-6 rounded-xl border-2 border-dashed border-black/25 mb-11'>
+                    {/* <div className='flex gap-2 px-2.5 py-2 bg-black/5 w-fit	 rounded-xl text-base font-semibold'>
                         <AddIcon />Pridať LOGO
-                    </div>
+                    </div> */}
                     <div className='flex gap-2  px-2.5 py-2 bg-black/5 w-fit	 rounded-xl text-base font-semibold'>
                         <AddIcon />Príloha
                     </div>
@@ -96,7 +99,7 @@ export default CreateEmail
 
 
 
-function FormLayout({ show,setShow }) {
+function FormLayout({ show, setShow }) {
     const typ = [
         { id: 1, name: 'Vyberte projekt ' },
         { id: 2, name: 'Vyberte projekt ' },
@@ -132,10 +135,10 @@ function FormLayout({ show,setShow }) {
 
     return (
         <div>
-           {show &&
-           <div onClick={() => { setShow(false) }}  className='bg-black/25  fixed md:hidden top-0 left-0 w-full h-full z-[40] '> 
+            {show &&
+                <div onClick={() => { setShow(false) }} className='bg-black/25  fixed md:hidden top-0 left-0 w-full h-full z-[40] '>
 
-           </div> }
+                </div>}
             <div className={`${show ? ' mr-0  visible' : 'invisible -mr-[100%]'} fixed transition-all duration-300 font-poppins right-0 top-[50%] translate-y-[-50%] z-50  rounded-l-2xl bg-gradient-to-r from-indigo to-cyan   p-4 text-white border border-gray-500 border-right-0 max-h-[500px] md:max-h-[600px] overflow-auto max-w-[225px] shadow-xl5`}>
                 <div className='flex gap-2.5 text-xl font-semibold'>
                     <AI />AI EMAIL
@@ -169,12 +172,12 @@ function FormLayout({ show,setShow }) {
                         <label className='text-sm font-normal'>Čo chcem dosiahnuť *</label>
                         <textarea rows={7} className='[box-shadow:0px_4px_4px_0px_rgba(0,_0,_0,_0.25)_inset] focus:[box-shadow:0px_4px_4px_0px_rgba(0,_0,_0,_0.25)_inset] transition-all duration-200 text-black !border-[1px] !border-black  focus:ring-0 placeholder:text-gray-15 p-2.5 rounded w-full h-full text-xs font-normal  shadow-xl5 ' placeholder='Chcem, aby tento email prinútil čitateľa k tomu, aby si dal spraviť web stránku od našej IT spoločnosti . . .' />
                     </div>
-                    <button  className='bg-white hidden md:flex items-center px-2 py-3 rounded-[10px] mt-2 w-full gap-2'>
+                    <button className='bg-white hidden md:flex items-center px-2 py-3 rounded-[10px] mt-2 w-full gap-2'>
                         <AIGradient />
                         <span className='text-transparent bg-clip-text bg-gradient-to-r from-indigo to-cyan text-sm font-semibold font-poppins w-full justify-center  '> Vygenerovať email</span>
                     </button>
 
-                    <button onClick={() => { setShow(false) }}  className='bg-white md:hidden flex items-center px-2 py-3 rounded-[10px] mt-2 w-full gap-2'>
+                    <button onClick={() => { setShow(false) }} className='bg-white md:hidden flex items-center px-2 py-3 rounded-[10px] mt-2 w-full gap-2'>
                         <AIGradient />
                         <span className='text-transparent bg-clip-text bg-gradient-to-r from-indigo to-cyan text-sm font-semibold font-poppins w-full justify-center  '> Vygenerovať email</span>
                     </button>

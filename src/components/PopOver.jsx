@@ -1,7 +1,7 @@
 import { Popover, Transition } from '@headlessui/react'
 import Plus from '../Icons/Plus'
 // import { ChevronDownIcon } from '@heroicons/react/20/solid'
-import React, { Fragment, useEffect } from 'react'
+import React, { Fragment, useEffect, useRef } from 'react'
 import Input from './Input'
 import Dropdown from './Dropdown'
 import Button from './Button'
@@ -19,12 +19,23 @@ const Den = [
     { id: 5, name: 'Tanya ' },
     { id: 6, name: 'Hellen ' },
 ]
-export default function PopOver({ data }) {
+export default function PopOver({ data, openPopUp }) {
+    const btnRef = useRef()
     const [senderEmails, setSenderEmails] = React.useState([]);
     const [senderEmailsDropdown, setSenderEmailsDropdown] = React.useState([{ id: 0, name: 'Email odosielateľa' }]);
     const [categoryName, setCategoryName] = React.useState('');
     const [senderEmail, setSenderEmail] = React.useState(senderEmailsDropdown[0]);
     const [loading, setLoading] = React.useState(false);
+    
+    React.useEffect(() => {
+        if (openPopUp) {
+
+            btnRef.current.click()
+        }
+
+    }, [openPopUp])
+
+
     useEffect(() => {
         getSenderEmails().then((response) => {
             if (response) {
@@ -77,7 +88,9 @@ export default function PopOver({ data }) {
                 {({ open }) => (
                     <>
                         <Popover.Button className='py-1 md:my-2.5  outline-none border-none' >
-                            <Edit className='h-5 w-5' />
+                            <div ref={btnRef}>
+                                <Edit className='h-5 w-5 hidden' />
+                            </div>
                         </Popover.Button>
                         <Transition
                             as={Fragment}
@@ -88,7 +101,7 @@ export default function PopOver({ data }) {
                             leaveFrom="opacity-100 translate-y-0"
                             leaveTo="opacity-0 translate-y-1"
                         >
-                            <Popover.Panel className="absolute -left-[150px] md:-right-[60px] bg-white md:left-1/2 z-10 mt-3 w-[344px] -translate-x-0 transform px-4 sm:px-0 lg:max-w-3xl">
+                            <Popover.Panel className="absolute -left-[280px] md:-right-[60px] bg-white md:left-1/2 z-10 mt-3 w-[344px] -translate-x-0 transform px-4 sm:px-0 lg:max-w-3xl">
                                 {({ close }) => (
                                     <div className="overflow-x-hidden rounded-lg shadow-lg ring-1 ring-black/5">
                                         <div className="relative bg-white p-4">

@@ -27,14 +27,14 @@ export default function AnalyzePopOver({ active }) {
                             <Popover.Panel className="absolute left-1/2 z-10   -translate-x-[85%] transform px-4 sm:px-0 lg:max-w-3xl">
                                 <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5">
                                     {active ?
-                                        <div className="relative w-[143px] bg-white p-2">
+                                        <div className="relative w-[143px] cursor-pointer bg-white p-2">
                                             <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg'>
                                             <div className='bg-red w-2 h-2 rounded-full'></div>
                                                 <p className='text-base font-normal'> Deaktivovať</p>
                                             </div>
                                         </div>
                                         :
-                                        <div className="relative w-[161px] bg-white p-2">
+                                        <div className="relative cursor-pointer w-[161px] bg-white p-2">
                                         <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg'>
                                           <Export/>
                                             <p className='text-base font-normal'> Export mailov</p>

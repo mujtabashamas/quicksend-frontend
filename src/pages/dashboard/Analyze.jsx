@@ -6,6 +6,8 @@ import Dropdown from 'components/Dropdown';
 import Input from 'components/Input';
 import React, { useState } from 'react';
 import AddNewClient from 'components/Modals/AddNewClient'
+import LeftArrow from 'Icons/LeftArrow';
+import RightArrow from 'Icons/RightArrow';
 
 const Fillter1 = [
   { id: 1, name: 'Vyberte kategóriu ' },
@@ -86,86 +88,93 @@ const Analyze = () => {
 
       <div className='flex flex-col md:flex-row md:items-center gap-3 md:gap-8 mb-5'>
         <h1 className='font-semibold text-start text-base md:text-2xl '>Filter</h1>
-        <Dropdown className='!border-none !w-[235px]' array={Fillter1} dark={true} />
-        <Dropdown className='!border-none !w-[235px]' array={Fillter2} dark={true} />
+        <Dropdown className=' !w-[235px]' array={Fillter1} dark={true} />
+        <Dropdown className=' !w-[235px]' array={Fillter2} dark={true} />
       </div>
       <div className='flex flex-col md:flex-row gap-5'>
 
-        <div className="md:w-[60%] p-6 px-2 bg-gray-40 h-[645px] overflow-y-auto rounded-[20px]">
-          <div className="mb-4 px-2  bg-gray-40 z-[999]">
-            <div className='flex items-center justify-between relative z-[99] flex-wrap gap-2'>
-              <label htmlFor='select-all' className='flex items-center text-lg font-[500] gap-2.5'>
-                <input
-                  id='select-all'
-                  name='select-all'
-                  type="checkbox"
-                  className='w-4 h-4 text-indigo bg-white border-gray-200 rounded focus:ring-blue-500  focus:ring-2 mr-2'
-                  checked={isAllSelected}
-                  ref={el => el && (el.indeterminate = isIndeterminate)}
-                  onChange={handleSelectAll}
-                />
-                Na odoslanie
-              </label>
+        <div className='md:w-[60%] p-6 px-2 bg-gray-40  rounded-[20px]'>
+          <div className=" overflow-y-auto h-[645px]">
+            <div className="mb-4 px-2  bg-gray-40 z-[999]">
+              <div className='flex items-center justify-between relative z-[99] flex-wrap gap-2'>
+                <label htmlFor='select-all' className='flex items-center text-lg font-[500] gap-2.5'>
+                  <input
+                    id='select-all'
+                    name='select-all'
+                    type="checkbox"
+                    className='w-4 h-4 text-indigo bg-white border-gray-200 rounded focus:ring-blue-500  focus:ring-2 mr-2'
+                    checked={isAllSelected}
+                    ref={el => el && (el.indeterminate = isIndeterminate)}
+                    onChange={handleSelectAll}
+                  />
+                  Na odoslanie
+                </label>
 
-              <div className='flex items-center gap-6'>
-                <div className='relative w-[210px] rounded-lg shadow-xl4'>
-                  <Input className=' !mb-0  max-w-[210px]  py-2.5 px-4 !rounded-lg text-xs w-full !bg-white !border-none !placeholder:text-gray-90 [box-shadow:0px_1px_4px_0px_rgba(0,_0,_0,_0.15)_inset]' placeholder='Hľadať klienta . . .' />
-                  <div className='absolute right-2 top-[50%] translate-y-[-50%] bg-white px-1 '>
-                    <Search />
+                <div className='flex items-center gap-6'>
+                  <div className='relative w-[210px] rounded-lg shadow-xl4'>
+                    <Input className=' !mb-0  max-w-[210px]  py-2.5 px-4 !rounded-lg text-xs w-full !bg-white !border-none !placeholder:text-gray-90 [box-shadow:0px_1px_4px_0px_rgba(0,_0,_0,_0.15)_inset]' placeholder='Hľadať klienta . . .' />
+                    <div className='absolute right-2 top-[50%] translate-y-[-50%] bg-white px-1 '>
+                      <Search />
+                    </div>
                   </div>
+                  <AnalyzePopOver active={true} />
                 </div>
-                <AnalyzePopOver active={true} />
               </div>
             </div>
+            <div className=' overflow-x-auto'>
+              <table className="min-w-full  bg-gray-40">
+                <thead>
+                  <tr className="bg-gray-40 text-left">
+                    <th className=" font-light text-xs p-2 w-[35px]"></th>
+                    <th className=" font-light text-xs p-2 min-w-[150px]">Email klienta</th>
+                    <th className=" font-light text-xs p-2 min-w-[150px]">Meno klienta</th>
+                    <th className=" font-light text-xs p-2 min-w-[150px]">Dátum odoslania</th>
+                    <th className=" font-light text-xs p-2 min-w-[150px]"></th>
+
+                    {/* Add more table headers as needed */}
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.map((row) => (
+                    <>
+                      <tr key={row.id} className="bg-gray-40">
+                        <td className=" px-2 py-4">
+                          <div class="flex items-center">
+                            <input type="checkbox" id={row.id} class="hidden-checkbox"
+                              checked={selectedRows.includes(row.id)}
+                              onChange={(e) => handleRowSelect(row.id, e.target.checked)}
+                            />
+                            <label for={row.id} class="styled-checkbox"></label>
+                            <label for={row.id} class="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
+
+                          </div>
+                        </td>
+                        <td className=" text-xs px-2 py-4">{row.email}</td>
+                        <td className=" text-xs px-2 py-4">{row.name}</td>
+                        <td className=" text-xs px-2 py-4">{row.ip}</td>
+                        <td className=" text-xs px-2 py-4 flex items-center gap-2">
+                          {row.active === 'Aktívne' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
+                          }
+                          {row.active}</td>
+                      </tr>
+                      <tr>
+                        <td colspan="5" className="p-0 py-2"> {/* Adjust the colspan as per your number of columns */}
+                          <div className="h-[1px] w-full max-w-[94%] bg-[#E2E2E2] mx-auto"></div>
+                        </td>
+                      </tr>
+                    </>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
           </div>
-          <div className=' overflow-x-auto'>
-            <table className="min-w-full  bg-gray-40">
-              <thead>
-                <tr className="bg-gray-40 text-left">
-                  <th className=" font-light text-xs p-2 w-[35px]"></th>
-                  <th className=" font-light text-xs p-2 min-w-[150px]">Email klienta</th>
-                  <th className=" font-light text-xs p-2 min-w-[150px]">Meno klienta</th>
-                  <th className=" font-light text-xs p-2 min-w-[150px]">Dátum odoslania</th>
-                  <th className=" font-light text-xs p-2 min-w-[150px]"></th>
-
-                  {/* Add more table headers as needed */}
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((row) => (
-                  <>
-                    <tr key={row.id} className="bg-gray-40">
-                      <td className=" px-2 py-4">
-                        <div class="flex items-center">
-                          <input type="checkbox" id={row.id} class="hidden-checkbox"
-                            checked={selectedRows.includes(row.id)}
-                            onChange={(e) => handleRowSelect(row.id, e.target.checked)}
-                          />
-                          <label for={row.id} class="styled-checkbox"></label>
-                          <label for={row.id} class="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
-
-                        </div>
-                      </td>
-                      <td className=" text-xs px-2 py-4">{row.email}</td>
-                      <td className=" text-xs px-2 py-4">{row.name}</td>
-                      <td className=" text-xs px-2 py-4">{row.ip}</td>
-                      <td className=" text-xs px-2 py-4 flex items-center gap-2">
-                        {row.active === 'Aktívne' ?   <div className='bg-green-300 w-2 h-2 rounded-full'></div> :<div className='bg-red w-2 h-2 rounded-full'></div>
-                        }
-                        {row.active}</td>
-                    </tr>
-                    <tr>
-                      <td colspan="5" className="p-0 py-2"> {/* Adjust the colspan as per your number of columns */}
-                        <div className="h-[1px] w-full max-w-[94%] bg-[#E2E2E2] mx-auto"></div>
-                      </td>
-                    </tr>
-                  </>
-                ))}
-              </tbody>
-            </table>
+          <div className='flex items-center justify-center gap-2 my-8'>
+            <LeftArrow />
+            <p className='text-xs font-medium'>8 z 20 strán</p>
+            <RightArrow />
           </div>
         </div>
-
 
         <div className='md:w-[40%] '>
           <div className='bg-gray-40 rounded-[20px] p-5 mb-5 overflow-y-auto h-[350px]'>
@@ -189,6 +198,11 @@ const Analyze = () => {
                 </div>
               )
             })}
+          </div>
+          <div className='flex items-center justify-center gap-2 my-4'>
+            <LeftArrow />
+            <p className='text-xs font-medium'>5 z 20 strán</p>
+            <RightArrow />
           </div>
           <div className='bg-gradient-to-r from-indigo to-cyan rounded-[20px]  py-6'>
             <div className='px-[46px]'>
