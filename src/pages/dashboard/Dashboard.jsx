@@ -1,5 +1,5 @@
 import Plus from '../../Icons/Plus';
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Button from 'components/Button';
 import DashboardModal from 'components/Modals/DashboardModal';
 import PopOver from 'components/PopOver';
@@ -13,10 +13,13 @@ import { useMyContext } from 'context/index';
 import BackArrow from 'Icons/BackArrow';
 import CategoryModal from 'components/Modals/CategoryModal';
 
+import { useDropzone } from 'react-dropzone';
+import * as XLSX from "xlsx"
 import { toast } from 'react-toastify';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { resendEmailVerification } from '../../features';
-import { getCategories } from '../../api/index';
+import { getCategories, getEmailStrategies, startEmailStrategy } from '../../api/index';
+import Loader from 'components/Loader';
 
 const Data = [
   {
@@ -85,40 +88,60 @@ function Dashboard() {
 
   const { state } = useMyContext();
 
+  const userData = useAppSelector((state) => state.userData);
+  const [pageLoader, setPageLoader] = React.useState(true);
+
+  const [categories, setCategories] = React.useState([]);
+  const [strategies, setStrategies] = React.useState([]);
+  const [fillteredStrategies, setFillteredStrategies] = React.useState([]);
+
+  const getCats = async () => {
+    const response = await getCategories();
+    if (response) {
+      console.log('Categories', response);
+      setCategories(response);
+    }
+  };
+
+  const getStrategies = async () => {
+    const response = await getEmailStrategies();
+    if (response) {
+      console.log('Strategies', response);
+      setStrategies(response);
+      setFillteredStrategies(response);
+      setPageLoader(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchData = async () => {
+      await getCats();
+      await getStrategies();
+    };
+
+    fetchData();
+    console.log(strategies)
+  }, [isOpen]);
+
+
   const [selects, setSelects] = React.useState('Všetko');
   function handleSelects(selectsType) {
     setSelects(selectsType);
+    if (selectsType === 'Všetko') {
+      setFillteredStrategies(strategies);
+      return;
+    }
+    const filteredStrategies = strategies.filter(
+      (strategy) => strategy.category === selectsType
+    );
+
+    setFillteredStrategies(filteredStrategies);
   }
-
-  const userData = useAppSelector((state) => state.userData);
-
-
-  const [categories, setCategories] = React.useState([]);
-
-  useEffect(() => {
-    getCategories().then((response) => {
-      if (response) {
-        console.log('Categories', response);
-        setCategories(response);
-      }
-    });
-  }, [isOpen]);
 
   return (
     <div className='relative h-full w-full'>
-      {(userData.loading) && (
-        <div className='spinner-container'>
-          <div className='dot-spinner'>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-            <div className='dot-spinner__dot'></div>
-          </div>
-        </div>
+      {(userData.loading || pageLoader) && (
+        <Loader />
       )}
       <div className='flex flex-col w-full mx-auto mt-3 md:mt-0'>
         <div className='hidden md:flex items-center z-10 bg-white  flex-wrap  pb-[0rem]  gap-2 md:gap-5 overflow-blur-right'>
@@ -173,12 +196,12 @@ function Dashboard() {
             isOpenCategory={isOpenCategory}
             closeModalCategory={closeModalCategory}
           />
-                      <PopOver  openPopUp={mobileAddonPopup} />
+          <PopOver openPopUp={mobileAddonPopup} />
 
         </div>
 
         <h2 className='text-xl font-semibold mt-4 md:mt-8 mb-3 md:mb-6'>
-        Moje mail stratégie
+          Moje mail stratégie
         </h2>
         <div className='grid grid-cols-1 md:grid-cols-3 gap-[1.5rem] md:gap-10'>
           <Link
@@ -189,7 +212,7 @@ function Dashboard() {
               <Plus className='w-20 h-20' />
             </div>
           </Link>
-          {Data.map((item) => {
+          {fillteredStrategies.map((item) => {
             return <BoxItem item={item} openModal={openModal} />;
           })}
           <DashboardModal isOpen={isOpen} closeModal={closeModal} />
@@ -209,14 +232,98 @@ function BoxItem({ item, openModal }) {
     setAccount(accountType);
   }
 
+  const [clients, setClients] = React.useState([]);
+  const [clientName, setClientName] = React.useState('');
+  const [clientEmail, setClientEmail] = React.useState('');
+  const [loading, setLoading] = React.useState(false);
+  const [importLoading, setImportLoading] = React.useState(false);
+
+  const handleStartStrategy = async (e) => {
+    e.preventDefault();
+
+    if (!clientName.trim()) {
+      toast.error('Client name is required');
+      return;
+    }
+
+    if (!clientEmail.trim()) {
+      toast.error('Client email is required');
+      return;
+    }
+
+    setClients([{ clientName: clientName, customerEmail: clientEmail }]);
+
+    setLoading(true);
+    const response = await startEmailStrategy({ id: item._id, clients: clients, type: 'single' });
+    if (response) {
+      setClientName('');
+      setClientEmail('');
+      setClients([]);
+      setLoading(false);
+      setOpen(false);
+    }
+    setLoading(false);
+  }
+
+  const [errorMsg, setErrorMsg] = useState('');
+
+  const onDrop = (acceptedFiles) => {
+    acceptedFiles.forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheetName = workbook.SheetNames[0]; // Assuming the data is in the first sheet
+        const sheet = workbook.Sheets[sheetName];
+        const jsonData = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+
+        // Assuming your Excel sheet has "clientName" and "customerEmail" columns
+        const allclients = jsonData.slice(1).map((row) => ({
+          clientName: row[0],
+          customerEmail: row[1],
+        }));
+
+        console.log(allclients);
+
+        // Update the state with the fetched clients data
+        setClients(allclients);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  };
+
+  const { getRootProps, getInputProps } = useDropzone({
+    onDrop,
+    accept: '.xlsx, .xls', // Accept only Excel files
+    maxFiles: 1, // Limit to only one file
+  });
+
+  const handleImportStartStrategy = async (e) => {
+    e.preventDefault();
+
+    if (clients.length === 0) {
+      setErrorMsg('Please upload a file');
+      return;
+    }
+
+    setImportLoading(true);
+    const response = await startEmailStrategy({ id: item._id, clients: clients, type: 'bulk' });
+    if (response) {
+      setClients([]);
+      setImportLoading(false);
+      setOpen(false);
+    }
+    setImportLoading(false);
+  }
+
   return (
     <div className='relative w-full'>
       {!open && (
         <div className=' bg-white rounded-[20px] w-full h-[205px] py-4 px-[22px] border-[3px] border-[#EEE] flex flex-col items-between justify-between'>
           <div>
-            <h1 className='text-sm font-normal text-gray-90'>{item.type}</h1>
+            <h1 className='text-sm font-normal text-gray-90'>{item.category}</h1>
             <h2 className='text-xl font-semibold text-gray-500'>
-              {item.title}
+              {item.name}
             </h2>
           </div>
           <div>
@@ -229,7 +336,7 @@ function BoxItem({ item, openModal }) {
                 Analýza stratégie
               </Link>
               <Link
-                to='/dashboard/strategy'
+                to={`/dashboard/strategy/${item._id}`}
                 className='py-1 px-2.5 border border-[#EEE] rounded-md bg-gray-40  text-xs font-semibold'
               >
                 Upraviť
@@ -302,16 +409,31 @@ function BoxItem({ item, openModal }) {
 
                 <form action=''>
                   <p className='mb-2'>Meno klienta *</p>
-                  <Input placeholder='Napíšte meno . . .' className='' />
+                  <Input placeholder='Napíšte meno . . .' className='' value={clientName} onChange={(e) => setClientName(e.target.value)} />
                   <p className='mb-2'>Email klienta *</p>
-                  <Input type='email' placeholder='Napíšte E-Mail . . .' />
+                  <Input type='email' placeholder='Napíšte E-Mail . . .' className='' value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} />
                   <Button
                     color='gradient'
                     type='submit'
                     className='w-full flex items-center gap-2 justify-center'
+                    onClick={(e) => { handleStartStrategy(e) }}
                   >
-                    <span className='w-full flex items-center gap-2 justify-center'>
-                      Spustiť mail stratégiu <Play />
+                    <span className='flex flex-row justify-center gap-2'>
+                      {loading && (
+                        <svg
+                          width='20'
+                          height='20'
+                          fill='currentColor'
+                          className='animate-spin'
+                          viewBox='0 0 1792 1792'
+                          xmlns='http://www.w3.org/2000/svg'
+                        >
+                          <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                        </svg>
+                      )}
+                      <span className='w-full flex items-center gap-2 justify-center'>
+                        Spustiť mail stratégiu <Play />
+                      </span>
                     </span>
                   </Button>
                 </form>
@@ -348,24 +470,43 @@ function BoxItem({ item, openModal }) {
                       </p>
                     </div>
                   </div>
-                  <div className='flex items-center gap-3 mb-4'>
-                    <Download />
-                    <div>
-                      <h1 className='text-sm font-normal'>
-                        Vložte dokument na import
-                      </h1>
-                      <p className='text-[10px] font-normal text-gray-90'>
-                        Vložte vami upravený Excel dokument na rýchly import
-                        kontaktov.
-                      </p>
+                  <div {...getRootProps()} className="dropzone">
+                    <input {...getInputProps()} />
+                    <div className='flex items-center gap-3 mb-4'>
+                      <Download />
+                      <div>
+                        <h1 className='text-sm font-normal'>
+                          Vložte dokument na import
+                        </h1>
+                        <p className='text-[10px] font-normal text-gray-90'>
+                          Vložte vami upravený Excel dokument na rýchly import
+                          kontaktov.
+                        </p>
+                        {errorMsg && <p className="error">{errorMsg}</p>}
+                      </div>
                     </div>
                   </div>
                   <Button
                     color='gradient'
                     className=' w-full flex items-center gap-2 justify-center'
+                    onClick={(e) => handleImportStartStrategy(e)}
                   >
-                    <span className='w-full flex items-center gap-2 justify-center'>
-                      Spustiť mail stratégiu <Play />{' '}
+                    <span className='flex flex-row justify-center gap-2'>
+                      {importLoading && (
+                        <svg
+                          width='20'
+                          height='20'
+                          fill='currentColor'
+                          className='animate-spin'
+                          viewBox='0 0 1792 1792'
+                          xmlns='http://www.w3.org/2000/svg'
+                        >
+                          <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                        </svg>
+                      )}
+                      <span className='w-full flex items-center gap-2 justify-center'>
+                        Spustiť mail stratégiu <Play />{' '}
+                      </span>
                     </span>
                   </Button>
                 </div>

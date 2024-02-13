@@ -18,7 +18,7 @@ export const updateUserProfile = async (data) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
@@ -39,10 +39,11 @@ export const updateUserPassword = async (data) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
+// Support
 export const addSupport = async (data) => {
     try {
         const res = await axiosPrivate.post('workspace/support', data);
@@ -60,10 +61,11 @@ export const addSupport = async (data) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
+// Workspace Users
 export const getWorkspaceUsers = async () => {
     try {
         const res = await axiosPrivate.get('workspace/users');
@@ -80,7 +82,7 @@ export const getWorkspaceUsers = async () => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
@@ -101,7 +103,7 @@ export const addUsersToWorkspace = async (data) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
@@ -123,10 +125,11 @@ export const removeUserFromWorkspace = async (user) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
+// Sender Email
 export const getSenderEmails = async () => {
     try {
         const res = await axiosPrivate.get('workspace/sender-email');
@@ -143,7 +146,7 @@ export const getSenderEmails = async () => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
@@ -165,10 +168,11 @@ export const removeSenderEmail = async (senderEmail) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
+// Category
 export const addorEditCategory = async (data) => {
     try {
         const res = await axiosPrivate.post('workspace/category', data);
@@ -186,7 +190,7 @@ export const addorEditCategory = async (data) => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
     }
 }
 
@@ -206,6 +210,160 @@ export const getCategories = async () => {
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
         }
-        return error.response.data.error;
+        return error.response.data.result;
+    }
+}
+
+// Email Strategy
+export const getEmailStrategies = async () => {
+    try {
+        const res = await axiosPrivate.get('/strategy');
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No strategy found');
+        }
+        return error.response.data.result;
+    }
+}
+
+export const addorEditEmailStrategy = async (data) => {
+    try {
+        const res = await axiosPrivate.post('/strategy', data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const getEmailStrategy = async (data) => {
+    const { strategyId } = data; 
+    try {
+        const res = await axiosPrivate.get('/strategy/'+ strategyId);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No strategy found');
+        }
+        return error.response.data.result;
+    }
+}
+
+// Emails
+export const addEmailToStrategy = async (data) => {
+    try {
+        const res = await axiosPrivate.post('/strategy/emails', data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const editStrategyEmail = async (data) => {
+    const { id } = data;
+    try {
+        const res = await axiosPrivate.put(`/strategy/emails/${id}`, data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const removeEmailFromStrategy = async (data) => {
+    const { _id } = data;
+    try {
+        const { _id } = data;
+        const res = await axiosPrivate.delete('/strategy/emails/' + _id);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const startEmailStrategy = async (data) => {
+    const { id } = data;
+    try {
+        const res = await axiosPrivate.post(`/strategy/start/${id}`);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
     }
 }

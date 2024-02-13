@@ -37,6 +37,7 @@ const Profile = lazy(() => import('pages/dashboard/Profile'));
 const Analyze = lazy(() => import('pages/dashboard/Analyze'));
 const Strategy = lazy(() => import('pages/dashboard/Strategy'));
 const CreateEmail = lazy(() => import('pages/dashboard/CreateEmail'));
+const EditEmail = lazy(() => import('pages/dashboard/EditEmail'));
 
 import { useAppSelector } from './store';
 
@@ -119,8 +120,16 @@ function App() {
                       element={renderLazyComponent(Strategy)}
                     />
                     <Route
-                      path='create-email'
+                      path='strategy/:strategyId'
+                      element={renderLazyComponent(Strategy)}
+                    />
+                    <Route
+                      path=':strategyId/create-email'
                       element={renderLazyComponent(CreateEmail)}
+                    />
+                    <Route
+                      path=':strategyId/create-email/:emailId'
+                      element={renderLazyComponent(EditEmail)}
                     />
                   </Route>
                 </>
