@@ -77,19 +77,36 @@ function CreateEmail() {
         fetchData();
     }, [strategyId, navigate]);
 
+    // const onDrop = useCallback((acceptedFiles) => {
+    //     // Do something with the accepted files
+    //     console.log(acceptedFiles);
+
+    //     const newAttachments = acceptedFiles.map(file => ({
+    //         fileName: file.name,
+    //         fileData: file
+    //     }));
+
+    //     // Update the attachments state with the newAttachments array
+    //     setAttachments(prevAttachments => [...prevAttachments, ...newAttachments]);
+
+    //     console.log(newAttachments);
+    // }, []);
     const onDrop = useCallback((acceptedFiles) => {
-        // Do something with the accepted files
-        console.log(acceptedFiles);
+        acceptedFiles.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const fileData = reader.result;
+                const newAttachment = {
+                    fileName: file.name,
+                    fileData: fileData,
+                };
 
-        const newAttachments = acceptedFiles.map(file => ({
-            fileName: file.name,
-            fileData: file
-        }));
+                setAttachments(prevAttachments => [...prevAttachments, newAttachment]);
 
-        // Update the attachments state with the newAttachments array
-        setAttachments(prevAttachments => [...prevAttachments, ...newAttachments]);
-
-        console.log(newAttachments);
+                console.log('Attachments', newAttachment);
+            };
+            reader.readAsArrayBuffer(file);
+        });
     }, []);
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });

@@ -4,10 +4,14 @@ import AnalyzePopOver from 'components/AnalyzePopOver';
 import SimpleBarChart from 'components/BarChart';
 import Dropdown from 'components/Dropdown';
 import Input from 'components/Input';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AddNewClient from 'components/Modals/AddNewClient'
 import LeftArrow from 'Icons/LeftArrow';
 import RightArrow from 'Icons/RightArrow';
+
+import { toast } from 'react-toastify';
+import { getEmailStrategyAnalytics, getCategories, getEmailStrategies } from '../../api/index';
+import Loader from 'components/Loader';
 
 const Fillter1 = [
   { id: 1, name: 'Vyberte kategóriu ' },
@@ -83,13 +87,81 @@ const Analyze = () => {
   function openModalClient() {
     setIsOpenClient(true)
   }
+
+  const [limit, setLimit] = useState(10);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [totalTasks, setTotalTasks] = useState(0);
+  const [searchClient, setSearchClient] = useState('');
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const [categories, setCategories] = React.useState([]);
+  const [categoriesDropdown, setCategoriesDropdown] = React.useState([{ id: 0, name: 'Select Category' }]);
+  const [category, setCategory] = React.useState(categoriesDropdown[0]);
+
+  const [strategies, setStrategies] = React.useState([]);
+  const [strategiesDropdown, setStrategiesDropdown] = React.useState([{ id: 0, name: 'Select Strategy' }]);
+  const [strategy, setStrategy] = React.useState(strategies[0]);
+
+  useEffect(() => {
+    const fetchData = async () => {
+
+      // Fetch categories
+      const categories = await getCategories();
+
+      if (categories) {
+        setCategories(categories);
+        const updatedCategoriesDropdown = [
+          { id: 0, name: 'Select Category' },
+          ...categories.map(res => ({ id: res._id, name: res.name })) // Response array
+        ];
+        setCategoriesDropdown(updatedCategoriesDropdown);
+      }
+
+      // Fetch strategies
+      const strategies = await getEmailStrategies();
+
+      if (strategies) {
+        setStrategies(strategies);
+        const updatedStrategiesDropdown = [
+          { id: 0, name: 'Select Strategy' },
+          ...strategies.map(res => ({ id: res._id, name: res.name })) // Response array
+        ];
+        setStrategiesDropdown(updatedStrategiesDropdown);
+      }
+
+      // Fetch Tasks
+      const response = await getEmailStrategyAnalytics({
+        limit: limit,
+        page: currentPage,
+        category: category.id == 0 ? '' : category.name,
+        strategy: strategy.id == 0 ? '' : strategy.name,
+        client: searchClient,
+      });
+
+      if (response) {
+        console.log(response);
+        setTasks(response.tasks);
+        setTotalTasks(response.count);
+        setTotalPages(response.pages);
+        setCurrentPage(response.page);
+        setLimit(response.limit);
+        setLoading(false);
+      }
+    }
+    fetchData();
+  }, [limit, currentPage, category, strategy, searchClient]);
+
   return (
     <div className='w-full mx-auto  pb-10 mb-6'>
-
+      {(loading) && (
+        <Loader />
+      )}
       <div className='flex flex-col md:flex-row md:items-center gap-3 md:gap-8 mb-5'>
         <h1 className='font-semibold text-start text-base md:text-2xl '>Filter</h1>
-        <Dropdown className=' !w-[235px]' array={Fillter1} dark={true} />
-        <Dropdown className=' !w-[235px]' array={Fillter2} dark={true} />
+        <Dropdown className=' !w-[235px]' array={categoriesDropdown} setValue={setCategory} getValue={category} dark={true} />
+        <Dropdown className=' !w-[235px]' array={strategiesDropdown} setValue={setStrategy} getValue={strategy} dark={true} />
       </div>
       <div className='flex flex-col md:flex-row gap-5'>
 
@@ -112,7 +184,7 @@ const Analyze = () => {
 
                 <div className='flex items-center gap-6'>
                   <div className='relative w-[210px] rounded-lg shadow-xl4'>
-                    <Input className=' !mb-0  max-w-[210px]  py-2.5 px-4 !rounded-lg text-xs w-full !bg-white !border-none !placeholder:text-gray-90 [box-shadow:0px_1px_4px_0px_rgba(0,_0,_0,_0.15)_inset]' placeholder='Hľadať klienta . . .' />
+                    <Input className=' !mb-0  max-w-[210px]  py-2.5 px-4 !rounded-lg text-xs w-full !bg-white !border-none !placeholder:text-gray-90 [box-shadow:0px_1px_4px_0px_rgba(0,_0,_0,_0.15)_inset]' placeholder='Hľadať klienta . . .' value={searchClient} onChange={(e) => setSearchClient(e.target.value)} />
                     <div className='absolute right-2 top-[50%] translate-y-[-50%] bg-white px-1 '>
                       <Search />
                     </div>
@@ -135,27 +207,27 @@ const Analyze = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {data.map((row) => (
+                  {tasks.map((row) => (
                     <>
-                      <tr key={row.id} className="bg-gray-40">
+                      <tr key={row._id} className="bg-gray-40">
                         <td className=" px-2 py-4">
                           <div class="flex items-center">
-                            <input type="checkbox" id={row.id} class="hidden-checkbox"
-                              checked={selectedRows.includes(row.id)}
-                              onChange={(e) => handleRowSelect(row.id, e.target.checked)}
+                            <input type="checkbox" id={row._id} class="hidden-checkbox"
+                              checked={selectedRows.includes(row._id)}
+                              onChange={(e) => handleRowSelect(row._id, e.target.checked)}
                             />
-                            <label for={row.id} class="styled-checkbox"></label>
-                            <label for={row.id} class="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
+                            <label for={row._id} class="styled-checkbox"></label>
+                            <label for={row._id} class="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
 
                           </div>
                         </td>
-                        <td className=" text-xs px-2 py-4">{row.email}</td>
-                        <td className=" text-xs px-2 py-4">{row.name}</td>
+                        <td className=" text-xs px-2 py-4">{row.customerEmail}</td>
+                        <td className=" text-xs px-2 py-4">{row.clientName}</td>
                         <td className=" text-xs px-2 py-4">{row.ip}</td>
                         <td className=" text-xs px-2 py-4 flex items-center gap-2">
-                          {row.active === 'Aktívne' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
+                          {row.status === 'Aktívne' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
                           }
-                          {row.active}</td>
+                          {row.status}</td>
                       </tr>
                       <tr>
                         <td colspan="5" className="p-0 py-2"> {/* Adjust the colspan as per your number of columns */}

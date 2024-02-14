@@ -139,7 +139,7 @@ export const getSenderEmails = async () => {
             }
             return res.data.message;
         }
-        
+
         return res.data.result;
     } catch (error) {
         console.log(error);
@@ -203,7 +203,7 @@ export const getCategories = async () => {
             }
             return res.data.message;
         }
-        
+
         return res.data.result;
     } catch (error) {
         console.log(error);
@@ -224,7 +224,7 @@ export const getEmailStrategies = async () => {
             }
             return res.data.message;
         }
-        
+
         return res.data.result;
     } catch (error) {
         console.log(error);
@@ -258,16 +258,16 @@ export const addorEditEmailStrategy = async (data) => {
 }
 
 export const getEmailStrategy = async (data) => {
-    const { strategyId } = data; 
+    const { strategyId } = data;
     try {
-        const res = await axiosPrivate.get('/strategy/'+ strategyId);
+        const res = await axiosPrivate.get('/strategy/' + strategyId);
         if (!res.data.result) {
             if (res.data.message) {
                 toast.error(res.data.message);
             }
             return res.data.message;
         }
-        
+
         return res.data.result;
     } catch (error) {
         console.log(error);
@@ -280,6 +280,28 @@ export const getEmailStrategy = async (data) => {
 }
 
 // Emails
+export const getEmail = async (data) => {
+    const { id } = data;
+    try {
+        const res = await axiosPrivate.get('/strategy/emails/' + id);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No email found');
+        }
+        return error.response.data.result;
+    }
+}
+
 export const addEmailToStrategy = async (data) => {
     try {
         const res = await axiosPrivate.post('/strategy/emails', data);
@@ -363,6 +385,56 @@ export const startEmailStrategy = async (data) => {
         console.log(error);
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+// Analytics
+export const getEmailStrategyAnalytics = async (data) => {
+    const { category, strategy, client, page, limit } = data;
+    try {
+        const res = await axiosPrivate.get(`/analytics`, {
+            params: {
+                page: page,
+                limit: limit,
+                category: category,
+                strategy: strategy,
+                client: client,
+            }
+        });
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No analytics found');
+        }
+        return error.response.data.result;
+    }
+
+    try {
+        const res = await axiosPrivate.get(`/analytics`);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No analytics found');
         }
         return error.response.data.result;
     }

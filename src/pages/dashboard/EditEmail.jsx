@@ -13,7 +13,7 @@ import { useDropzone } from 'react-dropzone';
 import { useAppSelector, useAppDispatch } from '../../store';
 
 import { toast } from 'react-toastify';
-import { getEmailStrategy, editStrategyEmail } from '../../api/index';
+import { getEmailStrategy, editStrategyEmail, getEmail } from '../../api/index';
 import Loader from 'components/Loader'
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -43,7 +43,6 @@ function CreateEmail() {
 
     const userData = useAppSelector((state) => state.userData);
     const { strategyId, emailId } = useParams();
-    const [strategy, setStrategy] = React.useState([]);
     const [strategyEmail, setStrategyEmail] = React.useState([]);
     const [subject, setSubject] = React.useState('');
     const [body, setBody] = React.useState('');
@@ -54,22 +53,17 @@ function CreateEmail() {
 
     const navigate = useNavigate();
 
-    const fetchStrategy = async () => {
-        const response = await getEmailStrategy({ strategyId: strategyId });
-        if (response) {
-            console.log(response)
-            setStrategy(response);
+    const fetchStrategyEmail = async () => {
+        const response = await getEmail({ id: emailId });
 
-            // Filter the email from the strategy
-            const email = response.emailIds.filter(email => email._id === emailId);
-            console.log('email', email);
-            if (email.length > 0) {
-                setStrategyEmail(email[0]);
-                setSubject(email[0].subject);
-                setBody(email[0].body);
-                setShipInDays(email[0].shipInDays);
-                setAttachments(email[0].attachments);
-            }
+        if (response) {
+            console.log('Strategy Email', response);
+            setStrategyEmail(response);
+            setSubject(response.subject);
+            setBody(response.body);
+            setShipInDays(response.shipInDays);
+            setAttachments(response.attachments);
+
             setPageLoader(false);
         } else {
             // If strategy is not found, redirect to strategy route
@@ -80,9 +74,9 @@ function CreateEmail() {
 
     useEffect(() => {
         const fetchData = async () => {
-            if (strategyId) {
-                console.log(strategyId);
-                await fetchStrategy();
+            if (emailId) {
+                console.log(emailId);
+                await fetchStrategyEmail();
             }
         };
 
@@ -90,19 +84,24 @@ function CreateEmail() {
     }, [strategyId, navigate]);
 
     const onDrop = useCallback((acceptedFiles) => {
-        // Do something with the accepted files
-        console.log(acceptedFiles);
+        acceptedFiles.forEach(file => {
+            const reader = new FileReader();
+            reader.onload = () => {
+                const fileData = reader.result;
+                const newAttachment = {
+                    fileName: file.name,
+                    fileData: fileData,
+                };
 
-        const newAttachments = acceptedFiles.map(file => ({
-            fileName: file.name,
-            fileData: file
-        }));
+                setAttachments(prevAttachments => [...prevAttachments, newAttachment]);
 
-        // Update the attachments state with the newAttachments array
-        setAttachments(prevAttachments => [...prevAttachments, ...newAttachments]);
-
-        console.log(newAttachments);
-    }, []);
+            };
+            reader.readAsArrayBuffer(file);
+            console.log('Attachments', attachments)
+        });
+    }, [attachments]);
+    
+    
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({ onDrop });
 
