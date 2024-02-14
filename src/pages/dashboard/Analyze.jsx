@@ -13,40 +13,40 @@ import { toast } from 'react-toastify';
 import { getEmailStrategyAnalytics, getCategories, getEmailStrategies } from '../../api/index';
 import Loader from 'components/Loader';
 
-const Fillter1 = [
-  { id: 1, name: 'Vyberte kategóriu ' },
-  { id: 2, name: 'Arlene ' },
-  { id: 3, name: 'Devon ' },
-  { id: 4, name: 'Tom ' },
-  { id: 5, name: 'Tanya ' },
-  { id: 6, name: 'Hellen ' },
-]
-const Fillter2 = [
-  { id: 1, name: 'Vyberte startégiu' },
-  { id: 2, name: 'Arlene ' },
-  { id: 3, name: 'Devon ' },
-  { id: 4, name: 'Tom ' },
-  { id: 5, name: 'Tanya ' },
-  { id: 6, name: 'Hellen ' },
-]
+// const Fillter1 = [
+//   { id: 1, name: 'Vyberte kategóriu ' },
+//   { id: 2, name: 'Arlene ' },
+//   { id: 3, name: 'Devon ' },
+//   { id: 4, name: 'Tom ' },
+//   { id: 5, name: 'Tanya ' },
+//   { id: 6, name: 'Hellen ' },
+// ]
+// const Fillter2 = [
+//   { id: 1, name: 'Vyberte startégiu' },
+//   { id: 2, name: 'Arlene ' },
+//   { id: 3, name: 'Devon ' },
+//   { id: 4, name: 'Tom ' },
+//   { id: 5, name: 'Tanya ' },
+//   { id: 6, name: 'Hellen ' },
+// ]
 const Analyze = () => {
   // Sample data
-  const data = [
-    { id: 1, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Aktívne' },
-    { id: 2, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
-    { id: 3, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
-    { id: 4, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
-    { id: 5, email: 'info@example.com', name: 'Jane Example', ip: "26.12.2023", active: 'Aktívne' },
-    { id: 6, email: 'info@example.com', name: 'Jane Example', ip: "26.12.2023", active: 'Aktívne' },
-    { id: 7, email: 'info@example.com', name: 'Jane Example', ip: "27.12.2023", active: 'Neaktívne' },
-    { id: 8, email: 'info@example.com', name: 'Jane Example', ip: "27.12.2023", active: 'Aktívne' },
-    { id: 2322, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
-    { id: 323, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
-    { id: 44, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
-    { id: 243, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
-    { id: 34, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
+  // const data = [
+  //   { id: 1, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Aktívne' },
+  //   { id: 2, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
+  //   { id: 3, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
+  //   { id: 4, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
+  //   { id: 5, email: 'info@example.com', name: 'Jane Example', ip: "26.12.2023", active: 'Aktívne' },
+  //   { id: 6, email: 'info@example.com', name: 'Jane Example', ip: "26.12.2023", active: 'Aktívne' },
+  //   { id: 7, email: 'info@example.com', name: 'Jane Example', ip: "27.12.2023", active: 'Neaktívne' },
+  //   { id: 8, email: 'info@example.com', name: 'Jane Example', ip: "27.12.2023", active: 'Aktívne' },
+  //   { id: 2322, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
+  //   { id: 323, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
+  //   { id: 44, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
+  //   { id: 243, email: 'info@example.com', name: 'Jane Example', ip: "24.12.2023", active: 'Neaktívne' },
+  //   { id: 34, email: 'info@example.com', name: 'Jane Example', ip: "25.12.2023", active: 'Aktívne' },
 
-  ];
+  // ];
 
 
   const data2 = [
@@ -57,26 +57,6 @@ const Analyze = () => {
     { id: 5, title: 'Meno a priezvisko', title2: 'ExampleCo', des: 'info@example.com', desc: 'Nerozhodnutí klienti' },
 
   ]
-  const [selectedRows, setSelectedRows] = useState([]);
-
-  const handleSelectAll = (e) => {
-    if (e.target.checked) {
-      setSelectedRows(data.map(row => row.id));
-    } else {
-      setSelectedRows([]);
-    }
-  };
-
-  const handleRowSelect = (id, isChecked) => {
-    if (isChecked) {
-      setSelectedRows(prevSelected => [...prevSelected, id]);
-    } else {
-      setSelectedRows(prevSelected => prevSelected.filter(rowId => rowId !== id));
-    }
-  };
-
-  const isIndeterminate = selectedRows.length > 0 && selectedRows.length < data.length;
-  const isAllSelected = selectedRows.length === data.length;
 
   const [isOpenClient, setIsOpenClient] = React.useState(false)
 
@@ -94,6 +74,7 @@ const Analyze = () => {
   const [totalTasks, setTotalTasks] = useState(0);
   const [searchClient, setSearchClient] = useState('');
   const [tasks, setTasks] = useState([]);
+  const [graphData, setGraphData] = useState([]);
   const [loading, setLoading] = useState(true);
 
   const [categories, setCategories] = React.useState([]);
@@ -102,7 +83,7 @@ const Analyze = () => {
 
   const [strategies, setStrategies] = React.useState([]);
   const [strategiesDropdown, setStrategiesDropdown] = React.useState([{ id: 0, name: 'Select Strategy' }]);
-  const [strategy, setStrategy] = React.useState(strategies[0]);
+  const [strategy, setStrategy] = React.useState(strategiesDropdown[0]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -147,11 +128,33 @@ const Analyze = () => {
         setTotalPages(response.pages);
         setCurrentPage(response.page);
         setLimit(response.limit);
+        setGraphData(response.graph);
         setLoading(false);
       }
     }
     fetchData();
   }, [limit, currentPage, category, strategy, searchClient]);
+
+  const [selectedRows, setSelectedRows] = useState([]);
+
+  const handleSelectAll = (e) => {
+    if (e.target.checked) {
+      setSelectedRows(tasks.map(row => row._id));
+    } else {
+      setSelectedRows([]);
+    }
+  };
+
+  const handleRowSelect = (id, isChecked) => {
+    if (isChecked) {
+      setSelectedRows(prevSelected => [...prevSelected, id]);
+    } else {
+      setSelectedRows(prevSelected => prevSelected.filter(rowId => rowId !== id));
+    }
+  };
+
+  const isIndeterminate = selectedRows.length > 0 && selectedRows.length < tasks.length;
+  const isAllSelected = selectedRows.length === tasks.length;
 
   return (
     <div className='w-full mx-auto  pb-10 mb-6'>
@@ -189,7 +192,7 @@ const Analyze = () => {
                       <Search />
                     </div>
                   </div>
-                  <AnalyzePopOver active={true} />
+                  <AnalyzePopOver active={true} taskIds={selectedRows} />
                 </div>
               </div>
             </div>
@@ -225,9 +228,11 @@ const Analyze = () => {
                         <td className=" text-xs px-2 py-4">{row.clientName}</td>
                         <td className=" text-xs px-2 py-4">{row.ip}</td>
                         <td className=" text-xs px-2 py-4 flex items-center gap-2">
-                          {row.status === 'Aktívne' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
+                          {
+                            row.status === 'active' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
                           }
-                          {row.status}</td>
+                          {row.status}
+                        </td>
                       </tr>
                       <tr>
                         <td colspan="5" className="p-0 py-2"> {/* Adjust the colspan as per your number of columns */}
@@ -243,7 +248,7 @@ const Analyze = () => {
           </div>
           <div className='flex items-center justify-center gap-2 my-8'>
             <LeftArrow />
-            <p className='text-xs font-medium'>8 z 20 strán</p>
+            <p className='text-xs font-medium'>{currentPage} z {totalPages} strán</p>
             <RightArrow />
           </div>
         </div>
@@ -279,9 +284,9 @@ const Analyze = () => {
           <div className='bg-gradient-to-r from-indigo to-cyan rounded-[20px]  py-6'>
             <div className='px-[46px]'>
               <p className='text-white mb-1'>Počet odoslaných mailov</p>
-              <div className='flex items-center gap-4 text-white'><p className='text-[32px] font-semibold'>2.478</p> <p className='text-[19px]'>Mailov</p></div>
+              <div className='flex items-center gap-4 text-white'><p className='text-[32px] font-semibold'>{graphData.count}</p> <p className='text-[19px]'>Mailov</p></div>
             </div>
-            <SimpleBarChart />
+            <SimpleBarChart data={graphData.data ?? []} />
           </div>
         </div>
 

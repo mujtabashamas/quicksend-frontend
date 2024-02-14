@@ -1,23 +1,23 @@
 import { ResponsiveContainer,CartesianGrid, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 
 
-const data = [
-  { name: 'Page A', uv: 4000 },
-  { name: 'Page B', uv: 3000 },
-  { name: 'Page B', uv: 3000 },
-  { name: 'Page B', uv: 6000 },
-  { name: 'Page B', uv: 8000 },
-  { name: 'Page B', uv: 7000 },
-  { name: 'Page B', uv: 3000 },
-  { name: 'Page B', uv: 3000 },
-  { name: 'Page B', uv: 6000 },
-  { name: 'Page B', uv: 8000 },
-  { name: 'Page B', uv: 7000 },
-  {name: 'Page B', uv: 8000 },
-  { name: 'Page B', uv: 7000 },
-  { name: 'Page B', uv: 3000 },
-  // ... more data
-];
+// const data = [
+//   { name: 'Page A', uv: 4000 },
+//   { name: 'Page B', uv: 3000 },
+//   { name: 'Page B', uv: 3000 },
+//   { name: 'Page B', uv: 6000 },
+//   { name: 'Page B', uv: 8000 },
+//   { name: 'Page B', uv: 7000 },
+//   { name: 'Page B', uv: 3000 },
+//   { name: 'Page B', uv: 3000 },
+//   { name: 'Page B', uv: 6000 },
+//   { name: 'Page B', uv: 8000 },
+//   { name: 'Page B', uv: 7000 },
+//   {name: 'Page B', uv: 8000 },
+//   { name: 'Page B', uv: 7000 },
+//   { name: 'Page B', uv: 3000 },
+//   // ... more data
+// ];
 
 const CustomTooltip = ({ active, payload }) => {
   if (active && payload && payload.length) {
@@ -37,7 +37,7 @@ const CustomTooltip = ({ active, payload }) => {
   return null;
 };
 
-const SimpleBarChart = () => (
+const SimpleBarChart = ({data}) => (
   <ResponsiveContainer 
   // className='bg-gradient-to-r from-indigo to-cyan'
    width="100%" height={150}>
