@@ -10,6 +10,7 @@ import Loader from 'components/Loader'
 
 function Saprava() {
     const [isOpen, setIsOpen] = React.useState(false)
+    const [refresh, setRefresh] = React.useState(false)
 
     function closeModal() {
         setIsOpen(false)
@@ -17,17 +18,6 @@ function Saprava() {
 
     function openModal() {
         setIsOpen(true)
-    }
-
-
-    const [isOpenEdit, setIsOpenEdit] = React.useState(false)
-
-    function closeModalEdit() {
-        setIsOpenEdit(false)
-    }
-
-    function openModalEdit() {
-        setIsOpenEdit(true)
     }
 
     const [users, setUsers] = React.useState([])
@@ -44,19 +34,13 @@ function Saprava() {
         }
 
         fetchData();
-    }, [isOpen, isOpenEdit])
+    }, [isOpen, refresh])
 
-    const handleDelete = (data) => {
-        return new Promise((resolve, reject) => {
-            removeUserFromWorkspace(data).then((result) => {
-                if (result) {
-                    setTimeout(() => {
-                        closeModalEdit()
-                    }, 1000);
-                    resolve(true)
-                }
-            })
-        });
+    const handleDelete = async (data) => {
+        
+        const result = await removeUserFromWorkspace(data);
+        setRefresh(!refresh)
+        return result;
     }
 
     return (
@@ -91,10 +75,7 @@ function Saprava() {
                                         <td className="text-base font-normal py-2 ">{user.email}</td>
                                         <td className="text-base font-normal py-2 ">{new Date(user.createdAt).toLocaleDateString()}</td>
                                         <td className="text-base font-normal px-4 py-2 rounded-r-lg align-middle ">
-                                            <div className='cursor-pointer' onClick={(e) => openModalEdit()}>
-                                                <TrashBin className=' mx-auto mr-0' />
-                                            </div>
-                                            <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} data={user} handleDelete={handleDelete} />
+                                            <EditModal data={user} handleDelete={handleDelete} />
                                         </td>
                                     </tr>
                                 ))}

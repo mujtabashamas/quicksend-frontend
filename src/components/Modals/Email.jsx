@@ -29,9 +29,11 @@ function Email({ closeModal, isOpen }) {
 
         if (result) {
             setLoading(false);
+            setEmail('');
         }
 
         setLoading(false);
+        setEmail('');
     }
 
     return (

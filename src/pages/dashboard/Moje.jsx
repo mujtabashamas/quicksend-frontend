@@ -13,6 +13,7 @@ import VerifyEmail from 'components/Modals/VerifyEmail'
 
 function Moje() {
     const [isOpen, setIsOpen] = React.useState(false)
+    const [refresh, setRefresh] = React.useState(false)
 
     function closeModal() {
         setIsOpen(false)
@@ -20,35 +21,6 @@ function Moje() {
 
     function openModal() {
         setIsOpen(true)
-    }
-    const [isOpenEdit, setIsOpenEdit] = React.useState(false)
-
-    function closeModalEdit() {
-        setIsOpenEdit(false)
-    }
-
-    function openModalEdit() {
-        setIsOpenEdit(true)
-    }
-
-    const [isOpenVerifyEmail, setIsOpenVerifyEmail] = React.useState(false)
-
-    function openModelVerifyEmail() {
-        setIsOpenVerifyEmail(true)
-    }
-
-    function closeModelVerifyEmail() {
-        setIsOpenVerifyEmail(false)
-    }
-
-    const [isOpenVerifyDomain, setIsOpenVerifyDomain] = React.useState(false)
-
-    function openModelVerifyDomain() {
-        setIsOpenVerifyDomain(true)
-    }
-
-    function closeModelVerifyDomain() {
-        setIsOpenVerifyDomain(false)
     }
 
     const [senderEmails, setSenderEmails] = React.useState([]);
@@ -66,13 +38,12 @@ function Moje() {
 
         fetchData();
 
-    }, [])
+    }, [isOpen, refresh])
 
     const handleDelete = async (data) => {
         const result = await removeSenderEmail(data);
-        if (result) {
-            closeModalEdit();
-        }
+        setRefresh(!refresh);
+        return result;
     }
 
     return (
@@ -107,19 +78,16 @@ function Moje() {
                                             {
                                                 senderEmail.verified ? null :
                                                     <>
-                                                        <div onClick={openModelVerifyEmail}><button>Verify Email</button></div>
-                                                        <VerifyEmail closeModal={closeModelVerifyEmail} isOpen={isOpenVerifyEmail} data={senderEmail} />
+                                                        <VerifyEmail data={senderEmail} />
                                                     </>
                                             }
                                             {
                                                 senderEmail.domainVerified ? null :
                                                     <>
-                                                        <div onClick={openModelVerifyDomain}> <Edit className='cursor-pointer mx-auto mr-0' /> </div>
-                                                        <VerifyDomain isOpen={isOpenVerifyDomain} closeModal={closeModelVerifyDomain} data={senderEmail} />
+                                                        <VerifyDomain data={senderEmail} />
                                                     </>
                                             }
-                                            <div onClick={openModalEdit}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
-                                            <EditModal isOpenEdit={isOpenEdit} closeModalEdit={closeModalEdit} data={senderEmail} handleDelete={handleDelete} />
+                                            <EditModal data={senderEmail} handleDelete={handleDelete} />
                                         </td>
                                     </tr>
                                 ))}
