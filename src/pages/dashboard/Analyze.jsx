@@ -10,8 +10,15 @@ import LeftArrow from 'Icons/LeftArrow';
 import RightArrow from 'Icons/RightArrow';
 
 import { toast } from 'react-toastify';
-import { getEmailStrategyAnalytics, getCategories, getEmailStrategies } from '../../api/index';
+import {
+  getEmailStrategyAnalytics,
+  getCategories,
+  getEmailStrategies,
+  getEmailStrategyClients,
+  deactivateTasks
+} from '../../api/index';
 import Loader from 'components/Loader';
+import * as XLSX from 'xlsx';
 
 // const Fillter1 = [
 //   { id: 1, name: 'Vyberte kategóriu ' },
@@ -70,7 +77,7 @@ const Analyze = () => {
 
   const [limit, setLimit] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
   const [totalTasks, setTotalTasks] = useState(0);
   const [searchClient, setSearchClient] = useState('');
   const [tasks, setTasks] = useState([]);
@@ -84,6 +91,13 @@ const Analyze = () => {
   const [strategies, setStrategies] = React.useState([]);
   const [strategiesDropdown, setStrategiesDropdown] = React.useState([{ id: 0, name: 'Select Strategy' }]);
   const [strategy, setStrategy] = React.useState(strategiesDropdown[0]);
+
+  const [clientLimit, setClientLimit] = useState(10);
+  const [clientCurrentPage, setClientCurrentPage] = useState(1);
+  const [clientTotalPages, setClientTotalPages] = useState(1);
+  const [clientCount, setClientCount] = useState(0);
+
+  const [allClients, setAllClients] = React.useState([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -111,8 +125,31 @@ const Analyze = () => {
         ];
         setStrategiesDropdown(updatedStrategiesDropdown);
       }
+    }
+    fetchData();
+  }, []);
 
-      // Fetch Tasks
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await getEmailStrategyClients({
+        page: clientCurrentPage,
+        limit: clientLimit,
+      });
+
+      if (response) {
+        setAllClients(response.clients);
+        setClientCurrentPage(response.page);
+        setClientTotalPages(response.pages);
+        setClientCount(response.count);
+        setClientLimit(response.limit);
+      }
+    }
+
+    fetchData();
+  }, [clientLimit, clientCurrentPage]);
+
+  useEffect(() => {
+    const fetchData = async () => {
       const response = await getEmailStrategyAnalytics({
         limit: limit,
         page: currentPage,
@@ -132,6 +169,7 @@ const Analyze = () => {
         setLoading(false);
       }
     }
+
     fetchData();
   }, [limit, currentPage, category, strategy, searchClient]);
 
@@ -155,6 +193,42 @@ const Analyze = () => {
 
   const isIndeterminate = selectedRows.length > 0 && selectedRows.length < tasks.length;
   const isAllSelected = selectedRows.length === tasks.length;
+
+  const handleTaskPageChange = (e, type) => {
+    if (type === 'prev') {
+      if (currentPage === 1) return;
+      setCurrentPage(prevPage => prevPage - 1);
+    } else {
+      if (currentPage === totalPages) return;
+      setCurrentPage(prevPage => prevPage + 1);
+    }
+  }
+
+  const handleClientPageChange = (e, type) => {
+    if (type === 'prev') {
+      if (clientCurrentPage === 1) return;
+      setClientCurrentPage(prevPage => prevPage - 1);
+    } else {
+      if (clientCurrentPage === clientTotalPages) return;
+      setClientCurrentPage(prevPage => prevPage + 1);
+    }
+  }
+
+  const handleDeactivate = async (e) => {
+    e.preventDefault()
+    if (selectedRows.length === 0) {
+      toast.error('You have not selected any tasks to deactivate')
+      return
+    }
+    await deactivateTasks(selectedRows);
+  }
+
+  const exportToExcel = () => {
+    const worksheet = XLSX.utils.json_to_sheet(allClients.map(({ clientName, customerEmail }) => ({ clientName, customerEmail })));
+    const workbook = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Clients');
+    XLSX.writeFile(workbook, 'clients.xlsx');
+  };
 
   return (
     <div className='w-full mx-auto  pb-10 mb-6'>
@@ -192,7 +266,7 @@ const Analyze = () => {
                       <Search />
                     </div>
                   </div>
-                  <AnalyzePopOver active={true} taskIds={selectedRows} />
+                  <AnalyzePopOver active={true} onClick={handleDeactivate} />
                 </div>
               </div>
             </div>
@@ -226,7 +300,7 @@ const Analyze = () => {
                         </td>
                         <td className=" text-xs px-2 py-4">{row.customerEmail}</td>
                         <td className=" text-xs px-2 py-4">{row.clientName}</td>
-                        <td className=" text-xs px-2 py-4">{row.ip}</td>
+                        <td className=" text-xs px-2 py-4">{new Date(row.toShipDate).toLocaleDateString()}</td>
                         <td className=" text-xs px-2 py-4 flex items-center gap-2">
                           {
                             row.status === 'active' ? <div className='bg-green-300 w-2 h-2 rounded-full'></div> : <div className='bg-red w-2 h-2 rounded-full'></div>
@@ -247,9 +321,9 @@ const Analyze = () => {
 
           </div>
           <div className='flex items-center justify-center gap-2 my-8'>
-            <LeftArrow />
+            <LeftArrow onClick={(e) => handleTaskPageChange(e, 'prev')} />
             <p className='text-xs font-medium'>{currentPage} z {totalPages} strán</p>
-            <RightArrow />
+            <RightArrow onClick={(e) => handleTaskPageChange(e, 'next')} />
           </div>
         </div>
 
@@ -257,19 +331,19 @@ const Analyze = () => {
           <div className='bg-gray-40 rounded-[20px] p-5 mb-5 overflow-y-auto h-[350px]'>
             <div className='flex items-center justify-between mb-6'>
               <h1 className='text-lg font-medium'>Všetci moji klienti</h1>
-              <AnalyzePopOver />
+              <AnalyzePopOver onClick={exportToExcel} />
             </div>
-            {data2.map((item) => {
+            {allClients.map((item) => {
               return (
                 <div key={item.id} className='mb-3'>
                   <div className='flex items-center justify-between'>
-                    <p onClick={openModalClient} className='text-sm font-medium hover:text-[#6534ff] cursor-pointer'>{item.title}</p>
+                    <p onClick={openModalClient} className='text-sm font-medium hover:text-[#6534ff] cursor-pointer'>{item.clientName}</p>
                     <AddNewClient isOpenClient={isOpenClient} closeModalClient={closeModalClient} />
 
-                    <p className='text-sm font-medium'>{item.title2}</p>
+                    <p className='text-sm font-medium'>{item.category}</p>
                   </div>
                   <div className='flex items-center justify-between  '>
-                    <p className='text-xs font-normal text-gray-90'>{item.des}</p>
+                    <p className='text-xs font-normal text-gray-90'>{item.customerEmail}</p>
                     <p className='text-xs font-normal text-gray-90'>{item.desc}</p>
                   </div>
                 </div>
@@ -277,9 +351,9 @@ const Analyze = () => {
             })}
           </div>
           <div className='flex items-center justify-center gap-2 my-4'>
-            <LeftArrow />
-            <p className='text-xs font-medium'>5 z 20 strán</p>
-            <RightArrow />
+            <LeftArrow onClick={(e) => handleClientPageChange(e, 'prev')} />
+            <p className='text-xs font-medium'>{clientCurrentPage} z {clientTotalPages} strán</p>
+            <RightArrow onClick={(e) => handleClientPageChange(e, 'next')} />
           </div>
           <div className='bg-gradient-to-r from-indigo to-cyan rounded-[20px]  py-6'>
             <div className='px-[46px]'>

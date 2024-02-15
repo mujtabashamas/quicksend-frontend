@@ -5,19 +5,8 @@ import HorizontalDotsIcon from '../Icons/HorizontalIcon'
 import TrashIcon from '../Icons/TrashIcon'
 import Export from '../Icons/Export'
 
-import { toast } from 'react-toastify';
-import { deactivateTasks } from '../api/index';
+export default function AnalyzePopOver({ active, onClick }) {
 
-export default function AnalyzePopOver({ active, taskIds }) {
-
-    const handleDeactivate = async (e) => {
-        e.preventDefault()
-        if (taskIds.length === 0) {
-            toast.error('You have not selected any tasks to deactivate')
-            return
-        }
-        await deactivateTasks(taskIds);
-    }
     return (
         <div className="px-1 md:px-4">
             <Popover className="relative">
@@ -39,14 +28,14 @@ export default function AnalyzePopOver({ active, taskIds }) {
                                 <div className="overflow-hidden rounded-lg shadow-lg ring-1 ring-black/5">
                                     {active ?
                                         <div className="relative w-[143px] cursor-pointer bg-white p-2">
-                                            <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg' onClick={(e) => handleDeactivate(e)}>
+                                            <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg' onClick={onClick}>
                                                 <div className='bg-red w-2 h-2 rounded-full'></div>
                                                 <p className='text-base font-normal'> Deaktivovať</p>
                                             </div>
                                         </div>
                                         :
                                         <div className="relative cursor-pointer w-[161px] bg-white p-2">
-                                            <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg'>
+                                            <div className='flex items-center gap-2 px-1.5 py-2 bg-[#EEE] rounded-lg' onClick={onClick}>
                                                 <Export />
                                                 <p className='text-base font-normal'> Export mailov</p>
                                             </div>

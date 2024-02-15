@@ -150,6 +150,70 @@ export const getSenderEmails = async () => {
     }
 }
 
+export const addSenderEmail = async (data) => {
+    try {
+        const res = await axiosPrivate.post('workspace/sender-email', data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const verifySenderEmailApproval = async (data) => {
+    try {
+        const res = await axiosPrivate.post(`workspace/verify-email`, data);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const verifySenderEmailDomain = async (data) => {
+    const { id } = data;
+    try {
+        const res = await axiosPrivate.post(`workspace/sender-email/verify/${id}`);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
 export const removeSenderEmail = async (senderEmail) => {
     try {
         const { _id } = senderEmail;
@@ -439,6 +503,33 @@ export const deactivateTasks = async (taskIds) => {
         console.log(error);
         if (error?.response?.data?.message) {
             toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const getEmailStrategyClients = async (data) => {
+    const { page, limit } = data;
+    try {
+        const res = await axiosPrivate.get('/analytics/clients', {
+            params: {
+                page: page,
+                limit: limit,
+            }
+        });
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            // toast.error(error.response.data.message);
+            toast.error('No clients found');
         }
         return error.response.data.result;
     }
