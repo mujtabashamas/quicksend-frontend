@@ -13,8 +13,29 @@ import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
 import { login } from '../../features';
 import { toast } from 'react-toastify';
+import { useFormik } from 'formik';
+import * as Yup from "yup";
+
+const validationSchema = Yup.object({
+  email: Yup.string().email('Invalid email format').required('Email is required'),
+  password: Yup.string().required('Password is required'),
+});
 
 const Login = () => {
+  const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting } = useFormik({
+    initialValues: {
+      email: '',
+      password: '',
+    },
+    onSubmit: async (values, actions) => {
+      const { email, password } = values;
+      if (userData.loading) return;
+
+      await dispatch(login({ email, password }));
+    },
+    validationSchema: validationSchema,
+  });
+
   const [passwordVisible, setPasswordVisible] = React.useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,22 +45,22 @@ const Login = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const handleLogin = (e) => {
-    e.preventDefault();
-    if (userData.loading) return;
+  // const handleLogin = (e) => {
+  //   e.preventDefault();
+  //   if (userData.loading) return;
 
-    if (email === '') {
-      toast.error('Email cannot be empty');
-      return;
-    }
+  //   if (email === '') {
+  //     toast.error('Email cannot be empty');
+  //     return;
+  //   }
 
-    if (password === '') {
-      toast.error('Password cannot be empty');
-      return;
-    }
+  //   if (password === '') {
+  //     toast.error('Password cannot be empty');
+  //     return;
+  //   }
 
-    dispatch(login({ email, password }));
-  };
+  //   dispatch(login({ email, password }));
+  // };
 
   React.useEffect(() => {
     if (userData.isAuthenticated) {
@@ -96,7 +117,7 @@ const Login = () => {
                 Prihlásenie
               </h1>
 
-              <form onSubmit={handleLogin}>
+              <form onSubmit={handleSubmit}>
                 <fieldset className='rounded-xl p-6 border border-gray-200'>
                   <legend className='text-sm font-normal px-2'>
                     Máte účet priamo na QuickSend
@@ -104,16 +125,27 @@ const Login = () => {
                   <Input
                     placeholder='E-mail'
                     type='email'
-                    className=' pr-10'
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    className={errors.email && touched.email ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                    name='email'
+                    id='email'
+                    value={values.email}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
+                    errors={errors.email}
+                    touched={touched.email}
                   />
                   <div className='relative'>
                     <Input
                       placeholder='Heslo'
                       type={passwordVisible ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
+                      className={errors.password && touched.password ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                      name='password'
+                      id='password'
+                      value={values.password}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      errors={errors.password}
+                      touched={touched.password}
                     />
                     <div
                       onClick={() => {
@@ -149,6 +181,7 @@ const Login = () => {
                     // to='/dashboard'
                     type='submit'
                     className='w-full !border-none'
+                    disabled={isSubmitting}
                   >
                     <span className='flex flex-row justify-center gap-2'>
                       {userData.loading && (

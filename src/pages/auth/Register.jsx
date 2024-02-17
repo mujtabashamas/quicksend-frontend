@@ -9,63 +9,96 @@ import { useAppSelector, useAppDispatch } from '../../store';
 import { useNavigate } from 'react-router-dom';
 import { register } from '../../features';
 
+import { useFormik } from 'formik';
+import * as Yup from "yup";
+
+const validationSchema = Yup.object({
+  email: Yup.string().email('Invalid email format').required('Email is required'),
+  confirmationEmail: Yup.string()
+    .email('Invalid email format')
+    .required('Email confirmation is required')
+    .oneOf([Yup.ref('email'), null], 'Email confirmation must match the email'),
+  password: Yup.string().required('Password is required').min(6, 'Password must be at least 6 characters long'),
+  confirmationPassword: Yup.string()
+    .required('Password confirmation is required')
+    .oneOf([Yup.ref('password'), null], 'Password confirmation must match the password'),
+  agreement: Yup.boolean().oneOf([true], 'You must accept the terms and conditions'),
+});
+
 function Register() {
+  const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting } = useFormik({
+    initialValues: {
+      email: '',
+      confirmationEmail: '',
+      password: '',
+      confirmationPassword: '',
+      agreement: false,
+    },
+    onSubmit: async (values, actions) => {
+      const { email, password } = values;
+      if (userData.loading) return;
+
+      await dispatch(register({ email, password }));
+    },
+    validationSchema: validationSchema,
+  });
+
   const userData = useAppSelector((state) => state.userData);
   const [passwordVisible, setPasswordVisible] = React.useState(false);
   const [passwordConfirmationVisible, setPasswordConfirmationVisible] =
     React.useState(false);
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [emailConfirmation, setEmailConfirmation] = useState('');
-  const [passwordConfirmation, setPasswordConfirmation] = useState('');
-  const [agreement, setAgreement] = useState(false);
+  // const [email, setEmail] = useState('');
+  // const [password, setPassword] = useState('');
+  // const [emailConfirmation, setEmailConfirmation] = useState('');
+  // const [passwordConfirmation, setPasswordConfirmation] = useState('');
+  // const [agreement, setAgreement] = useState(false);
 
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const handleRegistration = (e) => {
-    e.preventDefault();
-    if (userData.loading) return;
-    if (
-      email === '' ||
-      password === '' ||
-      emailConfirmation === '' ||
-      passwordConfirmation === ''
-    ) {
-      toast.error('Please fill in all fields');
-      return;
-    }
+  // const handleRegistration = (e) => {
+  //   e.preventDefault();
+  //   if (userData.loading) return;
+  //   if (
+  //     email === '' ||
+  //     password === '' ||
+  //     emailConfirmation === '' ||
+  //     passwordConfirmation === ''
+  //   ) {
+  //     toast.error('Please fill in all fields');
+  //     return;
+  //   }
 
-    if (email !== emailConfirmation) {
-      toast.error('Emails do not match');
-      return;
-    }
+  //   if (email !== emailConfirmation) {
+  //     toast.error('Emails do not match');
+  //     return;
+  //   }
 
-    if (password !== passwordConfirmation) {
-      toast.error('Passwords do not match');
-      return;
-    }
+  //   if (password !== passwordConfirmation) {
+  //     toast.error('Passwords do not match');
+  //     return;
+  //   }
 
-    if (password.length < 6) {
-      toast.error('Password must be at least 6 characters long');
-      return;
-    }
+  //   if (password.length < 6) {
+  //     toast.error('Password must be at least 6 characters long');
+  //     return;
+  //   }
 
-    if (!agreement) {
-      toast.error('Please agree to the terms and conditions');
-      return;
-    }
+  //   if (!agreement) {
+  //     toast.error('Please agree to the terms and conditions');
+  //     return;
+  //   }
 
-    dispatch(register({ email, password }));
-  };
+  //   dispatch(register({ email, password }));
+  // };
 
   React.useEffect(() => {
     if (userData.isAuthenticated) {
       navigate('/dashboard');
     }
   }, [userData.isAuthenticated, navigate]);
-
+  console.log(errors)
   return (
     <>
       <div className='max-w-[1440px] mx-auto w-full px-4 pt-[5rem]  pb-15 md:py-[102px]'>
@@ -89,35 +122,51 @@ function Register() {
             </div> */}
           </div>
           <div className='grid md:grid-cols-2 gap-6'>
-            <form onSubmit={handleRegistration}>
+            <form onSubmit={handleSubmit} autoComplete='off'>
               <Input
-                required={true}
+                // required={true}
                 placeholder='E-mail'
                 type='email'
-                className=''
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                name='email'
+                id='email'
+                className={errors.email && touched.email ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                value={values.email}
+                onChange={handleChange}
+                onBlur={handleBlur}
+                errors={errors.email}
+                touched={touched.email}
               />
               <div className='relative'>
                 <Input
-                  required={true}
+                  // required={true}
                   placeholder='Potvrdenie e-mailu'
                   type='email'
-                  className=''
-                  value={emailConfirmation}
-                  onChange={(e) => setEmailConfirmation(e.target.value)}
+                  name='confirmationEmail'
+                  id='confirmationEmail'
+                  className={errors.confirmationEmail && touched.confirmationEmail ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                  value={values.confirmationEmail}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  errors={errors.confirmationEmail}
+                  touched={touched.confirmationEmail}
                 />
-                <p className='text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo to-cyan absolute -bottom-1'>
+                <p className='text-sm bg-clip-text text-transparent bg-gradient-to-r from-indigo to-cyan'>
                   Zaregistrujte sa a získajte zľavový kód (na email)
                 </p>
               </div>
               <div className='relative mt-4'>
                 <Input
-                  required={true}
+                  // required={true}
                   placeholder='Heslo'
                   type={passwordVisible ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  name='password'
+                  id='password'
+                  className={errors.password && touched.password ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                  value={values.password}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  errors={errors.password}
+                  touched={touched.password}
                 />
                 <div onClick={() => setPasswordVisible(!passwordVisible)}>
                   <Eye className='absolute inset-y-0 right-0 top-4 cursor-pointer mr-2' />
@@ -125,12 +174,17 @@ function Register() {
               </div>
               <div className='relative'>
                 <Input
-                  required={true}
+                  // required={true}
                   placeholder='Potvrdenie hesla'
                   type={passwordConfirmationVisible ? 'text' : 'password'}
-                  className='mb-4'
-                  value={passwordConfirmation}
-                  onChange={(e) => setPasswordConfirmation(e.target.value)}
+                  name='confirmationPassword'
+                  id='confirmationPassword'
+                  className={errors.confirmationPassword && touched.confirmationPassword ? 'border-red focus:border-red focus-visible:ring-red' : ''}
+                  value={values.confirmationPassword}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  errors={errors.confirmationPassword}
+                  touched={touched.confirmationPassword}
                 />
                 <div
                   onClick={() =>
@@ -145,6 +199,7 @@ function Register() {
                   type='submit'
                   color='gradient'
                   className=' !border-none !px-[59px]'
+                  disabled={isSubmitting}
                 >
                   <span className='flex flex-row gap-2'>
                     {userData.loading && (
@@ -168,12 +223,14 @@ function Register() {
               <div className=' flex items-start gap-2  '>
                 <div className='flex items-center'>
                   <input
-                    required={true}
+                    // required={true}
                     type='checkbox'
                     id='customCheckbox'
-                    className='hidden-checkbox'
-                    checked={agreement}
-                    onChange={(e) => setAgreement(e.target.checked)}
+                    name='agreement'
+                    className={'hidden-checkbox ' + (errors.agreement && touched.agreement ? 'border-red focus:border-red focus-visible:ring-red' : '')}
+                    checked={values.agreement}
+                    onChange={handleChange}
+                    onBlur={handleBlur}
                   />
                   <label
                     htmlFor='customCheckbox'
@@ -213,6 +270,12 @@ function Register() {
                   Informácie o spracovaní osobných údajov
                 </a>
               </div>
+              {
+                errors.agreement && touched.agreement ?
+                  (
+                    <span className="ml-[30px] inline-flex text-sm text-red">{errors.agreement}</span>
+                  ) : null
+              }
             </div>
             <div className='flex md:hidden items-center justify-center mt-15 sticky bottom-6  '>
               <Button
