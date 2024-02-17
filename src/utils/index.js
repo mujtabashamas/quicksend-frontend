@@ -10,8 +10,8 @@ export const axiosPublic = axios.create({
   // baseURL: "http://localhost:5000/api",
 });
 export const axiosPrivate = axios.create({
-  // baseURL: "https://example.herokuapp.com/api",
-  baseURL: "http://localhost:5000/api",
+  baseURL: "https://example.herokuapp.com/api",
+  // baseURL: "http://localhost:5000/api",
 });
 
 axiosPrivate.interceptors.request.use(
