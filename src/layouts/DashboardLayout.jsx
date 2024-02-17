@@ -43,18 +43,18 @@ const DashboardLayout = ({ children }) => {
 
   const { state, setState } = useMyContext();
 
-  React.useEffect(() => {
-    // if (state.dashboardLoading) {
+  // React.useEffect(() => {
+  //   // if (state.dashboardLoading) {
 
-    if (pathname === '/dashboard') {
-      setTimeout(() => {
-        setState({ dashboardLoading: false });
-      }, 2000);
-    } else {
-      setState({ dashboardLoading: false });
-    }
-    // }
-  }, [pathname]);
+  //   if (pathname === '/dashboard') {
+  //     setTimeout(() => {
+  //       setState({ dashboardLoading: false });
+  //     }, 2000);
+  //   } else {
+  //     setState({ dashboardLoading: false });
+  //   }
+  //   // }
+  // }, [pathname]);
 
   const navBarList = [
     {
@@ -127,8 +127,8 @@ const DashboardLayout = ({ children }) => {
             <div onClick={toggleDrawer} className='flex items-center gap-2'>
               <p className='text-gray-90 text-xs font-normal'>FREE účet</p>
               <img src='/images/Avatar.png' />
-             <div className={`${isOpen && 'rotate-180'}`}> 
-              <GradientArrow />
+              <div className={`${isOpen && 'rotate-180'}`}>
+                <GradientArrow />
               </div>
             </div>
           </div>

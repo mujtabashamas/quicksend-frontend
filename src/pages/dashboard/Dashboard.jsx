@@ -14,11 +14,15 @@ import BackArrow from 'Icons/BackArrow';
 import CategoryModal from 'components/Modals/CategoryModal';
 
 import { useDropzone } from 'react-dropzone';
-import * as XLSX from "xlsx"
+import * as XLSX from 'xlsx';
 import { toast } from 'react-toastify';
 import { useAppSelector, useAppDispatch } from '../../store';
 import { resendEmailVerification } from '../../features';
-import { getCategories, getEmailStrategies, startEmailStrategy } from '../../api/index';
+import {
+  getCategories,
+  getEmailStrategies,
+  startEmailStrategy,
+} from '../../api/index';
 import Loader from 'components/Loader';
 
 const Data = [
@@ -120,9 +124,8 @@ function Dashboard() {
     };
 
     fetchData();
-    console.log(strategies)
+    console.log(strategies);
   }, [isOpen]);
-
 
   const [selects, setSelects] = React.useState('Všetko');
   function handleSelects(selectsType) {
@@ -140,9 +143,7 @@ function Dashboard() {
 
   return (
     <div className='relative h-full w-full'>
-      {(userData.loading || pageLoader) && (
-        <Loader />
-      )}
+      {(userData.loading || pageLoader) && <Loader />}
       <div className='flex flex-col w-full mx-auto mt-3 md:mt-0'>
         <div className='hidden md:flex items-center z-10 bg-white  flex-wrap  pb-[0rem]  gap-2 md:gap-5 overflow-blur-right'>
           <div className=''>
@@ -151,38 +152,41 @@ function Dashboard() {
 
           <div
             onClick={() => handleSelects('Všetko')}
-            className={`${selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
-              }  min-w-[140px] `}
+            className={`${
+              selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
+            }  min-w-[140px] `}
           >
             <div className='text-base md:text-xl font-semibold text-black bg-gray-40 w-full px-3 md:px-8 rounded-[5px] block  py-2 cursor-pointer text-center '>
               Všetko
             </div>
           </div>
 
-          {
-            categories.map((category, index) => (
-              <div key={index} className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '>
-                <div
-                  onClick={() => handleSelects(category.name)}
-                  className={`${selects === category.name && 'gradient-box before:!-m-1 z-10 h-full'} min-w-[140px]`}
+          {categories.map((category, index) => (
+            <div
+              key={index}
+              className='cursor-pointer font-poppins text-base md:text-xl font-semibold flex gap-1 items-center '
+            >
+              <div
+                onClick={() => handleSelects(category.name)}
+                className={`${
+                  selects === category.name &&
+                  'gradient-box before:!-m-1 z-10 h-full'
+                } min-w-[140px]`}
+              >
+                <p
+                  className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
                 >
-                  <p
-                    className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
-                  >
-                    {category.name}
-                  </p>
-                </div>
-                <PopOver data={category} />
+                  {category.name}
+                </p>
               </div>
-            ))
-          }
-
+              <PopOver data={category} />
+            </div>
+          ))}
         </div>
 
         <div className='md:hidden flex items-center z-10 bg-white  flex-wrap  pb-[0rem] gap-4 overflow-blur-right'>
           <div className=''>
             <AddPopOver />
-
           </div>
           <div
             onClick={openModalCategory}
@@ -197,7 +201,6 @@ function Dashboard() {
             closeModalCategory={closeModalCategory}
           />
           <PopOver openPopUp={mobileAddonPopup} />
-
         </div>
 
         <h2 className='text-xl font-semibold mt-4 md:mt-8 mb-3 md:mb-6'>
@@ -254,7 +257,11 @@ function BoxItem({ item, openModal }) {
     setClients([{ clientName: clientName, customerEmail: clientEmail }]);
 
     setLoading(true);
-    const response = await startEmailStrategy({ id: item._id, clients: clients, type: 'single' });
+    const response = await startEmailStrategy({
+      id: item._id,
+      clients: clients,
+      type: 'single',
+    });
     if (response) {
       setClientName('');
       setClientEmail('');
@@ -263,7 +270,7 @@ function BoxItem({ item, openModal }) {
       setOpen(false);
     }
     setLoading(false);
-  }
+  };
 
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -307,24 +314,28 @@ function BoxItem({ item, openModal }) {
     }
 
     setImportLoading(true);
-    const response = await startEmailStrategy({ id: item._id, clients: clients, type: 'bulk' });
+    const response = await startEmailStrategy({
+      id: item._id,
+      clients: clients,
+      type: 'bulk',
+    });
     if (response) {
       setClients([]);
       setImportLoading(false);
       setOpen(false);
     }
     setImportLoading(false);
-  }
+  };
 
   return (
     <div className='relative w-full'>
       {!open && (
         <div className=' bg-white rounded-[20px] w-full h-[205px] py-4 px-[22px] border-[3px] border-[#EEE] flex flex-col items-between justify-between'>
           <div>
-            <h1 className='text-sm font-normal text-gray-90'>{item.category}</h1>
-            <h2 className='text-xl font-semibold text-gray-500'>
-              {item.name}
-            </h2>
+            <h1 className='text-sm font-normal text-gray-90'>
+              {item.category}
+            </h1>
+            <h2 className='text-xl font-semibold text-gray-500'>{item.name}</h2>
           </div>
           <div>
             <div className='flex justify-between items-center mb-3.5 font-poppins'>
@@ -409,14 +420,27 @@ function BoxItem({ item, openModal }) {
 
                 <form action=''>
                   <p className='mb-2'>Meno klienta *</p>
-                  <Input placeholder='Napíšte meno . . .' className='' value={clientName} onChange={(e) => setClientName(e.target.value)} />
+                  <Input
+                    placeholder='Napíšte meno . . .'
+                    className=''
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                  />
                   <p className='mb-2'>Email klienta *</p>
-                  <Input type='email' placeholder='Napíšte E-Mail . . .' className='' value={clientEmail} onChange={(e) => setClientEmail(e.target.value)} />
+                  <Input
+                    type='email'
+                    placeholder='Napíšte E-Mail . . .'
+                    className=''
+                    value={clientEmail}
+                    onChange={(e) => setClientEmail(e.target.value)}
+                  />
                   <Button
                     color='gradient'
                     type='submit'
                     className='w-full flex items-center gap-2 justify-center'
-                    onClick={(e) => { handleStartStrategy(e) }}
+                    onClick={(e) => {
+                      handleStartStrategy(e);
+                    }}
                   >
                     <span className='flex flex-row justify-center gap-2'>
                       {loading && (
@@ -470,7 +494,7 @@ function BoxItem({ item, openModal }) {
                       </p>
                     </div>
                   </div>
-                  <div {...getRootProps()} className="dropzone">
+                  <div {...getRootProps()} className='dropzone'>
                     <input {...getInputProps()} />
                     <div className='flex items-center gap-3 mb-4'>
                       <Download />
@@ -482,7 +506,7 @@ function BoxItem({ item, openModal }) {
                           Vložte vami upravený Excel dokument na rýchly import
                           kontaktov.
                         </p>
-                        {errorMsg && <p className="error">{errorMsg}</p>}
+                        {errorMsg && <p className='error'>{errorMsg}</p>}
                       </div>
                     </div>
                   </div>
