@@ -77,20 +77,6 @@ function CreateEmail() {
         fetchData();
     }, [strategyId, navigate]);
 
-    // const onDrop = useCallback((acceptedFiles) => {
-    //     // Do something with the accepted files
-    //     console.log(acceptedFiles);
-
-    //     const newAttachments = acceptedFiles.map(file => ({
-    //         fileName: file.name,
-    //         fileData: file
-    //     }));
-
-    //     // Update the attachments state with the newAttachments array
-    //     setAttachments(prevAttachments => [...prevAttachments, ...newAttachments]);
-
-    //     console.log(newAttachments);
-    // }, []);
     const onDrop = useCallback((acceptedFiles) => {
         acceptedFiles.forEach(file => {
             const reader = new FileReader();

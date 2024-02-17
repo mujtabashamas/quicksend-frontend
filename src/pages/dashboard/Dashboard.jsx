@@ -22,43 +22,44 @@ import {
   getCategories,
   getEmailStrategies,
   startEmailStrategy,
+  getSenderEmails,
 } from '../../api/index';
 import Loader from 'components/Loader';
 
-const Data = [
-  {
-    title: 'Nerozhodnutí klienti',
-    type: 'ExampleCo',
-  },
-  {
-    title: 'Uzatvorení klienti',
-    type: 'GCHAT',
-  },
-  {
-    title: 'Nerozhodnutí klienti',
-    type: 'ExampleCo',
-  },
-  {
-    title: 'Uzatvorení klienti',
-    type: 'GCHAT',
-  },
-  {
-    title: 'Uzatvorení klienti',
-    type: 'GCHAT',
-  },
-  {
-    title: 'Nerozhodnutí klienti',
-    type: 'ExampleCo',
-  },
-  {
-    title: 'Uzatvorení klienti',
-    type: 'GCHAT',
-  },
-  {
-    title: 'Uzatvorení klienti',
-    type: 'GCHAT',
-  },
-];
+// const Data = [
+//   {
+//     title: 'Nerozhodnutí klienti',
+//     type: 'ExampleCo',
+//   },
+//   {
+//     title: 'Uzatvorení klienti',
+//     type: 'GCHAT',
+//   },
+//   {
+//     title: 'Nerozhodnutí klienti',
+//     type: 'ExampleCo',
+//   },
+//   {
+//     title: 'Uzatvorení klienti',
+//     type: 'GCHAT',
+//   },
+//   {
+//     title: 'Uzatvorení klienti',
+//     type: 'GCHAT',
+//   },
+//   {
+//     title: 'Nerozhodnutí klienti',
+//     type: 'ExampleCo',
+//   },
+//   {
+//     title: 'Uzatvorení klienti',
+//     type: 'GCHAT',
+//   },
+//   {
+//     title: 'Uzatvorení klienti',
+//     type: 'GCHAT',
+//   },
+// ];
 
 function Dashboard() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -94,6 +95,7 @@ function Dashboard() {
 
   const userData = useAppSelector((state) => state.userData);
   const [pageLoader, setPageLoader] = React.useState(true);
+  const [refreshCategories, setRefreshCategories] = React.useState(false);
 
   const [categories, setCategories] = React.useState([]);
   const [strategies, setStrategies] = React.useState([]);
@@ -117,15 +119,34 @@ function Dashboard() {
     }
   };
 
+  const [senderEmails, setSenderEmails] = React.useState([]);
+
+  const getEmails = async () => {
+    const response = await getSenderEmails();
+    if (response) {
+      console.log('Sender Emails', response)
+      setSenderEmails(response);
+    }
+  };
+
   useEffect(() => {
     const fetchData = async () => {
       await getCats();
+      await getEmails();
       await getStrategies();
     };
 
     fetchData();
     console.log(strategies);
   }, [isOpen]);
+
+  useEffect(() => {
+    if (refreshCategories) {
+      getCats();
+      setRefreshCategories(!refreshCategories);
+    }
+  }, [refreshCategories]);
+
 
   const [selects, setSelects] = React.useState('Všetko');
   function handleSelects(selectsType) {
@@ -147,14 +168,13 @@ function Dashboard() {
       <div className='flex flex-col w-full mx-auto mt-3 md:mt-0'>
         <div className='hidden md:flex items-center z-10 bg-white  flex-wrap  pb-[0rem]  gap-2 md:gap-5 overflow-blur-right'>
           <div className=''>
-            <AddPopOver />
+            <AddPopOver refreshCategories={refreshCategories} setRefreshCategories={setRefreshCategories} emailsOfSender={senderEmails} />
           </div>
 
           <div
             onClick={() => handleSelects('Všetko')}
-            className={`${
-              selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
-            }  min-w-[140px] `}
+            className={`${selects === 'Všetko' && 'gradient-box before:!-m-1 z-10 h-full'
+              }  min-w-[140px] `}
           >
             <div className='text-base md:text-xl font-semibold text-black bg-gray-40 w-full px-3 md:px-8 rounded-[5px] block  py-2 cursor-pointer text-center '>
               Všetko
@@ -168,10 +188,9 @@ function Dashboard() {
             >
               <div
                 onClick={() => handleSelects(category.name)}
-                className={`${
-                  selects === category.name &&
+                className={`${selects === category.name &&
                   'gradient-box before:!-m-1 z-10 h-full'
-                } min-w-[140px]`}
+                  } min-w-[140px]`}
               >
                 <p
                   className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
@@ -179,7 +198,7 @@ function Dashboard() {
                   {category.name}
                 </p>
               </div>
-              <PopOver data={category} />
+              <PopOver data={category} refreshCategories={refreshCategories} setRefreshCategories={setRefreshCategories} emailsOfSender={senderEmails} />
             </div>
           ))}
         </div>
@@ -215,8 +234,8 @@ function Dashboard() {
               <Plus className='w-20 h-20' />
             </div>
           </Link>
-          {fillteredStrategies.map((item) => {
-            return <BoxItem item={item} openModal={openModal} />;
+          {fillteredStrategies.map((item, index) => {
+            return <BoxItem key={index} item={item} openModal={openModal} />;
           })}
           <DashboardModal isOpen={isOpen} closeModal={closeModal} />
         </div>

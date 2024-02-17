@@ -33,8 +33,10 @@ function VerifyDomain({ data }) {
     const result = await verifySenderEmailDomain({ id: data._id });
     if (result) {
       setLoading(false);
+      closeModal();
     }
     setLoading(false);
+    closeModal();
   };
 
   return (

@@ -288,13 +288,13 @@ const Analyze = () => {
                     <>
                       <tr key={row._id} className="bg-gray-40">
                         <td className=" px-2 py-4">
-                          <div class="flex items-center">
-                            <input type="checkbox" id={row._id} class="hidden-checkbox"
+                          <div className="flex items-center">
+                            <input type="checkbox" id={row._id} className="hidden-checkbox"
                               checked={selectedRows.includes(row._id)}
                               onChange={(e) => handleRowSelect(row._id, e.target.checked)}
                             />
-                            <label for={row._id} class="styled-checkbox"></label>
-                            <label for={row._id} class="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
+                            <label for={row._id} className="styled-checkbox"></label>
+                            <label for={row._id} className="ml-2 text-sm font-light flex items-center gap-2 cursor-pointer">   </label>
 
                           </div>
                         </td>

@@ -17,7 +17,7 @@ import { Link } from "react-router-dom"
 import { useAppSelector, useAppDispatch } from '../../store';
 
 import { toast } from 'react-toastify';
-import { getCategories, addorEditEmailStrategy, getEmailStrategy, removeEmailFromStrategy } from '../../api/index';
+import { getCategories, addEmailStrategy, editEmailStrategy, getEmailStrategy, removeEmailFromStrategy } from '../../api/index';
 import Loader from 'components/Loader'
 import { useNavigate, useParams } from 'react-router-dom';
 
@@ -161,14 +161,20 @@ function Strategy() {
 
         setLoading(true);
         // API call to save strategy
-        const response = await addorEditEmailStrategy({ name: stratogyName, category: category.name });
-
-        if (response) {
-            setTimeout(() => {
+        if (strategyId) {
+            const response = await editEmailStrategy({ strategyId: strategyId, name: stratogyName, category: category.name });
+            if (response) {
                 setLoading(false);
                 navigate('/dashboard/strategy/' + response._id);
-            }, 1000);
+            }
+        } else {
+            const response = await addEmailStrategy({ name: stratogyName, category: category.name });
+            if (response) {
+                setLoading(false);
+                navigate('/dashboard/strategy/' + response._id);
+            }
         }
+        setLoading(false);
     }
 
     const handleAddEmail = (e) => {

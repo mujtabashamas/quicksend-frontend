@@ -237,9 +237,38 @@ export const removeSenderEmail = async (senderEmail) => {
 }
 
 // Category
-export const addorEditCategory = async (data) => {
+export const addCategory = async (data) => {
+    const { name, senderEmail } = data;
     try {
-        const res = await axiosPrivate.post('workspace/category', data);
+        const res = await axiosPrivate.post('workspace/category', {
+            name: name,
+            senderEmail: senderEmail,
+        });
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
+export const editCategory = async (data) => {
+    const { categoryId, name, senderEmail } = data;
+    try {
+        const res = await axiosPrivate.put(`workspace/category/${categoryId}`, {
+            name: name,
+            senderEmail: senderEmail,
+        });
         if (!res.data.result) {
             if (res.data.message) {
                 toast.error(res.data.message);
@@ -300,7 +329,7 @@ export const getEmailStrategies = async () => {
     }
 }
 
-export const addorEditEmailStrategy = async (data) => {
+export const addEmailStrategy = async (data) => {
     try {
         const res = await axiosPrivate.post('/strategy', data);
         if (!res.data.result) {
@@ -320,6 +349,31 @@ export const addorEditEmailStrategy = async (data) => {
         return error.response.data.result;
     }
 }
+
+export const editEmailStrategy = async (data) => {
+    const { strategyId, name, category } = data;
+    try {
+        const res = await axiosPrivate.put(`/strategy/${strategyId}`, {
+            name: name,
+            category: category,
+        });
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+} 
 
 export const getEmailStrategy = async (data) => {
     const { strategyId } = data;

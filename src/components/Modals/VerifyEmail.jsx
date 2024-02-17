@@ -33,10 +33,12 @@ function VerifyEmail({ data }) {
     if (result) {
       setLoading(false);
       setCode('');
+      closeModal();
     }
 
     setLoading(false);
     setCode('');
+    closeModal();
   };
 
   return (

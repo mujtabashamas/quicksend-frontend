@@ -9,7 +9,7 @@ import Edit from '../Icons/Edit'
 import { Link } from "react-router-dom"
 import Close from '../Icons/Close'
 import { toast } from 'react-toastify';
-import { getSenderEmails, addorEditCategory } from '../api/index';
+import { getSenderEmails, addCategory } from '../api/index';
 
 // const Den = [
 //     { id: 1, name: ' Email odosielateľa ' },
@@ -19,7 +19,7 @@ import { getSenderEmails, addorEditCategory } from '../api/index';
 //     { id: 5, name: 'Tanya ' },
 //     { id: 6, name: 'Hellen ' },
 // ]
-export default function AddPopOver({ openPopUp }) {
+export default function AddPopOver({ openPopUp, refreshCategories, setRefreshCategories, emailsOfSender }) {
 
     const [open, setOpen] = React.useState(false)
     const btnRef = useRef()
@@ -39,19 +39,18 @@ export default function AddPopOver({ openPopUp }) {
     }, [openPopUp])
 
     React.useEffect(() => {
-        getSenderEmails().then((response) => {
-            if (response) {
-                setSenderEmails(response)
-                const updatedSenderEmailsDropdown = [
-                    { id: 0, name: 'Email odosielateľa' },
-                    ...response.map(res => ({ id: res._id, name: res.address })) // Response array
-                ];
-                setSenderEmailsDropdown(updatedSenderEmailsDropdown);
-            }
-        })
-    }, [])
+        if (emailsOfSender) {
+            setSenderEmails(emailsOfSender);
+            const updatedSenderEmailsDropdown = [
+                { id: 0, name: 'Email odosielateľa' },
+                ...emailsOfSender.map(res => ({ id: res._id, name: res.address })) // Response array
+            ];
+            setSenderEmailsDropdown(updatedSenderEmailsDropdown);
+        }
 
-    const handleCategorySave = (e) => {
+    }, [emailsOfSender])
+
+    const handleCategorySave = async (e) => {
         e.preventDefault();
         if (categoryName.trim() === '') {
             toast.error('Category Name is required');
@@ -62,16 +61,19 @@ export default function AddPopOver({ openPopUp }) {
             toast.error('Sender Email is required');
             return;
         }
-        setLoading(true);
 
+        setLoading(true);
         // API call to save category
-        addorEditCategory({ name: categoryName, senderEmail: senderEmail.name }).then((response) => {
-            if (response) {
-                setTimeout(() => {
-                    setLoading(false);
-                }, 1000);
-            }
-        })
+        const response = await addCategory({ name: categoryName, senderEmail: senderEmail.name });
+        if (response) {
+            setLoading(false);
+            setOpen(false);
+            close();
+            setRefreshCategories(!refreshCategories);
+        }
+        setLoading(false);
+        setOpen(false);
+        close();
     }
 
 

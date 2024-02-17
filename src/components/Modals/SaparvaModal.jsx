@@ -12,7 +12,7 @@ export default function SapravaModal({ closeModal, isOpen }) {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
     if (firstName.trim() === '') {
@@ -36,17 +36,15 @@ export default function SapravaModal({ closeModal, isOpen }) {
     }
 
     setLoading(true)
-    addUsersToWorkspace({ firstName, lastName, email }).then((data) => {
-      if (data) {
-        setTimeout(() => {
-          closeModal()
-          setLoading(false)
-          setFirstName('')
-          setLastName('')
-          setEmail('')
-        }, 1000);
-      }
-    })
+    const response = await addUsersToWorkspace({ firstName, lastName, email })
+    if (response) {
+      setLoading(false)
+      closeModal()
+      setFirstName('')
+      setLastName('')
+      setEmail('')
+    }
+    setLoading(false)
   }
 
   return (

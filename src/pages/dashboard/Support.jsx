@@ -9,32 +9,32 @@ function Support() {
     const [body, setBody] = React.useState('');
     const [loading, setLoading] = React.useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true);
         
         if(email.trim() === '') {
             toast.error('Please enter an email');
-            setLoading(false);
             return;
         }
 
         if (!/\S+@\S+\.\S+/.test(email)) {
             toast.error('Please enter a valid email');
-            setLoading(false);
             return;
         }
 
         if (body.trim() === '') {
             toast.error('Please enter a message');
-            setLoading(false);
             return;
         }
 
-        addSupport({ subject: email, body: body })
-        setTimeout(() => {
+        setLoading(true);
+        const res = await addSupport({ subject: email, body: body })
+        if (res) {
             setLoading(false);
-        }, 1000);
+            setEmail('');
+            setBody('');
+        }
+        setLoading(false);
     }
     return (
         <div className='text-gray-400 max-w-[920px] w-full mx-auto pt-4 md:py-[70px]'>

@@ -165,15 +165,15 @@ function Profile() {
             setDay(D);
             setMonth(M);
             setYear(Y);
-            console.log(day)
-            console.log(month)
-            console.log(year)
+            // console.log(day)
+            // console.log(month)
+            // console.log(year)
         }
 
     }, [userData]);
 
     // Function to handle form submission
-    const handleUpdateUserProfile = (e) => {
+    const handleUpdateUserProfile = async (e) => {
         e.preventDefault();
 
         if (!/\S+@\S+\.\S+/.test(email)) {
@@ -197,22 +197,23 @@ function Profile() {
         }
 
         if(day.id !== 0 && month.id !== 0 && year.id !== 0) {
-            console.log(year)
+            // console.log(year)
             const Y = year.id;
             const M = month.id - 1;
             const D = day.id;
             dateOfBirth = new Date(Y, M, D).toString();
-            console.log(dateOfBirth);
+            // console.log(dateOfBirth);
         }
 
         setLoading(true);
-        updateUserProfile({ email, firstName, lastName, gender, dateOfBirth });
-        setTimeout(() => {
+        const res = await updateUserProfile({ email, firstName, lastName, gender, dateOfBirth });
+        if (res) {
             setLoading(false);
-        }, 1000);
+        }
+        setLoading(false);
     };
 
-    const handleUpdateUserPassword = (e) => {
+    const handleUpdateUserPassword = async (e) => {
         e.preventDefault();
 
         if (oldPassword === '') {
@@ -246,10 +247,11 @@ function Profile() {
         }
 
         setPasswordLoading(true);
-        updateUserPassword({ oldPassword, newPassword, confirmNewPassword });
-        setTimeout(() => {
+        const res = await updateUserPassword({ oldPassword, newPassword, confirmNewPassword });
+        if (res) {
             setPasswordLoading(false);
-        }, 1000);
+        }
+        setPasswordLoading(false);
     }
 
     return (

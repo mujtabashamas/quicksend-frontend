@@ -30,10 +30,11 @@ function Email({ closeModal, isOpen }) {
         if (result) {
             setLoading(false);
             setEmail('');
+            closeModal();
         }
-
         setLoading(false);
         setEmail('');
+        closeModal();
     }
 
     return (
