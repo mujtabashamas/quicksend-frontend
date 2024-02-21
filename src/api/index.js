@@ -287,6 +287,28 @@ export const editCategory = async (data) => {
     }
 }
 
+export const deleteCategory = async (data) => {
+    const { categoryId } = data;
+    try {
+        const res = await axiosPrivate.delete(`workspace/category/${categoryId}`);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
 export const getCategories = async () => {
     try {
         const res = await axiosPrivate.get('workspace/category');

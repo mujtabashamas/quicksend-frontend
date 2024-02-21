@@ -218,8 +218,14 @@ function Dashboard() {
           <CategoryModal
             isOpenCategory={isOpenCategory}
             closeModalCategory={closeModalCategory}
+            categories={categories}
+            strategies={strategies}
+            setFillteredStrategies={setFillteredStrategies}
+            senderEmails={senderEmails}
+            refreshCategories={refreshCategories}
+            setRefreshCategories={setRefreshCategories}
           />
-          <PopOver openPopUp={mobileAddonPopup} />
+          {/* <PopOver openPopUp={mobileAddonPopup} /> */}
         </div>
 
         <h2 className='text-xl font-semibold mt-4 md:mt-8 mb-3 md:mb-6'>
@@ -359,7 +365,7 @@ function BoxItem({ item, openModal }) {
           <div>
             <div className='flex justify-between items-center mb-3.5 font-poppins'>
               <Link
-                to='/dashboard/analyze'
+                to={`/dashboard/analyze`} state={{ ...item }}
                 className='py-1 px-2.5 border border-[#EEE] rounded-md bg-gray-40  text-xs font-semibold'
               >
                 {' '}

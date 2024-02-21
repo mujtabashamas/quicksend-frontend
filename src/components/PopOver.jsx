@@ -9,7 +9,7 @@ import Edit from '../Icons/Edit';
 import { Link } from 'react-router-dom';
 import Close from '../Icons/Close';
 import { toast } from 'react-toastify';
-import { getSenderEmails, editCategory } from '../api/index';
+import { getSenderEmails, editCategory, deleteCategory } from '../api/index';
 
 const Den = [
   { id: 1, name: ' Email odosielateľa ' },
@@ -27,25 +27,27 @@ export default function PopOver({ data, refreshCategories, setRefreshCategories,
   const [categoryName, setCategoryName] = React.useState('');
   const [senderEmail, setSenderEmail] = React.useState(senderEmailsDropdown[0]);
   const [loading, setLoading] = React.useState(false);
-  useEffect(() => {
-      if (emailsOfSender) {
-        setSenderEmails(emailsOfSender);
-        const updatedSenderEmailsDropdown = [
-          { id: 0, name: 'Email odosielateľa' },
-          ...emailsOfSender.map((res) => ({ id: res._id, name: res.address })), // Response array
-        ];
-        setSenderEmailsDropdown(updatedSenderEmailsDropdown);
+  const [loadingOnDelete, setLoadingOnDelete] = React.useState(false);
 
-        if (data) {
-          setCategoryName(data.name);
-          const SE = updatedSenderEmailsDropdown.find(
-            (se) => se.name === data.senderEmail
-          );
-          if (SE) setSenderEmail(SE);
-          // setSenderEmail(SE);
-          // console.log(SE);
-        }
+  useEffect(() => {
+    if (emailsOfSender) {
+      setSenderEmails(emailsOfSender);
+      const updatedSenderEmailsDropdown = [
+        { id: 0, name: 'Email odosielateľa' },
+        ...emailsOfSender.map((res) => ({ id: res._id, name: res.address })), // Response array
+      ];
+      setSenderEmailsDropdown(updatedSenderEmailsDropdown);
+
+      if (data) {
+        setCategoryName(data.name);
+        const SE = updatedSenderEmailsDropdown.find(
+          (se) => se.name === data.senderEmail
+        );
+        if (SE) setSenderEmail(SE);
+        // setSenderEmail(SE);
+        // console.log(SE);
       }
+    }
 
   }, [emailsOfSender]);
 
@@ -78,6 +80,19 @@ export default function PopOver({ data, refreshCategories, setRefreshCategories,
       close();
     }
     setLoading(false);
+    close();
+  };
+
+  const handleDeleteCategory = async (e) => {
+    e.preventDefault();
+    setLoadingOnDelete(true);
+    const response = await deleteCategory({ categoryId: data._id });
+    if (response) {
+      setLoadingOnDelete(false);
+      setRefreshCategories(!refreshCategories);
+      close();
+    }
+    setLoadingOnDelete(false);
     close();
   };
 
@@ -138,9 +153,23 @@ export default function PopOver({ data, refreshCategories, setRefreshCategories,
                       <div className='flex items-center gap-12 mt-5 justify-between'>
                         <Button
                           className='bg-red !border-none w-full text-white'
-                          onClick={() => close()}
+                          onClick={(e) => handleDeleteCategory(e)}
                         >
-                          Zrušiť
+                          <span className='flex flex-row justify-center gap-2'>
+                            {loadingOnDelete && (
+                              <svg
+                                width='20'
+                                height='20'
+                                fill='currentColor'
+                                className='animate-spin'
+                                viewBox='0 0 1792 1792'
+                                xmlns='http://www.w3.org/2000/svg'
+                              >
+                                <path d='M526 1394q0 53-37.5 90.5t-90.5 37.5q-52 0-90-38t-38-90q0-53 37.5-90.5t90.5-37.5 90.5 37.5 37.5 90.5zm498 206q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-704-704q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm1202 498q0 52-38 90t-90 38q-53 0-90.5-37.5t-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-964-996q0 66-47 113t-113 47-113-47-47-113 47-113 113-47 113 47 47 113zm1170 498q0 53-37.5 90.5t-90.5 37.5-90.5-37.5-37.5-90.5 37.5-90.5 90.5-37.5 90.5 37.5 37.5 90.5zm-640-704q0 80-56 136t-136 56-136-56-56-136 56-136 136-56 136 56 56 136zm530 206q0 93-66 158.5t-158 65.5q-93 0-158.5-65.5t-65.5-158.5q0-92 65.5-158t158.5-66q92 0 158 66t66 158z'></path>
+                              </svg>
+                            )}
+                            Zrušiť
+                          </span>
                         </Button>
 
                         <Button

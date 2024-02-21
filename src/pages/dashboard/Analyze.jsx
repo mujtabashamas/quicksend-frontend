@@ -19,6 +19,7 @@ import {
 } from '../../api/index';
 import Loader from 'components/Loader';
 import * as XLSX from 'xlsx';
+import { useParams, useSearchParams, useLocation } from 'react-router-dom';
 
 // const Fillter1 = [
 //   { id: 1, name: 'Vyberte kategóriu ' },
@@ -74,6 +75,7 @@ const Analyze = () => {
   function openModalClient() {
     setIsOpenClient(true)
   }
+  const location = useLocation();
 
   const [limit, setLimit] = useState(10);
   const [currentPage, setCurrentPage] = useState(1);
@@ -98,6 +100,17 @@ const Analyze = () => {
   const [clientCount, setClientCount] = useState(0);
 
   const [allClients, setAllClients] = React.useState([]);
+
+  useEffect(() => {
+    console.log('Set Strategy')
+    if (strategiesDropdown.length > 1) {
+      if (location.state) {
+        console.log(location.state._id)
+        setStrategy({ id: location.state._id, name: location.state.name });
+        location.state = null;
+      }
+    }
+  }, [strategiesDropdown])
 
   useEffect(() => {
     const fetchData = async () => {
@@ -150,6 +163,7 @@ const Analyze = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      if (location.state) return;
       const response = await getEmailStrategyAnalytics({
         limit: limit,
         page: currentPage,
