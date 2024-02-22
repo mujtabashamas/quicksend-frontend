@@ -75,7 +75,7 @@ function Strategy() {
 
     const userData = useAppSelector((state) => state.userData);
     const [categories, setCategories] = React.useState([]);
-    const [categoriesDropdown, setCategoriesDropdown] = React.useState([{ id: 0, name: 'Select Category' }]);
+    const [categoriesDropdown, setCategoriesDropdown] = React.useState([{ id: 0, name: 'Vyberte kategóriu' }]);
     const [stratogyName, setStratogyName] = React.useState('');
     const [category, setCategory] = React.useState(categoriesDropdown[0]);
     const [pageLoader, setPageLoader] = React.useState(true);
@@ -91,7 +91,7 @@ function Strategy() {
         if (categories) {
             setCategories(categories);
             const updatedCategoriesDropdown = [
-                { id: 0, name: 'Select Category' },
+                { id: 0, name: 'Vyberte kategóriu' },
                 ...categories.map(res => ({ id: res._id, name: res.name })) // Response array
             ];
             setCategoriesDropdown(updatedCategoriesDropdown);
@@ -115,7 +115,7 @@ function Strategy() {
             if (categories) {
                 setCategories(categories);
                 const updatedCategoriesDropdown = [
-                    { id: 0, name: 'Select Category' },
+                    { id: 0, name: 'Vyberte kategóriu' },
                     ...categories.map(res => ({ id: res._id, name: res.name })) // Response array
                 ];
                 setCategoriesDropdown(updatedCategoriesDropdown);
@@ -202,7 +202,7 @@ function Strategy() {
     return (
         <>
             {pageLoader ? (
-                <Loader />
+            <div>loading...</div>
             ) : (
                 <>
                     <div className='flex flex-col w-full mx-auto mt-3 md:mt-0 mb-8 md:mb-0'>
@@ -220,15 +220,15 @@ function Strategy() {
                                 </div>
 
                             </div>
-                            <h1 className='text-2xl font-semibold'><span className='md:hidden'>1. </span>Všetky maily stratégie</h1>
+                            <h1 className='text-2xl font-semibold'><span className='md:hidden'>1. </span>Emaily stratégie</h1>
 
 
 
                         </div>
                         <div className='flex flex-col md:flex-row md:items-center md:justify-between'>
                             <div className='flex flex-col md:flex-row md:items-center gap-3'>
-                                <Input placeholder='Názov stratégie' className='w-full !mb-2 md:max-w-[280px]' value={stratogyName} onChange={(e) => setStratogyName(e.target.value)} />
-                                <Dropdown array={categoriesDropdown} setValue={setCategory} getValue={category} className='mb-2 !w-[235px]' />
+                                <Input placeholder='Názov stratégie' className='w-full !mb-2 md:!mb-0 md:max-w-[280px]' value={stratogyName} onChange={(e) => setStratogyName(e.target.value)} />
+                                <Dropdown array={categoriesDropdown} setValue={setCategory} getValue={category} className='mb-4 !w-[235px]' />
                             </div>
                             <Button color='gradient' className='hidden md:block  !px-12'
                                 onClick={(e) => handleStrategySave(e)}

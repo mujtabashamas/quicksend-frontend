@@ -48,7 +48,7 @@ function Moje() {
   return (
     <>
       {pageLoader ? (
-        <Loader />
+        <div>loading...</div>
       ) : (
         <div className='text-gray-400 max-w-[920px] mx-auto w-full pt-4 md:pt-[76px]'>
           <h1 className='text-[32px] md:text-4xl font-medium mb-5 md:mb-6'>
@@ -84,7 +84,8 @@ function Moje() {
                     <td className='text-base font-normal py-2'>
                       {senderEmail.category}
                     </td>
-                    <td className='text-base font-normal rounded-r-lg px-4 py-2 align-middle'>
+                    <td className='text-base font-normal rounded-r-lg px-4  py-2 align-middle h-full'>
+                      <div className='flex gap-2 justify-end items-center'>
                       {senderEmail.verified ? null : (
                         <VerifyEmail data={senderEmail} />
                       )}
@@ -95,6 +96,7 @@ function Moje() {
                         data={senderEmail}
                         handleDelete={handleDelete}
                       />
+                      </div>
                     </td>
                   </tr>
                 ))}

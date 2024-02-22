@@ -137,6 +137,8 @@ function Profile() {
 
     // State for form inputs
     const [email, setEmail] = useState('');
+    const [phone, setPhone] = useState('');
+
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [gender, setGender] = useState('');
@@ -260,10 +262,14 @@ function Profile() {
                 <h2 className='text-[32px] md:text-4xl font-medium mb-6 hidden md:block'>Môj profil</h2>
                 <div className='grid md:grid-cols-2 md:gap-8'>
                     <div className='mb-5'>
-                        <h1 className='text-lg font-medium mb-5'>Osobné údaje</h1>
-                        <Input placeholder='E-mail' value={email} onChange={(e) => setEmail(e.target.value)} />
+                        <h1 className='text-lg font-medium mb-5'>Kontaktné údaje</h1>
                         <Input placeholder='Meno' value={firstName} onChange={(e) => setFirstName(e.target.value)} />
                         <Input placeholder='Priezvisko' value={lastName} onChange={(e) => setLastName(e.target.value)} />
+                        <Input placeholder='E-mail' value={email} onChange={(e) => setEmail(e.target.value)} />
+
+                        <Input placeholder='Telefón' value={phone} onChange={(e) => setPhone(e.target.value)} />
+
+                 
                         <div className="flex gap-6 mt-1 mb-5 justify-between items-center">
                             <input type="radio" id="radio1" name="radiogroup" value="man" checked={gender === "man"} onChange={(e) => setGender(e.target.value)} />
                             <label className="text-base font-normal" for="radio1">muž</label>

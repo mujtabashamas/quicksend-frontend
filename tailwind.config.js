@@ -18,8 +18,8 @@ module.exports = {
         xl: '0px -7px 12.9px 5px rgba(255, 255, 255, 0.99)',
         xl2: '0px 1px 0px 0px rgba(0, 0, 0, 0.18)',
         xl3: '0px -1px 3px 0px rgba(0, 0, 0, 0.15)',
-        xl4:'0px 1px 4px 0px rgba(0, 0, 0, 0.15) inset',
-        xl5:'0px 4px 4px 0px rgba(0, 0, 0, 0.25)'
+        xl4: '0px 1px 4px 0px rgba(0, 0, 0, 0.15) inset',
+        xl5: '0px 4px 4px 0px rgba(0, 0, 0, 0.25)'
       },
       colors: {
         green: {
@@ -48,9 +48,10 @@ module.exports = {
         },
         // background: linear-gradient(90deg, #30E3EA 0%, #6722FF 0.01%, #30E3EA 100%);
         red: '#EB4D4B',
+        "light-red":"rgba(235, 77, 75, 0.15)",
         indigo: ' #6722FF',
         cyan: '#30E3EA',
-        dark:'#B20A0A',
+        dark: '#B20A0A',
         secondary: '#603DFD'
       },
       padding: {

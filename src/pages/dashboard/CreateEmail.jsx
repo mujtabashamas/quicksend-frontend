@@ -10,7 +10,7 @@ import Dropdown from 'components/Dropdown'
 import Copy from '../../Icons/Copy'
 import { useDropzone } from 'react-dropzone';
 
-import { useAppSelector, useAppDispatch } from '../../store';
+import { useAppSelector } from '../../store';
 
 import { toast } from 'react-toastify';
 import { getEmailStrategy, addEmailToStrategy } from '../../api/index';
@@ -135,10 +135,11 @@ function CreateEmail() {
     return (
         <>
             {(userData.loading || pageLoader) && (
-                <Loader />
+               <div>loading...</div>
             )}
             <div className='flex flex-col w-full mx-auto mt-3 md:mt-0 pt-[1.5rem]'>
-                <div className='flex gap-3 items-center mb-10'>
+                <div className='flex gap-3 items-center mb-5  w-full max-w-[730px] justify-between'>
+                    <div className='flex gap-3 items-center '>
                     <Link to='/dashboard/strategy'>
                         <BackArrow />
                     </Link>
@@ -152,8 +153,9 @@ function CreateEmail() {
                         </div>
                     </div>
 
-                    <h1 className='text-2xl font-semibold'><span className='md:hidden'>2. </span>Napíšte email</h1>
-                    <p className='hidden bg-gradient-to-r from-indigo to-cyan rounded-lg text-white p-3 ml-9 md:flex gap-2 items-center'><Copy className='fill-white' /> Kopírovať vytvorené stratégie</p>
+                    <p className='text-2xl font-semibold'><span className='md:hidden'>2. </span>Napíšte email</p>
+                    </div>
+                    <p className='hidden bg-gradient-to-r from-indigo to-cyan rounded-lg text-white p-3 md:flex gap-2 items-center '><Copy className='fill-white ' /> Kopírovať vytvorené stratégie</p>
 
                 </div>
 
@@ -166,11 +168,11 @@ function CreateEmail() {
                 </div>
 
 
-                <div className=' w-full md:pl-[105px]'>
+                <div className=' w-full max-w-[1000px] md:px-[155px] pt-[50px]'>
                     <Input className='  p-4 md:px-8 md:py-4 placeholder:text-sm rounded-[10px] bg-gray-40 border-none placeholder:!text-black text-black outline-none mb-4 max-w-[575px]' placeholder='Nadpis emailu . . . ' value={subject} onChange={(e) => setSubject(e.target.value)} />
                     <textarea rows={3} cols={55} placeholder='Text emailu . . .' className=' resize p-4 md:px-8 md:py-6 placeholder:text-sm rounded-[10px] bg-gray-40 border-none outline-none placeholder:text-black/50 text-black/50 focus:ring-1 focus:ring-gray-200 focus:border-gray-200 border-gray-200 focus-within:outline-none  focus-within:ring-0 mb-8' value={body} onChange={(e) => setBody(e.target.value)}></textarea>
                     <h2 className='text-xs rounded-[4px] font-semibold bg-black/10 p-1 w-[50px] mb-2'>Funkcie</h2>
-                    <div  {...getRootProps()} className={`md:w-[500px] flex flex-col md:flex-row gap-4 md:gap-6 md:items-center justify-center px-8 py-5 md:py-6 rounded-xl border-2 border-dashed border-black/25 mb-11 dropzone ${isDragActive ? 'active' : ''}`}>
+                    <div  {...getRootProps()} className={`md:max-w-[370px] w-auto flex flex-col md:flex-row gap-4 md:gap-6 md:items-center justify-center px-8 py-5 md:py-6 rounded-xl border-2 border-dashed border-black/25 mb-11 dropzone ${isDragActive ? 'active' : ''}`}>
                         {/* <div className='flex gap-2 px-2.5 py-2 bg-black/5 w-fit	 rounded-xl text-base font-semibold'>
                         <AddIcon />Pridať LOGO
                     </div> */}
@@ -187,8 +189,10 @@ function CreateEmail() {
                     <div className='flex flex-col md:flex-row items-center justify-between'>
                         <div className='flex flex-col md:flex-row items-center gap-5 md:gap-9'>
                             <h1 className='font-normal text-base'>Odoslať za</h1>
-                            <input className='bg-black/5 p-2.5 font-semibold rounded-xl' value={shipInDays} onChange={(e) => setShipInDays(e.target.value)} type='number' />
-                            <h1>dní</h1>
+                            <div className='flex  md:flex-row items-center gap-2'>
+                                <input className='bg-black/5 p-2.5 font-semibold rounded-xl max-w-14' value={shipInDays} onChange={(e) => setShipInDays(e.target.value)} type='number' />
+                                <div>dní</div>
+                            </div>
                             <Button color='gradient' className='px-[62px]' onClick={(e) => handleSaveEmail(e)}>
                                 <span className='flex flex-row justify-center gap-2'>
                                     {loading && (

@@ -32,26 +32,7 @@ function NavBar() {
     { id: 2, name: 'Čeština ' },
     { id: 3, name: 'Angličtina ' },
   ];
-  const links = [
-    {
-      id: 1,
-      label: 'Dashboard',
-      icon: Dashboard,
-      to: '/dashboard',
-    },
-    {
-      id: 2,
-      label: 'Vytvoriť stratégiu',
-      icon: Add,
-      to: '/dashboard/strategy',
-    },
-    {
-      id: 3,
-      label: 'Analýza stretégií',
-      icon: Analyze,
-      to: '/dashboard/analyze',
-    },
-  ];
+
 
   const navBarList = [
     {
@@ -149,8 +130,9 @@ function NavBar() {
             <ul className=' rounded-lg py-3.5 px-2 top-8 right-0 space-y-1 shadow-lg bg-white z-[9999999] w-[200px]'>
               <li>
                 <Link
+                
                   to='/dashboard/profile'
-                  className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '
+                  className={`text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  ${location.pathname === "/dashboard/profile" && "bg-[#EEE]"} `}
                 >
                   Môj profil
                 </Link>
@@ -158,7 +140,7 @@ function NavBar() {
               <li>
                 <Link
                   to='/dashboard/predplatne'
-                  className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '
+                  className={`text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  ${location.pathname === "/dashboard/predplatne" && "bg-[#EEE]"} `}
                 >
                   Moje predplatné
                 </Link>
@@ -166,7 +148,7 @@ function NavBar() {
               <li>
                 <Link
                   to='/dashboard/saprava'
-                  className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '
+                  className={`text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  ${location.pathname === "/dashboard/saprava" && "bg-[#EEE]"} `}
                 >
                   Správa používateľov
                 </Link>
@@ -174,7 +156,7 @@ function NavBar() {
               <li>
                 <Link
                   to='/dashboard/moje'
-                  className='text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  '
+                  className={`text-[15px] rounded-lg py-1.5 px-2.5 hover:bg-[#EEE] font-normal text-gray-80 whitespace-no-wrap block w-full  ${location.pathname === "/dashboard/moje" && "bg-[#EEE]"} `}
                 >
                   Moje emaily
                 </Link>

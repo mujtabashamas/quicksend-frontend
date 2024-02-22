@@ -35,7 +35,7 @@ function EditModal({ data, handleDelete }) {
 
   return (
     <>
-      <div onClick={openModal}> <TrashBin className='cursor-pointer mx-auto mr-0' /> </div>
+      <div onClick={openModal}> <TrashBin className='cursor-pointer mx-auto ' /> </div>
       <Transition appear show={isOpen} as={Fragment}>
         <Dialog as="div" className="relative z-[99999]" onClose={closeModal}>
           <Transition.Child

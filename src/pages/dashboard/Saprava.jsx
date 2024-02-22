@@ -42,11 +42,15 @@ function Saprava() {
         setRefresh(!refresh)
         return result;
     }
+    const roles = {
+        "director":"RIADITEĽ",
+        "merchant":"OBCHODNÍK"
+    }
 
     return (
         <>
             {pageLoader ?
-                <Loader />
+            <div>loading...</div>
                 :
                 <div className=' text-gray-400 max-w-[920px] w-full mx-auto pt-7 md:pt-[76px]'>
                     <h1 className='text-[32px] md:text-4xl leading-10 font-medium mb-5 md:mb-6'>Správa používateľov Vášho účtu</h1>
@@ -69,7 +73,7 @@ function Saprava() {
                                 {users.map((user, index) => (
                                     <tr key={index} className='bg-gray-50 align-bottom'>
                                         <td className="border-[3px] rounded-l-lg border-cyan border-y-0 border-r-0 text-base font-normal  px-4 py-2 flex flex-col items-start">
-                                            <span className='text-[10px] uppercase font-semibold text-cyan'>{user.role}</span>
+                                            <span className='text-[10px] uppercase font-semibold text-cyan'>{roles[user.role]}</span>
                                             <span>{`${user.firstName} ${user.lastName}`}</span>
                                         </td>
                                         <td className="text-base font-normal py-2 ">{user.email}</td>

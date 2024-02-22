@@ -87,11 +87,11 @@ const Analyze = () => {
   const [loading, setLoading] = useState(true);
 
   const [categories, setCategories] = React.useState([]);
-  const [categoriesDropdown, setCategoriesDropdown] = React.useState([{ id: 0, name: 'Select Category' }]);
+  const [categoriesDropdown, setCategoriesDropdown] = React.useState([{ id: 0, name: 'Vyberte kategóriu' }]);
   const [category, setCategory] = React.useState(categoriesDropdown[0]);
 
   const [strategies, setStrategies] = React.useState([]);
-  const [strategiesDropdown, setStrategiesDropdown] = React.useState([{ id: 0, name: 'Select Strategy' }]);
+  const [strategiesDropdown, setStrategiesDropdown] = React.useState([{ id: 0, name: 'Vyberte stratégiu' }]);
   const [strategy, setStrategy] = React.useState(strategiesDropdown[0]);
 
   const [clientLimit, setClientLimit] = useState(10);
@@ -121,7 +121,7 @@ const Analyze = () => {
       if (categories) {
         setCategories(categories);
         const updatedCategoriesDropdown = [
-          { id: 0, name: 'Select Category' },
+          { id: 0, name: 'Vyberte kategóriu' },
           ...categories.map(res => ({ id: res._id, name: res.name })) // Response array
         ];
         setCategoriesDropdown(updatedCategoriesDropdown);
@@ -133,7 +133,7 @@ const Analyze = () => {
       if (strategies) {
         setStrategies(strategies);
         const updatedStrategiesDropdown = [
-          { id: 0, name: 'Select Strategy' },
+          { id: 0, name: 'Vyberte stratégiu' },
           ...strategies.map(res => ({ id: res._id, name: res.name })) // Response array
         ];
         setStrategiesDropdown(updatedStrategiesDropdown);
@@ -247,7 +247,7 @@ const Analyze = () => {
   return (
     <div className='w-full mx-auto  pb-10 mb-6'>
       {(loading) && (
-        <Loader />
+        <div>loading...</div>
       )}
       <div className='flex flex-col md:flex-row md:items-center gap-3 md:gap-8 mb-5'>
         <h1 className='font-semibold text-start text-base md:text-2xl '>Filter</h1>
@@ -257,7 +257,7 @@ const Analyze = () => {
       <div className='flex flex-col md:flex-row gap-5'>
 
         <div className='md:w-[60%] p-6 px-2 bg-gray-40  rounded-[20px]'>
-          <div className=" overflow-y-auto h-[645px]">
+          <div className=" overflow-y-auto h-[605px]">
             <div className="mb-4 px-2  bg-gray-40 z-[999]">
               <div className='flex items-center justify-between relative z-[99] flex-wrap gap-2'>
                 <label htmlFor='select-all' className='flex items-center text-lg font-[500] gap-2.5'>
@@ -290,9 +290,9 @@ const Analyze = () => {
                   <tr className="bg-gray-40 text-left">
                     <th className=" font-light text-xs p-2 w-[35px]"></th>
                     <th className=" font-light text-xs p-2 min-w-[150px]">Email klienta</th>
-                    <th className=" font-light text-xs p-2 min-w-[150px]">Meno klienta</th>
-                    <th className=" font-light text-xs p-2 min-w-[150px]">Dátum odoslania</th>
-                    <th className=" font-light text-xs p-2 min-w-[150px]"></th>
+                    <th className=" font-light text-xs p-2 min-w-[120px]">Meno klienta</th>
+                    <th className=" font-light text-xs p-2 min-w-[120px]">Dátum odoslania</th>
+                    <th className=" font-light text-xs p-2 min-w-[100px]"></th>
 
                     {/* Add more table headers as needed */}
                   </tr>
@@ -332,17 +332,17 @@ const Analyze = () => {
                 </tbody>
               </table>
             </div>
+            <div className='flex items-center justify-center gap-2 my-8'>
+              <LeftArrow onClick={(e) => handleTaskPageChange(e, 'prev')} />
+              <p className='text-xs font-medium'>{currentPage} z {totalPages} strán</p>
+              <RightArrow onClick={(e) => handleTaskPageChange(e, 'next')} />
+            </div>
+          </div>
 
-          </div>
-          <div className='flex items-center justify-center gap-2 my-8'>
-            <LeftArrow onClick={(e) => handleTaskPageChange(e, 'prev')} />
-            <p className='text-xs font-medium'>{currentPage} z {totalPages} strán</p>
-            <RightArrow onClick={(e) => handleTaskPageChange(e, 'next')} />
-          </div>
         </div>
 
         <div className='md:w-[40%] '>
-          <div className='bg-gray-40 rounded-[20px] p-5 mb-5 overflow-y-auto h-[350px]'>
+          <div className='bg-gray-40 rounded-[20px] p-5 mb-5 overflow-y-auto h-[350px] relative'>
             <div className='flex items-center justify-between mb-6'>
               <h1 className='text-lg font-medium'>Všetci moji klienti</h1>
               <AnalyzePopOver onClick={exportToExcel} />
@@ -363,12 +363,13 @@ const Analyze = () => {
                 </div>
               )
             })}
+            <div className='flex items-center justify-center gap-2 my-4 absolute bottom-0 left-0 w-full'>
+              <LeftArrow onClick={(e) => handleClientPageChange(e, 'prev')} />
+              <p className='text-xs font-medium'>{clientCurrentPage} z {clientTotalPages} strán</p>
+              <RightArrow onClick={(e) => handleClientPageChange(e, 'next')} />
+            </div>
           </div>
-          <div className='flex items-center justify-center gap-2 my-4'>
-            <LeftArrow onClick={(e) => handleClientPageChange(e, 'prev')} />
-            <p className='text-xs font-medium'>{clientCurrentPage} z {clientTotalPages} strán</p>
-            <RightArrow onClick={(e) => handleClientPageChange(e, 'next')} />
-          </div>
+
           <div className='bg-gradient-to-r from-indigo to-cyan rounded-[20px]  py-6'>
             <div className='px-[46px]'>
               <p className='text-white mb-1'>Počet odoslaných mailov</p>

@@ -13,10 +13,10 @@ const Input = ({
   ...inputProps
 }) => {
   return (
-    <div className=''>
+    <div className='mb-4'>
       <input
         type={type}
-        className={`mb-4 text-base font-normal placeholder:text-gray-100 appearance-none border border-gray-200 rounded-md w-full p-[0.8rem] focus-visible:ring-[#b3b5be] focus:border-[#b3b5be] ${className}`}
+        className={` text-base font-normal placeholder:text-gray-100 appearance-none border border-gray-200 rounded-md w-full p-[0.8rem] focus-visible:ring-[#b3b5be] focus:border-[#b3b5be] ${className}`}
         placeholder={placeholder}
         onChange={onChange}
         value={value}
@@ -25,7 +25,7 @@ const Input = ({
       {
         errors && touched ?
           (
-            <span className="inline-flex text-sm text-red">{errors}</span>
+            <div className="inline-flex p-2.5 bg-light-red rounded-md w-full mt-2 text-sm text-red">{errors}</div>
           ) : null
       }
     </div>

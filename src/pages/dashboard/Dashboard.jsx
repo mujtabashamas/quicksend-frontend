@@ -190,10 +190,10 @@ function Dashboard() {
                 onClick={() => handleSelects(category.name)}
                 className={`${selects === category.name &&
                   'gradient-box before:!-m-1 z-10 h-full'
-                  } min-w-[140px]`}
+                  } `}
               >
                 <p
-                  className={`rounded-[5px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
+                  className={`rounded-[10px] px-3 md:px-8 py-2 text-black bg-gray-40 text-center`}
                 >
                   {category.name}
                 </p>
