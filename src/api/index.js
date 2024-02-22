@@ -397,6 +397,28 @@ export const editEmailStrategy = async (data) => {
     }
 } 
 
+export const deleteEmailStrategy = async (data) => {
+    const { strategyId } = data;
+    try {
+        const res = await axiosPrivate.delete(`/strategy/${strategyId}`);
+        if (!res.data.result) {
+            if (res.data.message) {
+                toast.error(res.data.message);
+            }
+            return res.data.message;
+        }
+        toast.success(res.data.message);
+
+        return res.data.result;
+    } catch (error) {
+        console.log(error);
+        if (error?.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+        return error.response.data.result;
+    }
+}
+
 export const getEmailStrategy = async (data) => {
     const { strategyId } = data;
     try {

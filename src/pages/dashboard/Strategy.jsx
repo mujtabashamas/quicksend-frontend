@@ -17,9 +17,10 @@ import { Link } from "react-router-dom"
 import { useAppSelector, useAppDispatch } from '../../store';
 
 import { toast } from 'react-toastify';
-import { getCategories, addEmailStrategy, editEmailStrategy, getEmailStrategy, removeEmailFromStrategy } from '../../api/index';
+import { getCategories, addEmailStrategy, editEmailStrategy, getEmailStrategy, deleteEmailStrategy, removeEmailFromStrategy } from '../../api/index';
 import Loader from 'components/Loader'
 import { useNavigate, useParams } from 'react-router-dom';
+import DeleteConfirmationModel from 'components/Modals/DeleteConfirmationModel'
 
 const Data = [
     {
@@ -199,6 +200,13 @@ function Strategy() {
         }
     }
 
+    const removeStrategy = async (data) => {
+        const response = await deleteEmailStrategy({ strategyId: data._id });
+        if (response) {
+            navigate('/dashboard');
+        }
+    }
+
     return (
         <>
             {pageLoader ? (
@@ -230,6 +238,11 @@ function Strategy() {
                                 <Input placeholder='Názov stratégie' className='w-full !mb-2 md:!mb-0 md:max-w-[280px]' value={stratogyName} onChange={(e) => setStratogyName(e.target.value)} />
                                 <Dropdown array={categoriesDropdown} setValue={setCategory} getValue={category} className='mb-4 !w-[235px]' />
                             </div>
+                            {
+                                strategyId && (
+                                    <DeleteConfirmationModel data={strategy} title='Naozaj chcete odstrániť stratégiu?' handleDelete={removeStrategy} />
+                                )
+                            }
                             <Button color='gradient' className='hidden md:block  !px-12'
                                 onClick={(e) => handleStrategySave(e)}
                             >

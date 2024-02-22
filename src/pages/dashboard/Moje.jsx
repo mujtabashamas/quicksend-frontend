@@ -10,6 +10,7 @@ import { getSenderEmails, removeSenderEmail } from '../../api/index';
 import Loader from 'components/Loader';
 import VerifyDomain from 'components/Modals/VerifyDomain';
 import VerifyEmail from 'components/Modals/VerifyEmail';
+import EditStrategyEmailModel from 'components/Modals/EditStrategyEmailModel';
 
 function Moje() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -86,16 +87,16 @@ function Moje() {
                     </td>
                     <td className='text-base font-normal rounded-r-lg px-4  py-2 align-middle h-full'>
                       <div className='flex gap-2 justify-end items-center'>
-                      {senderEmail.verified ? null : (
-                        <VerifyEmail data={senderEmail} />
-                      )}
-                      {senderEmail.domainVerified ? null : (
-                        <VerifyDomain data={senderEmail} />
-                      )}
-                      <EditModal
-                        data={senderEmail}
-                        handleDelete={handleDelete}
-                      />
+                        {senderEmail.verified ? null : (
+                          <VerifyEmail data={senderEmail} />
+                        )}
+                        {senderEmail.domainVerified ? null : (
+                          <VerifyDomain data={senderEmail} />
+                        )}
+                        <EditModal
+                          data={senderEmail}
+                          handleDelete={handleDelete}
+                        />
                       </div>
                     </td>
                   </tr>
@@ -104,42 +105,21 @@ function Moje() {
             </table>
           </div>
 
-          <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between gap-4'>
-            <div className='w-full'>
-              <p className='text-[10px] text-cyan font-semibold'>
-                AKTÍVNY EMAIL
-              </p>
-              <div className='flex justify-between items-center'>
-                <p className='text-base font-medium '>info@example.com</p>
-                <p className='text-gray-90'>ExampleCo</p>
+          {senderEmails.map((senderEmail, index) => (
+            <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between gap-4'>
+              <div className='w-full'>
+                <p className='text-[10px] text-cyan font-semibold'>
+                  AKTÍVNY EMAIL
+                </p>
+                <div className='flex justify-between items-center'>
+                  <p className='text-base font-medium '>{senderEmail.address}</p>
+                  <p className='text-gray-90'>{senderEmail.category}</p>
+                </div>
               </div>
+              {/* <Edit /> */}
+              <EditStrategyEmailModel senderEmail={senderEmail} handleDelete={handleDelete} />
             </div>
-            <Edit />
-          </div>
-          <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between gap-4'>
-            <div className='w-full'>
-              <p className='text-[10px] text-cyan font-semibold'>
-                AKTÍVNY EMAIL
-              </p>
-              <div className='flex justify-between items-center'>
-                <p className='text-base font-medium '>admin@example.com</p>
-                <p className='text-gray-90'>ExampleCo</p>
-              </div>
-            </div>
-            <Edit />
-          </div>
-          <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between gap-4'>
-            <div className='w-full'>
-              <p className='text-[10px] text-cyan font-semibold'>
-                AKTÍVNY EMAIL
-              </p>
-              <div className='flex justify-between items-center'>
-                <p className='text-base font-medium '>manager@example.com</p>
-                <p className='text-gray-90'>ExampleCo</p>
-              </div>
-            </div>
-            <Edit />
-          </div>
+          ))}
 
           <div className='hidden md:block'>
             <Button color='gradient' onClick={openModal} className=' px-[55px]'>

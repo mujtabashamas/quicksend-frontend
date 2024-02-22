@@ -37,20 +37,20 @@ function Saprava() {
     }, [isOpen, refresh])
 
     const handleDelete = async (data) => {
-        
+
         const result = await removeUserFromWorkspace(data);
         setRefresh(!refresh)
         return result;
     }
     const roles = {
-        "director":"RIADITEĽ",
-        "merchant":"OBCHODNÍK"
+        "director": "RIADITEĽ",
+        "merchant": "OBCHODNÍK"
     }
 
     return (
         <>
             {pageLoader ?
-            <div>loading...</div>
+                <div>loading...</div>
                 :
                 <div className=' text-gray-400 max-w-[920px] w-full mx-auto pt-7 md:pt-[76px]'>
                     <h1 className='text-[32px] md:text-4xl leading-10 font-medium mb-5 md:mb-6'>Správa používateľov Vášho účtu</h1>
@@ -87,16 +87,18 @@ function Saprava() {
                         </table>
                     </div>
 
-                    <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between'>
-
-                        <div>
-                            <p className='text-[10px] text-cyan font-semibold'>Aktívni používateľ</p>
-                            <p className='text-base font-medium mb-2.5'>Jane Example</p>
-                            <p className='text-base font-normal'>info@example.com</p>
-                            <p className='text-base font-normal'>19.11.2023</p>
+                    {users.map((user, index) => (
+                        <div className='md:hidden bg-gray-50 px-4 py-2 mb-2.5 rounded-lg border-[3px] border-y-0 border-r-0 border-cyan flex items-center justify-between'>
+                            <div>
+                                <p className='text-[10px] text-cyan font-semibold'>{roles[user.role]}</p>
+                                <p className='text-base font-medium mb-2.5'>{`${user.firstName} ${user.lastName}`}</p>
+                                <p className='text-base font-normal'>{user.email}</p>
+                                <p className='text-base font-normal'>{new Date(user.createdAt).toLocaleDateString()}</p>
+                            </div>
+                            <EditModal data={user} handleDelete={handleDelete} />
                         </div>
-                        <TrashBin />
-                    </div>
+                    ))}
+
                     <div className='hidden md:block'>
                         <Button color='gradient' onClick={openModal} className=''>Pridať používateľa</Button>
                     </div>

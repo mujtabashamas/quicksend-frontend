@@ -163,7 +163,7 @@ function Dashboard() {
   }
 
   return (
-    <div className='relative h-full w-full'>
+    <div className='relative h-full w-full min-h-screen'>
       {(userData.loading || pageLoader) && <Loader />}
       <div className='flex flex-col w-full mx-auto mt-3 md:mt-0'>
         <div className='hidden md:flex items-center z-10 bg-white  flex-wrap  pb-[0rem]  gap-2 md:gap-5 overflow-blur-right'>

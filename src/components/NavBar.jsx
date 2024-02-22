@@ -10,7 +10,7 @@ import Analyze from '../Icons/Analyze';
 import { useLocation } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../store';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { logoutUser } from '../features';
 
 function NavBar() {
@@ -18,7 +18,6 @@ function NavBar() {
   const userData = useAppSelector((state) => state.userData);
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-
   const handleLogout = useCallback(() => dispatch(logoutUser()), [dispatch]);
 
   React.useEffect(() => {
@@ -33,6 +32,7 @@ function NavBar() {
     { id: 3, name: 'Angličtina ' },
   ];
 
+  const { strategyId, emailId } = useParams();
 
   const navBarList = [
     {
@@ -77,8 +77,23 @@ function NavBar() {
     },
     {
       id: 7,
+      label: 'Upraviť stratégiu',
+      to: `/dashboard/strategy/${strategyId}`,
+    },
+    {
+      id: 8,
       label: 'Analýza stretégií',
       to: '/dashboard/analyze',
+    },
+    {
+      id: 9,
+      label: 'Vytvoriť e-mail',
+      to: `/dashboard/${strategyId}/create-email`,
+    },
+    {
+      id: 10,
+      label: 'Upraviť e-mail',
+      to: `/dashboard/${strategyId}/create-email/${emailId}`,
     },
   ];
   // const activeRoute = links.find(route => route.to === location.pathname);
