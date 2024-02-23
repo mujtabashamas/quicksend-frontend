@@ -153,7 +153,7 @@ const DashboardLayout = ({ children }) => {
             </div>
 
             <h1 className='font-poppins  md:hidden block text-2xl font-semibold mt-6 '>
-              {/* {activeRoutes?.label} */}
+              {activeRoutes?.label}
             </h1>
 
             <Outlet />
