@@ -11,6 +11,7 @@ const initialState = {
   reqLoading: false,
   success: false,
   error: false,
+  strategyTitle: "",
 };
 
 export const register = createAsyncThunk(
@@ -24,7 +25,7 @@ export const register = createAsyncThunk(
 
       if (!res.data.result) {
         if (res.data.message) {
-          toast.error(res.data.message);
+          // toast.error(res.data.message);
         }
         return rejectWithValue(res.data.message);
       }
@@ -33,9 +34,9 @@ export const register = createAsyncThunk(
     } catch (error) {
       console.log(error);
       if (error?.response?.data?.message) {
-        toast.error(error.response.data.message);
+        // toast.error(error.response.data.message);
       }
-      return rejectWithValue(error.response.data.error);
+      return rejectWithValue(error.response.data.message);
     }
   }
 );
@@ -51,7 +52,7 @@ export const login = createAsyncThunk(
 
       if (!res.data.result) {
         if (res.data.message) {
-          toast.error(res.data.message);
+          // toast.error(res.data.message);
         }
         return rejectWithValue(res.data.message);
       }
@@ -60,9 +61,9 @@ export const login = createAsyncThunk(
     } catch (error) {
       console.log(error);
       if (error?.response?.data?.message) {
-        toast.error(error.response.data.message);
+        // toast.error(error.response.data.message);
       }
-      return rejectWithValue(error.response.data.error);
+      return rejectWithValue(error.response.data.message);
     }
   }
 );
@@ -209,7 +210,10 @@ export const userSlice = createSlice({
       state.isAuthenticated = false;
       state.success = false;
       state.error = false;
-    }
+    },
+    updateStrategyTitle(state, action) {
+      state.strategyTitle = action.payload;
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -290,4 +294,4 @@ export const userSlice = createSlice({
   },
 });
 
-export const { logoutUser } = userSlice.actions;
+export const { logoutUser, updateStrategyTitle } = userSlice.actions;

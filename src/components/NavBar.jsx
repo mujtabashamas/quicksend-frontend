@@ -10,6 +10,7 @@ import Analyze from '../Icons/Analyze';
 import { useLocation } from 'react-router-dom';
 
 import { useAppSelector, useAppDispatch } from '../store';
+import { updateStrategyTitle } from '../features/userSlice';
 import { useNavigate, useParams } from 'react-router-dom';
 import { logoutUser } from '../features';
 
@@ -19,12 +20,18 @@ function NavBar() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const handleLogout = useCallback(() => dispatch(logoutUser()), [dispatch]);
+  const [strategyTitle, setStrategyTitle] = React.useState('Upraviť stratégiu');
 
   React.useEffect(() => {
     if (!userData.user) {
       navigate('/login');
     }
   }, [userData.user]);
+
+  React.useEffect(() => {
+      console.log('Hello', userData?.strategyTitle);
+      setStrategyTitle(userData?.strategyTitle);
+  }, [userData?.strategyTitle]);
 
   const language = [
     { id: 1, name: 'Slovenčina ' },
@@ -77,13 +84,13 @@ function NavBar() {
     },
     {
       id: 7,
-      label: 'Upraviť stratégiu',
-      to: `/dashboard/strategy/${strategyId}`,
+      label: 'Analýza stretégií',
+      to: '/dashboard/analyze',
     },
     {
       id: 8,
-      label: 'Analýza stretégií',
-      to: '/dashboard/analyze',
+      label: strategyTitle,
+      to: `/dashboard/strategy/${strategyId}`,
     },
     {
       id: 9,
@@ -100,6 +107,10 @@ function NavBar() {
   const activeRoutes = navBarList.find(
     (route) => route.to === location.pathname
   );
+
+  if (activeRoutes?.to !== `/dashboard/strategy/${strategyId}`) {
+    dispatch(updateStrategyTitle(''));
+  }
 
   return (
     <nav

@@ -15,6 +15,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Link } from "react-router-dom"
 
 import { useAppSelector, useAppDispatch } from '../../store';
+import { updateStrategyTitle } from '../../features/userSlice';
 
 import { toast } from 'react-toastify';
 import { getCategories, addEmailStrategy, editEmailStrategy, getEmailStrategy, deleteEmailStrategy, removeEmailFromStrategy } from '../../api/index';
@@ -100,12 +101,17 @@ function Strategy() {
         }
     }
 
+    const dispatch = useAppDispatch();
+
     const fetchStrategyWithEmails = async () => {
         const response = await getEmailStrategy({ strategyId: strategyId });
         if (response) {
             console.log(response)
             setStrategy(response);
             setStratogyName(response.name);
+
+            // Set Title on Navbar
+            dispatch(updateStrategyTitle(response.name));
 
             // Emails
             setStrategyEmails(response.emailIds);
@@ -210,7 +216,7 @@ function Strategy() {
     return (
         <>
             {pageLoader ? (
-            <div>loading...</div>
+                <div>loading...</div>
             ) : (
                 <>
                     <div className='flex flex-col w-full mx-auto mt-3 md:mt-0 mb-8 md:mb-0'>

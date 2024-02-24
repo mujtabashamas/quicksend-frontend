@@ -209,6 +209,7 @@ const Analyze = () => {
   const isAllSelected = selectedRows.length === tasks.length;
 
   const handleTaskPageChange = (e, type) => {
+    if (limit === 0) return;
     if (type === 'prev') {
       if (currentPage === 1) return;
       setCurrentPage(prevPage => prevPage - 1);
@@ -219,6 +220,7 @@ const Analyze = () => {
   }
 
   const handleClientPageChange = (e, type) => {
+    if (clientLimit === 0) return;
     if (type === 'prev') {
       if (clientCurrentPage === 1) return;
       setClientCurrentPage(prevPage => prevPage - 1);

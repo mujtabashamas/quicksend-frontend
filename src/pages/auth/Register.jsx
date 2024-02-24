@@ -13,19 +13,20 @@ import { useFormik } from 'formik';
 import * as Yup from "yup";
 
 const validationSchema = Yup.object({
-  email: Yup.string().email('Invalid email format').required('Email is required'),
+  email: Yup.string().email('Tento e-mail je neplatný').required('Vyžaduje sa email'),
   confirmationEmail: Yup.string()
-    .email('Invalid email format')
-    .required('Email confirmation is required')
-    .oneOf([Yup.ref('email'), null], 'Email confirmation must match the email'),
-  password: Yup.string().required('Password is required').min(6, 'Password must be at least 6 characters long'),
+    .email('Tento e-mail je neplatný')
+    .required('Vyžaduje sa potvrdenie e-mailom')
+    .oneOf([Yup.ref('email'), null], 'Email sa nezhoduje'),
+  password: Yup.string().required('Vyžaduje sa heslo').min(6, 'Heslo musí obsahovať najmenej 6 znakov'),
   confirmationPassword: Yup.string()
-    .required('Password confirmation is required')
-    .oneOf([Yup.ref('password'), null], 'Password confirmation must match the password'),
-  agreement: Yup.boolean().oneOf([true], 'You must accept the terms and conditions'),
+    .required('Vyžaduje sa potvrdenie hesla')
+    .oneOf([Yup.ref('password'), null], 'Heslo sa nezhoduje'),
+  agreement: Yup.boolean().oneOf([true], 'Musíte prijať Zmluvné podmienky'),
 });
 
 function Register() {
+  const [registerError, setRegisterError] = useState('');
   const { values, errors, touched, handleChange, handleBlur, handleSubmit, isSubmitting } = useFormik({
     initialValues: {
       email: '',
@@ -38,7 +39,10 @@ function Register() {
       const { email, password } = values;
       if (userData.loading) return;
 
-      await dispatch(register({ email, password }));
+      const res = await dispatch(register({ email, password }));
+      if (res?.payload) {
+        setRegisterError(res.payload);
+      }
     },
     validationSchema: validationSchema,
   });
@@ -123,6 +127,21 @@ function Register() {
           </div>
           <div className='grid md:grid-cols-2 gap-6'>
             <form onSubmit={handleSubmit} autoComplete='off'>
+              {registerError &&
+                <div id="alert-2" className="flex items-center p-4 mb-4 text-red rounded-lg bg-red/10" role="alert">
+                  <svg className="flex-shrink-0 w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+                  </svg>
+                  <div className="ms-3 text-sm font-medium">
+                    {registerError}
+                  </div>
+                  <button type="button" className="ms-auto -mx-1.5 -my-1.5 text-red rounded-lg focus:ring-2 focus:ring-red/40 p-1.5 hover:bg-red/10 inline-flex items-center justify-center h-8 w-8" onClick={(e) => setRegisterError('')}>
+                    <svg className="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                      <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              }
               <Input
                 // required={true}
                 placeholder='E-mail'
@@ -237,7 +256,7 @@ function Register() {
                     className='styled-checkbox'
                   ></label>
                 </div>
-                <p className='text-sm  font-light'>
+                <p className={`text-sm font-light ${errors.agreement && touched.agreement ? 'text-red' : ''}`}>
                   {' '}
                   Súhlasím so{' '}
                   <span className='underline'>
@@ -270,12 +289,12 @@ function Register() {
                   Informácie o spracovaní osobných údajov
                 </a>
               </div>
-              {
+              {/* {
                 errors.agreement && touched.agreement ?
                   (
                     <span className="ml-[30px] inline-flex text-sm text-red">{errors.agreement}</span>
                   ) : null
-              }
+              } */}
             </div>
             <div className='flex md:hidden items-center justify-center mt-15 sticky bottom-6  '>
               <Button

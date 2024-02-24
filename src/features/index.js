@@ -5,6 +5,7 @@ export {
   refreshToken,
   checkToken,
   logoutUser,
+  updateStrategyTitle,
   forgetPassword,
   resetPassword,
   resendEmailVerification
